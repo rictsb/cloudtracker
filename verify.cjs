@@ -184,7 +184,7 @@ function assertCanonicalJSON(actual,expected,label='canonical payload',at='$'){
     const sens=context.OnePager.sensitivities(D.L,D.CAPQ,D.finance,D.ARRC,D.px.v);
     // Only the presentation label changes: the reference is dated until quotes load.
     sens[2].name='Equity raised at reference price, not $'+D.finance.EQ_PX;
-    const scenarioOptions=[{}, {rate:.08}, {eqPx:D.px.v}, {noCredit:true}, {convAsDebt:true}, {noRestricted:true}, {revScale:.9}, {mult:D.finance.MULT-.5}, {mult:D.finance.MULT+.5}];
+    const scenarioOptions=[{}, {rate:context.OnePager.altRate(D.finance)}, {eqPx:D.px.v}, {noCredit:true}, {convAsDebt:true}, {noRestricted:true}, {revScale:.9}, {mult:D.finance.MULT-.5}, {mult:D.finance.MULT+.5}];
     const defaultHTML=context.ReportView.render(tk,new URLSearchParams(''));
     const baseLedger=sectionHTML(defaultHTML,'report-cash-ledger');
     if(company.ramp.pricing){

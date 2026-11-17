@@ -1816,7 +1816,7 @@
    },
    "page": {
     "asOf": "2026-11-10",
-    "kicker": "CoreWeave · NASDAQ · from the Q3-26 results release of 10 Nov and the Q2-26 10-Q",
+    "kicker": "CoreWeave · NASDAQ · from the Q3-26 results release of 10 Nov and the Q2-26 10-Q; capex revised 17 Nov on SemiAnalysis’s model",
     "title": "CoreWeave: from MW to $",
     "sub": "Power › GPUs › CapEx › ARR › Funding › Value",
     "px": {
@@ -1944,7 +1944,7 @@
        ]
       ]
      ],
-     "cap": "how ONE active megawatt of new build is paid for · $m per MW, against $40m of GPU cost (2027 vintage) · the shell is leased from Core Scientific, Applied Digital, Galaxy and others, rent inside EBITDA"
+     "cap": "how ONE active megawatt of new build is paid for · $m per MW, against $40m of GPU cost for a new contract (SemiAnalysis) · the shell is leased from Core Scientific, Applied Digital, Galaxy and others, rent inside EBITDA"
     },
     "bridge": {
      "label": "2026 capex guide",
@@ -1957,7 +1957,7 @@
       [
        23.6,
        "var(--s1)",
-       "nine-month purchases of property and equipment (cash-flow statement)"
+       "already paid in the first nine months (purchases of property and equipment, cash-flow statement)"
       ],
       [
        9,
@@ -2028,7 +2028,7 @@
         "amt": 5
        }
       ],
-      "basis": "weighted-average prepayment 15-25% of TCV at signing (424B4/10-K), credited against billings in the final months of the contract; 42% of the $40m GPU cost is $16.8m per MW: 20% of TCV on a 5-yr contract at $16.8m per MW-yr, below the $20-25m management quotes for new 4-5 yr contracts (Q3-26 call) and the top of SemiAnalysis’s $10-16.8m per MW range; deferred revenue $10.0bn at 30-Sep-26 (Q3 release) is the opening balance; the company expects ~$9bn of customer prepayments and deposits in the three months from 10 Nov 2026, which the modeled receipts on the Q4-26 and Q1-27 tranches (~$6bn) do not exceed, credited half in-window (2028-30) and half after 2030 (OpenAI to May-31, Meta to Dec-32) Modeled future receipts retain the capex-based funding assumption; they are not secured financing. Inferred credits use modeled service start and contract expiry: final four quarters. Explicit opening-balance credits and special receipts retain their own dated schedules. Mixed future tranches allocate inferred credits by contractual IT MW; purchase capex remains scheduled if delivery slips.",
+      "basis": "weighted-average prepayment 15-25% of TCV at signing (424B4/10-K), credited against billings in the final months of the contract; 42% of the $40m GPU cost is $16.8m per MW: 20% of TCV on a 5-yr contract at $16.8m per MW-yr, below the $20-25m management quotes for new 4-5 yr contracts (Q3-26 call) and the top of SemiAnalysis’s $10-16.8m per MW range; deferred revenue $10.0bn at 30-Sep-26 (Q3 release) is the opening balance; the company expects ~$9bn of customer prepayments and deposits in the three months from 10 Nov 2026, which the modeled receipts in Q4-26 and Q1-27 (~$4bn, 42% of the cash capex) do not exceed, credited half in-window (2028-30) and half after 2030 (OpenAI to May-31, Meta to Dec-32) Modeled future receipts retain the capex-based funding assumption; they are not secured financing. Inferred credits use modeled service start and contract expiry: final four quarters. Explicit opening-balance credits and special receipts retain their own dated schedules. Mixed future tranches allocate inferred credits by contractual IT MW; purchase capex remains scheduled if delivery slips.",
       "creditTiming": {
        "mode": "final-quarters",
        "quarters": 4
@@ -2044,22 +2044,105 @@
      "wfMarginBasis": "the quarterly waterfall runs at 59%, the adjusted EBITDA margin printed for the first nine months of 2026 (57/56/59/62% from Q4-25 to Q3-26); the per-MW multiple uses 60%, a mature-MW margin between the print and management’s ~70% contract-level zone",
      "basis": "debt 8% (senior notes 9.0-9.75%, DDTL 4.0 SOFR+225/5.9% fixed, DDTL 5.0/5.5 SOFR+450/550, OEM financing; converts 1.75% and 2.875%; Q3-26 net interest $846m on ~$41bn of average debt; unsecured notes traded at mid-teens yields in the mid-October sell-off, per press reports), 16%/yr pool amortisation (DDTLs amortise over 5 yrs, notes bullet), $3bn cash floor; lenders advance 90% of GPU cost on contracted capacity (DDTL 4.0 90% LTC), 50% on spot; the shell is leased (rent inside EBITDA, no shell capex, lease liabilities not double-counted as debt); 10% of capex from 2027 as policy equity at $48.73 (the 10 Nov 2026 close; a 35m-share ATM has been open since mid-October) plus the residual; converts (2031 $2.59bn at $107.80 cap $215.60; 2032 $4.0bn at $119.60 cap $230; 2033 $4.2bn at $97.85 cap $199.70, issued 22 Sep 2026) convert only where the model 2030 price clears the strike; balance sheet at 30 Sep 2026 (Q3 release): debt $46.9bn at carrying value (recourse $41.6bn, non-recourse $5.3bn), cash $4.1bn, restricted cash $2.3bn counted; fully diluted count before converts 616m = 559m weighted-average basic shares in Q3-26 (the 10-Q cover count is pending) + 24m options at $1.84 + 4m warrants at $1.55 + 29m RSUs; discounted 4.14 years from 10 Nov 2026 to end-2030"
     },
-    "capexRules": {
-     "gpu": {
-      "hopper": 25,
-      "blackwell": 36,
-      "rubin": 38,
-      "next": 45
-     },
-     "inflate": {
-      "2027": 1.1
-     },
-     "shell": {
-      "liquid": 0,
-      "air": 0
-     }
+    "capexQ": {
+     "2023Q4": [
+      1750,
+      0
+     ],
+     "2024Q2": [
+      2250,
+      0
+     ],
+     "2024Q3": [
+      2500,
+      0
+     ],
+     "2024Q4": [
+      2500,
+      0
+     ],
+     "2025Q1": [
+      1500,
+      0
+     ],
+     "2025Q2": [
+      1250,
+      0
+     ],
+     "2025Q3": [
+      4320,
+      0
+     ],
+     "2025Q4": [
+      9360,
+      0
+     ],
+     "2026Q1": [
+      7200,
+      0
+     ],
+     "2026Q2": [
+      16200,
+      0
+     ],
+     "2026Q3": [
+      7200,
+      0
+     ],
+     "2026Q4": [
+      3457,
+      0
+     ],
+     "2027Q1": [
+      6022,
+      0
+     ],
+     "2027Q2": [
+      11462,
+      0
+     ],
+     "2027Q3": [
+      4761,
+      0
+     ],
+     "2027Q4": [
+      33,
+      0
+     ],
+     "2028Q1": [
+      12000,
+      0
+     ],
+     "2028Q2": [
+      12000,
+      0
+     ],
+     "2028Q3": [
+      12000,
+      0
+     ],
+     "2029Q1": [
+      27000,
+      0
+     ],
+     "2030Q1": [
+      13000,
+      0
+     ],
+     "2030Q2": [
+      13000,
+      0
+     ],
+     "2030Q3": [
+      13000,
+      0
+     ],
+     "2030Q4": [
+      13000,
+      0
+     ]
     },
-    "capexBasis": "GPUs + ancillaries per active MW by vintage: $36m Blackwell, +10% on 2027 orders ($39.6m), Rubin ~$38m, next-gen ~$45m; long-run replacement $40m. Blackwell follows SemiAnalysis’s ~$40m/MW IT capex for current AI clusters (GB300 NVL72 at ~$83k per GPU, 12 Nov 2026), above the $25-37m derived from management capex ÷ active MW added (FY25, H1-26); no shell capex — every data centre is leased (10-K: “we lease all of our existing data centers”; $35.5bn of signed-not-commenced leases at 30-Jun-26)",
+    "capexBasis": "Cash capex by quarter follows SemiAnalysis’s CoreWeave model (AI Cloud and TCO Model, 14 Nov 2026). The signed book (3.1 GW, complete by end-2027) has $25.7bn still to pay from Q4-26: $30m per MW delivered Q3-26 to Q4-27, less $11.9bn of equipment already paid for and held in construction in progress at 30-Jun-26 ($9.3bn at 30-Sep-26). Capacity beyond the signed book costs $40m per MW of a new contract ($140k per GPU all-in × 306 GPUs per MW), flat for later cohorts; long-run replacement $40m. Servers are paid one quarter before delivery, so the Q4-27 megawatts are paid for in Q3-27. Earlier quarters are $25m per MW on Hopper and $36m on Blackwell. SemiAnalysis notes that guidance implies about $36bn for Q4-26 to end-2027; the page takes their $25.7bn. No shell capex — every data centre is leased (10-K: “we lease all of our existing data centers”; $35.5bn of signed-not-commenced leases at 30-Jun-26)",
     "labels": {
      "shell": "lease",
      "shellRow": "Capex — shell (leased; rent inside EBITDA)",
@@ -2086,7 +2169,7 @@
      [
       "<b>Success-based capex.</b> Contracted revenue more than covers capex within the contract term; each deployment is financed by a self-amortising delayed-draw term loan plus prepayments. DDTL 4.0 ($8.5bn, SOFR+225 / 5.9% fixed, non-recourse, A3) advances 90% of cost; DDTL 5.5 ($2.6bn, SOFR+550) finances 3-year contracts.<span class=\"src\">8-Ks 30 Mar, 15 May, 7 Aug 2026</span>",
       "<b>Debt is $46.9bn, up $11bn in a quarter.</b> Recourse $41.6bn and non-recourse $5.3bn at 30 September, including a new $4.2bn 2.875% convertible due 2033 and the $2.6bn DDTL 5.5. Net interest ran $846m in Q3 against $2.26bn of adjusted EBITDA and is guided to $1.05–1.15bn for Q4. The unsecured notes sold off to mid-teens yields in mid-October.<span class=\"src\">Q3-26 release · 8-K 22 Sep 2026 · press</span>",
-      "<b>The catch:</b> prepayments are 15–25% of contract value and lenders advance 90% only against signed take-or-pay; the company expects ~$9bn of prepayments and deposits in the next three months. Unsigned capacity needs ~$16.5m of equity per MW, and new equity now prices near $49 — the ATM has been open since mid-October — against placements at $87 and $109 earlier in the year.<span class=\"src\">Q3-26 release · 424B5 17 Sep 2026</span>"
+      "<b>The catch:</b> prepayments are 15–25% of contract value and lenders advance 90% only against signed take-or-pay; the company expects ~$9bn of prepayments and deposits in the next three months. Unsigned capacity needs ~$20m of equity per MW, and new equity now prices near $49 — the ATM has been open since mid-October — against placements at $87 and $109 earlier in the year.<span class=\"src\">Q3-26 release · 424B5 17 Sep 2026</span>"
      ],
      [
       "<b>Common calculation, different costs.</b> The steady-state multiple is recomputed from horizon earned revenue per IT MW. Company margins, leased or owned shell costs, maintenance, tax and discount assumptions remain explicit.",
@@ -2098,7 +2181,7 @@
      ]
     ],
     "footer": {
-     "sources": "Q3-26 results release (8-K, 10 Nov 2026); 8-Ks of 17 and 22 Sep 2026 (ATM programme, 2033 convertible notes); SemiAnalysis “Neoclouds 3Q2026 Update” (Nov 2026, owner export) for site timing; Q2-26 10-Q (filed 12 Aug 2026), Q1-26 10-Q, FY25 10-K (2 Mar 2026), IPO 424B4; 8-Ks for DDTL 3.0/4.0/5.0/5.5, both convertible issues, the senior notes, the NVIDIA and Jane Street placements, the OpenAI, Meta and NVIDIA order forms; FactSet corrected transcripts Q1-25 to Q2-26 (IR CDN); Core Scientific, Applied Digital and Galaxy filings for lease terms; Epoch AI satellite site assessments; SemiAnalysis ClusterMAX and public GPU index.",
+     "sources": "Q3-26 results release (8-K, 10 Nov 2026); 8-Ks of 17 and 22 Sep 2026 (ATM programme, 2033 convertible notes); SemiAnalysis “Neoclouds 3Q2026 Update” (Nov 2026, owner export) for site timing; SemiAnalysis “Introducing Our CoreWeave Model: The Fleet’s Second Life” and the AI Cloud and TCO Model workbook (14 Nov 2026, owner export) for cash capex; Q2-26 10-Q (filed 12 Aug 2026), Q1-26 10-Q, FY25 10-K (2 Mar 2026), IPO 424B4; 8-Ks for DDTL 3.0/4.0/5.0/5.5, both convertible issues, the senior notes, the NVIDIA and Jane Street placements, the OpenAI, Meta and NVIDIA order forms; FactSet corrected transcripts Q1-25 to Q2-26 (IR CDN); Core Scientific, Applied Digital and Galaxy filings for lease terms; Epoch AI satellite site assessments; SemiAnalysis ClusterMAX and public GPU index.",
      "model": "Shared pricing and contract-cohort model. Existing commitments, estimated coverage, same-hardware renewals and new business are distinguished. Pricing, expiry and continuity assumptions are exposed with their evidence. Company financing and capex retain the dated research snapshot."
     },
     "modelAsOf": "2026-09-15",
@@ -4180,7 +4263,8 @@
    "plannedRaise": 250,
    "basis": {
     "plannedRaise": "$250M buffer retained: the company anticipates no equity for the announced projects (Riot cash equity need $0.8-1.5B through mid-2028 against ~$1.2B of liquidity plus contracted rent, Q3-26 deck); holds only if project debt closes at 80-90% loan-to-cost",
-    "tier": "IG — owner scarcity ruling of 2026-06-29 retained. The book is AMD (50 MW / 10 yr) and Anthropic PBC (1,101 MW: Rockdale 191 MW / 20 yr and Corsicana 910 MW / 15 yr). Rockdale's high-investment-grade credit support is still unsigned and none is disclosed for Corsicana"
+    "tier": "IG — owner scarcity ruling of 2026-06-29 retained. The book is AMD (50 MW / 10 yr) and Anthropic PBC (1,101 MW: Rockdale 191 MW / 20 yr and Corsicana 910 MW / 15 yr). Rockdale's high-investment-grade credit support is still unsigned and none is disclosed for Corsicana",
+    "remainingCapex": "$7,738M at 30 Sep 2026: Corsicana 910 MW x $6.0M/MW = $5,460M ($2.0M site/power + up to $4.0M module reimbursement to Anthropic; signed after the quarter, nothing spent); Rockdale 191 MW x $11.5M midpoint = $2,197M (Q3 deck: $2.1-2.3B incremental); AMD second 25 MW ~$81M (Q2 deck; upper bound). AMD tenant fit-out is reimbursed and excluded [edgar: Q3 10-Q, Q3/Q2 decks]"
    },
    "thesis": "Corsicana is leased: 910 MW to Anthropic on a binding 15-year powered-land lease, taking the contracted book to 1,151 IT MW and about $2.2B of average annual NOI. The open question is delivery and financing — $7.7-7.9B of capex and $6.1-7.0B of project debt still to raise — on one tenant's credit.",
    "verified": {
@@ -4228,7 +4312,8 @@
      "source": "Q3-26 10-Q (Part II Item 5, Note 3) + PR + deck 11/4/26: triple-net POWERED LAND lease, signed 10/28/26 by Riot Corsicana LLC, effective and binding 11/4/26; 910 MW critical IT on the full 1.0 GW utility load (tenant modular design replaces Riot's 756 MW Tier-3 plan); base rent $130 per kW-month with 3% annual escalators, take-or-pay, power passed through at cost; ~$28B base rent over a term ending 15 years after Phase 3 commencement (two 5-yr tenant options excluded); management ~$1.8B average annual NOI at ~99% margin (= $1.98M per IT MW-yr) BEFORE amortising up to $3.64B of module reimbursements to the tenant. Phases: 400 MW (first block 6/28/27, full 9/11/27), 200 MW (12/24/27-1/28/28), 310 MW (7/30/28). RIOT CAPITAL $5.5B = ~$1.8B site and electrical work + up to $3.64B ($4.0M per IT MW achieved) reimbursed to the tenant after each phase pays rent, conditional on financing; illustrative non-recourse project debt $4.4-4.9B launching 2027; fallback if unfinanced: tenant funds the modules and takes rent credits at 12% interest over the rest of the term. Late delivery: rent credits after 60 days, phase termination right after 270 days. The lease text is filed (redacted) with the FY26 10-K."
     }
    ],
-   "sharesReported": 375.18
+   "sharesReported": 375.18,
+   "remainingCapex": 7738
   },
   {
    "tk": "BTDR",
@@ -4484,7 +4569,8 @@
    "plannedRaise": 1000,
    "basis": {
     "plannedRaise": "ATM cut to $700M, converts preferred; Tydal lease → project debt",
-    "equityDiscount": "Jihan Wu ~75% voting control + foreign-private-issuer + controlled-company + index exclusion"
+    "equityDiscount": "Jihan Wu ~75% voting control + foreign-private-issuer + controlled-company + index exclusion",
+    "remainingCapex": "$350M: Tydal Ph1+Ph2 (121 IT MW) remaining Volta-lease capex per the CFO on the Q3 call, 10 Nov 2026, read as at 30 Sep (~$500M at signing, 6-K 4 Aug 2026; ~$250M in the call outlook). No project debt issued. Lease credited effective by owner ruling; the ~$1.3B LC backstop is still anticipated, not issued [6-K + call]"
    },
    "thesis": "The catalyst landed 8/4/26: Tydal went effective at $4.7B/16yr with a 90% NOI margin — $2.16M/MW·yr, the top print on our entire tape — on ~$4M/MW of remaining conversion capex, an NOI-on-cost yield no US build can touch. The book jumps from zero to $4.7B against a ~$6B market cap, with Rockdale/Clarington/Niles (~1GW) still unleased behind it and Tydal financing expected to throw off excess capital. Watch: the tenant's no-fee termination right at year 10, Volta's own credit (LCs cover ~28% of TCV), and the 15% governance discount stays until the structure says otherwise.",
    "verified": {
@@ -4506,7 +4592,8 @@
      "grossTotalM": 4700
     }
    ],
-   "sharesReported": 271.78
+   "sharesReported": 271.78,
+   "remainingCapex": 350
   },
   {
    "tk": "IREN",
@@ -6897,7 +6984,7 @@
    "tier": "proven",
    "contractedPct": 25,
    "termYrs": 15,
-   "netDebt": 1745,
+   "netDebt": -633,
    "shares": 418,
    "price": 14.11,
    "legacyEV": 2600,
@@ -6986,7 +7073,9 @@
     "plannedRaise": "Helios is debt-led: $1.4B project financing facility at 80% loan-to-cost + $2.6B corporate cash/stablecoins + financial-services cash flow; Galaxy repurchased $65M of Class A stock in Q1 2026 rather than issuing. ~$1.5B is a realistic incremental equity contribution to fund the uncontracted multi-GW expansion phases beyond project-debt capacity.",
     "equityDiscount": "Dual-class structure (191.8M Class A vs 198.4M supervoting Class B), founder/Novogratz control, controlled-company governance -> 0.10.",
     "committedDebt": "Galaxy Helios Data Centers II LLC (indirect wholly-owned sub), guaranteed by Galaxy Helios II LLC: $3,507M 9.875% Senior Secured Notes due 2031-08-01, issued at 99.500, closed 2026-07-28 (priced 7/23, launched 7/22). Semi-annual coupon from 2027-02-01; semi-annual amortisation starting no earlier than ten months after project completion; BNY Mellon trustee/collateral agent, Morgan Stanley lead. Funds two buildings / eight data halls = 400MW utility and 260MW critical IT on ~196-260 acres in Dickens County TX, plus debt service reserves. Sits ON TOP of the existing $1.4bn Helios I term loan ($1.1bn drawn at 3/31/26) [edgar]",
-    "shares": "FD 418M vs basic 390.2M (191.8M Class A + 198.4M supervoting Class B, the Up-C pairing with GDH LP units; the ~28M gap to 418M is undocumented in-file — document at the Q3 10-Q share-class table). RULING Richard 2026-09-15: the $896.7M NCI (6/30/26) is NOT charged as a claim senior to common — the Class B shares in the count already carry the LP-unit economics, so charging NCI would count the same economics twice (more-positive treatment, supported by the in-file share-count evidence). Falsifier: the Q3 10-Q share-class table showing the FD count excludes LP-unit economics → add ~$897M to seniorClaims."
+    "shares": "FD 418M vs basic 390.2M (191.8M Class A + 198.4M supervoting Class B, the Up-C pairing with GDH LP units; the ~28M gap to 418M is undocumented in-file — document at the Q3 10-Q share-class table). RULING Richard 2026-09-15: the $896.7M NCI (6/30/26) is NOT charged as a claim senior to common — the Class B shares in the count already carry the LP-unit economics, so charging NCI would count the same economics twice (more-positive treatment, supported by the in-file share-count evidence). Falsifier: the Q3 10-Q share-class table showing the FD count excludes LP-unit economics → add ~$897M to seniorClaims.",
+    "remainingCapex": "~$4,900M at 30 Sep 2026: Helios Ph II estimated construction cost $4.0B (Q3-26 deck) + Ph III 133 MW x $15.4M (Ph II rate; no Ph III budget disclosed) = $6,046M, less $1,152M in construction in progress ($1,172.6M less $20.7M capitalized note interest; Q3 10-Q). Ph I delivered. Ph III at Ph I’s $13.5M/MW gives $4,650M [edgar]",
+    "netDebt": "Restated 12 Nov 2026 to 30 Sep 2026: exchangeable notes $2,147.5M + Helios I loan $1,300M = $3,447.5M, less cash $1,324.8M and the $2,755.8M of Treasuries holding the Helios II note proceeds = -$633M (Q3 10-Q). Stablecoins ($812.5M) are excluded as crypto per spec §5a. The $3,507M Helios II notes stay in committedDebt at face. Shares remain on the 24 Aug basis until the capital verification rolls forward."
    },
    "narrative": "Galaxy is a crypto financial-services franchise (trading, asset management ~$5B AUM + $3.2B staked, lending, ~$650M venture book) being repriced as an AI-infrastructure landlord on the strength of its Helios campus in Dickens County, west Texas. Helios is a converted Bitcoin-mining site leased to CoreWeave: 526 MW of critical IT load contracted across three phases (Phase I 133 MW delivered Apr 2026; Phase II 260 MW H1 2027; Phase III 133 MW) on a 15-year take-or-pay lease expected to generate >$1B average annual revenue at ~90% lease-level EBITDA margin. ERCOT has approved 1.6+ GW total (potential to ~2.5-3.5 GW), so most of the campus is approved-but-uncontracted optionality on top of the signed CoreWeave book.",
    "bull": [
@@ -7082,7 +7171,8 @@
     }
    ],
    "sharesReported": 385.7,
-   "committedDebt": 3507
+   "committedDebt": 3507,
+   "remainingCapex": 4900
   },
   {
    "tk": "HUT",
@@ -7091,7 +7181,7 @@
    "tier": "ig",
    "contractedPct": 45,
    "termYrs": 15,
-   "netDebt": 70,
+   "netDebt": -6283,
    "shares": 131,
    "price": 56.77,
    "legacyEV": 0,
@@ -7201,7 +7291,9 @@
     "sites": "BP ph2 350 IT (AEP 1GW interconnect executed); RB ROFO: OWNER MANDATE 2026-07-08 — assume Fluidstack exercises: tranche 1 400MW graded ESTIMATED (Entergy power expansion pending → not disclosed), balance 600MW rumored; 7GW exclusivity/diligence funnel still NOT credited (attrition evidence)",
     "tier": "ig — OWNER RULING 7/20/26: two 15-yr NNN leases at Beacon Point (704MW to one tenant, $19.6B campus) with the tenant COMPANY-DISCLOSED as 'high-investment-grade' in the 8-K exhibit (unnamed; lease not exhibited), plus Google-backstopped River Bend ($7.0B/245MW) and IG project debt on Ph1; company states 100% of contracted AI capacity is IG-leased or backstopped [edgar]. FALSIFIER: tenant identity revealing sub-IG credit, or exhibited lease terms diverging from the PR || 7/27/26: SA identifies the Beacon Point tenant as NVIDIA (Aa-grade) — owner adopted as probable; falsifier unchanged (identity disclosure)",
     "shares": "FD if-converted 133.7M, filing-derived 7/23/26: basic 123.19M as of 7/20/26 (buyback 8-K: 6,159,439 = 5.0% of current outstanding ×20; = 112.59M 5/4 cover + 9.72M Coatue conversion + ~0.9M ATM/RSU dribble) + 3.35M RSUs + 4.55M PSUs (at target) + 0.07M DSUs + 2.58M options TSM @$5.91 WAEP (all ITM at ~$109) + de-minimis warrants [edgar 10-Q acc 0001104659-26-055891 + 8-K acc 0001104659-26-084862]. Coatue $159.285M accreted principal converted (preferred reading — forced-redemption right live 6/28/26 at 6.6× conv price) → stripped from netDebt (85 → −74); FD identical under either reading. MS's 121M FSDO refuted: stale Q1 weighted-avg + no award overhang",
-    "seniorClaims": "Non-controlling interests $311.4M at 6/30/26 (from $267.5M at 12/31/25) — the American Bitcoin (ABTC) minority. NCI sits ahead of common per house convention, so it belongs in seniorClaims rather than netDebt. Note ABTC's own Class A ATM issuance during H1 2026 (7,755,671 shares, $144.7M gross) dilutes Hut 8's ownership percentage, so this line drifts with ABTC issuance. Q2 10-Q balance sheet [edgar]"
+    "seniorClaims": "Non-controlling interests $311.4M at 6/30/26 (from $267.5M at 12/31/25) — the American Bitcoin (ABTC) minority. NCI sits ahead of common per house convention, so it belongs in seniorClaims rather than netDebt. Note ABTC's own Class A ATM issuance during H1 2026 (7,755,671 shares, $144.7M gross) dilutes Hut 8's ownership percentage, so this line drifts with ABTC issuance. Q2 10-Q balance sheet [edgar]",
+    "remainingCapex": "$8,990M at 30 Sep 2026: River Bend + Beacon Point Ph1 $5,470M = restricted project cash and investments $6,394.5M (Q3 10-Q) less ~$924M construction-interest/debt-service reserves (indentures), both funded entirely at project level (Q3 release); Beacon Point Ph2 $3,520M = 352 MW x $10M, midpoint of River Bend’s disclosed $9-11M/MW (Dec-25 deck; no Ph2 budget disclosed, low confidence) [edgar]",
+    "netDebt": "Restated 12 Nov 2026 to 30 Sep 2026: FalconX $200M + TZRC $26.4M + SAFE $3.3M - cash $156.9M = $70M, less $6,394.5M restricted project cash and investments, plus $41.7M unpaid construction = -$6,283M. The $7.5B of project bonds stay in committedDebt at face and the remaining build is in remainingCapex, so each dollar is charged once (Q3 10-Q)."
    },
    "narrative": "Hut 8 has pivoted decisively from BTC miner to power-first AI data-center LANDLORD: it builds greenfield, owned, NVIDIA-DSX-spec shells and signs 15-year triple-net leases to tenants who bring their own GPUs. Two anchor leases are signed — River Bend (245 MW IT, Louisiana, leased to Fluidstack with a Google payment backstop under a multi-GW Anthropic partnership) and Beacon Point Ph1 (352 MW IT, Texas, to an undisclosed high-IG tenant) — totaling ~597 MW contracted and ~$16.8B base-term value (~$1.1B stabilized annual NOI). Both are funded with IG non-recourse project bonds ($3.25B + $4.25B), keeping the parent low-recourse, while the legacy mining business is carved into separately-listed, ~80%-owned American Bitcoin (ABTC).",
    "bull": [
@@ -7402,7 +7494,8 @@
     }
    ],
    "sharesReported": 120.04,
-   "seniorClaims": 370
+   "seniorClaims": 370,
+   "remainingCapex": 8990
   },
   {
    "tk": "CIFR",
@@ -7411,7 +7504,7 @@
    "tier": "ig",
    "contractedPct": 16,
    "termYrs": 13,
-   "netDebt": 3079,
+   "netDebt": 3799,
    "shares": 484,
    "price": 6.53,
    "legacyEV": 300,
@@ -7537,10 +7630,10 @@
     "plannedRaise": "~$600M ATM registered + per-project equity slices (~$118M Fluidstack expansion; mgmt says it can fund the equity component of the 3rd campus); buildout is ~85% nonrecourse project-bond + convertible funded, so equity is a thin top-up — modelled ~$1.2B cumulative",
     "tier": "IG — direct AWS 15-yr 300MW lease (~$5.5B) plus Google-backstopped Fluidstack book; ~$11.4B contracted revenue anchored by investment-grade counterparties",
     "equityDiscount": "",
-    "committedDebt": "$2,772M project-company cash pro forma October 2026 (Cipher Compute $1,278M + Black Pearl Compute $849M + Stingray Compute $645M, Q3-26 deck) — construction proceeds of the senior secured notes that fund credited sites, netted in netDebt and charged back here; filed restricted cash at 30 Sep 2026 was $2,196.6M",
     "seniorClaims": "~24% Colchis LLC minority (redeemable NCI $25,679k at 6/30/26, from $30,319k at 12/31/25). Basis refined 2026-08-24: Cipher bought 53% of Colchis LLC in Oct-2025 and capital contributions during 1H26 took it to 76%, so the redeemable minority is now 24% [edgar: Q2 10-Q]",
-    "netDebt": "$3,079M company-printed net debt at 30 Sep 2026 pro forma for the 16 Oct 2026 $850M 0% convertible due 2032 (conv ~$15.31, capped call to $28.35) and the exchange of $165.9M of 2030 notes for ~40.7M shares: total debt ~$6,700M ($1,733M 7.125% Cipher Compute + $2,000M 6.125% Black Pearl + $810M 6.000% Stingray secured notes, $1,300M 0% 2031 converts at ~$16.03 and the new 2032s — both out of the money and kept in debt — plus $6.6M of 2030 notes) less unrestricted and project cash [edgar 10-Q 2-Nov-2026, 8-K 16-Oct-2026]",
-    "shares": "FD 484M = 456.4M on the Q3-26 10-Q cover (30 Oct 2026, after ~40.7M exchange shares) + 26.2M Google penny-warrant shares + 1.5M for the $6.6M of 2030 notes left (conv ~$4.45); the 2031 and 2032 converts are out of the money. The Google warrant’s $435M minimum-value test is NOT in this count — see the watch item [edgar]"
+    "netDebt": "$3,079M company-printed net debt at 30 Sep 2026 pro forma for the 16 Oct 2026 $850M 0% 2032 convertible and the exchange of $165.9M of 2030 notes for ~40.7M shares (all three project bonds inside total debt ~$6,700M, less all cash ~$3,621M incl. project-company cash), plus $719.6M of unpaid construction (Q3 10-Q) = $3,799M. Restated 12 Nov 2026: project-company cash is no longer added back through committedDebt; the remaining build is charged through remainingCapex.",
+    "shares": "FD 484M = 456.4M on the Q3-26 10-Q cover (30 Oct 2026, after ~40.7M exchange shares) + 26.2M Google penny-warrant shares + 1.5M for the $6.6M of 2030 notes left (conv ~$4.45); the 2031 and 2032 converts are out of the money. The Google warrant’s $435M minimum-value test is NOT in this count — see the watch item [edgar]",
+    "remainingCapex": "~$1,700M at 30 Sep 2026: Barber Lake $2,710M net cost to Cipher (13 Oct 2026 8-K deck, ex reimbursed/rentalized costs), Black Pearl $1,474M (AWS cap $9.5M/IT MW x 216 less $578M legacy basis), Stingray $735M ($10.5M cap x 70) = $4,919M, less ~$3,215M spent (CIP $3,357M + Black Pearl in service, ex capitalized interest and pipeline). Matches $1,610M construction commitments [edgar]"
    },
    "narrative": "A former Bitcoin miner (Cipher Mining, rebranded Cipher Digital in early 2026) executing one of the cleaner BTC-to-AI landlord pivots: it builds powered data-center shells on owned, cheap-ERCOT Texas land and leases them to hyperscale tenants who bring their own compute. Unlike most peers it has already signed a genuinely investment-grade book — AWS direct (300 MW gross / 216 MW critical IT, 15-yr, ~$5.5B at Black Pearl) and Fluidstack at Barber Lake (207 MW critical IT, 10-yr, Google backstopping ~$333M of obligations), plus a third undisclosed IG-hyperscaler campus — totaling ~$11.4B contracted revenue and ~$787M average annualized NOI. The capital stack is mostly nonrecourse project debt (a $2.0B Black Pearl bond at 6.125%, a $1.7B Cipher Compute/Barber Lake note at 7.125%) plus low-coupon converts, leaving only ~$960M net debt and ~$4.2B cash. The story is execution and lease-up: ~700 MW of HPC is contracted and energizing through late 2026, but the GW-scale prize (McLennan, Mikeska, Colchis, Ulysses) — toward a ~4.2 GW 2030+ ambition — is owned and scheduled but largely uncontracted.",
    "bull": [
@@ -7646,7 +7739,7 @@
     }
    ],
    "thesis": "Undervalued — 700 MW of signed hyperscaler colo plus a ~2 GW queued pipeline credited near-full while the market still treats it as a miner. Re-rates as Barber Lake energizes and the pipeline contracts.",
-   "committedDebt": 2772,
+   "committedDebt": 0,
    "seniorClaims": 25.7,
    "verified": {
     "capital": "2026-11-10",
@@ -7707,7 +7800,8 @@
      "grossTotalM": 2000
     }
    ],
-   "sharesReported": 456.4
+   "sharesReported": 456.4,
+   "remainingCapex": 1700
   },
   {
    "tk": "MARA",
@@ -8022,7 +8116,8 @@
     "equityDiscount": "0.05: 10-Q/A restatement disclosed a material weakness in ICFR (assets-for-demolition impairment), disclosure controls deemed ineffective for 2024-2025; small governance/reporting-quality discount. No founder supervoting (clean one-share-one-vote, which is why the CoreWeave merger could be voted down).",
     "tier": "ig — OWNER RULING 7/28/26: AMD is a NAMED, A-rated counterparty with direct NNN leases (380MW) AND full 15-yr credit support wrapping the neocloud slice (150MW), 8-K filed same day — the strongest IG case in the universe by the CLSK-precedent standard (named + filed + second lease structure). CoreWeave book (~46% of contracted MW) remains non-IG",
     "netDebt": "$2,284M at 30 Sep 2026 (10-Q): notes $4,385.0M ($3,300M 7.75% secured 2031 + $460M 3.00% converts 2029 + $625M 0% converts 2031) less the $460M 2029 converts (conv $11.00, in the money and counted as shares), cash $803.9M and restricted cash $837.6M (incl. the $347.9M debt-service reserve). Revolver $100M and $500M L/C facility unused; the AMD project bond is not yet closed against ~$4.4B of commitments [edgar]",
-    "shares": "FD 431M at ~$12.90: 322.24M on the Q3-26 10-Q cover (2 Nov 2026) + 41.8M 2029 converts if-converted + ~16M RSU/PSU + ~44.8M Tranche 1 warrants by treasury method (94.9M at $6.81, expiring 23 Jan 2027) + 6.3M Tranche 2 penny warrants; the 2031 converts (conv $22.49) and the AMD warrant ($23.47) are out of the money [edgar]"
+    "shares": "FD 431M at ~$12.90: 322.24M on the Q3-26 10-Q cover (2 Nov 2026) + 41.8M 2029 converts if-converted + ~16M RSU/PSU + ~44.8M Tranche 1 warrants by treasury method (94.9M at $6.81, expiring 23 Jan 2027) + 6.3M Tranche 2 penny warrants; the 2031 converts (conv $22.49) and the AMD warrant ($23.47) are out of the money [edgar]",
+    "remainingCapex": "$5,026M at 30 Sep 2026 (estimate): AMD/neocloud 529 MW x $11.5M midpoint of $11-12M/MW = $6,084M (Q2 deck 28 Jul, reaffirmed Q3 call; CFO ~$6B) less ~$1,058M already invested (~$2M/MW; Q3 call: all Core equity for the 530 MW invested from cash). Excludes $1-2M/MW tenant fit-out and the CoreWeave-funded Dalton Ph2 build ($202M pass-through) [edgar + call]"
    },
    "narrative": "Core Scientific is a landlord: it builds powered data-center shells and leases them to CoreWeave, which brings its own GPUs (colocation), under a 12-year, $10B+ take-or-pay book (~$850M average annual rent, ~590 MW across Denton, Dalton, Muskogee, Marble and Austin, ~80-85% facility margin). The CoreWeave all-stock acquisition collapsed in October 2025 when shareholders rejected it as undervalued, so CORZ stays independent and is racing to convert a ~1.9 GW gross / 1.3 GW leasable footprint plus Pecos and Muskogee 1.5 GW expansions into a multi-GW colocation platform. Legacy self-mining is in deliberate runoff (mining assets written down ~$266M, substantially all BTC being sold in 2026 to fund the AI build), so the investable question is how fast it signs a second anchor tenant beyond CoreWeave and energizes the pipeline against a ~$4.4B debt stack.",
    "bull": [
@@ -8192,7 +8287,8 @@
      "source": "8-K + Q2 call 7/28/26: ~150MW modified gross lease across Auburn + Dalton Ph3; AMD provides FULL 15-yr credit support with NO equity step-in rights (mgmt contrast vs other market structures); economics 'in line with market'; Dalton and Auburn now fully leased. Gross pro-rata of the $14B || Q3-26 deck (5 Nov 2026): NOI margin by lease — AMD direct (triple-net) 100%, AMD-backed neocloud 85%, on ~$1.76M of revenue per MW-yr; MW and first delivery by site: Pecos 185 (1H27), Auburn 32 (1H27), Dalton 120 (2H27), Muskogee 82 (2H27), Hunt County 110 (1H28); full 530 MW by end-2028"
     }
    ],
-   "sharesReported": 322.24
+   "sharesReported": 322.24,
+   "remainingCapex": 5026
   },
   {
    "tk": "WULF",
@@ -8320,7 +8416,8 @@
     "seniorClaims": "FIXED $300.0M, not a formula. CORRECTED 2026-08-24: our prior basis carried max($300M floor, 6.8% x Raylan equity) and re-computed the floating leg each sweep. Century Aluminum's own Q2 10-Q states the right is to require the majority holder to purchase the Minority Interest for $300.0 million, starting on the first anniversary of the data center delivering at least 375 MW of critical IT load to customers. There is no equity-linked leg — the put is a fixed dollar amount, so seniorClaims 450 -> 300 and the recompute-each-sweep instruction is retired [edgar: Century Aluminum Q2 10-Q; WULF Q2 10-Q VIE note]",
     "legacy": "$530M Abernathy JV exit receivable ($250M ~immediate, $150M by 12/31/26, ~$130M by 4/30/27) booked ~$500M; 1.18x invested capital || Q3-26: $250M of the Abernathy exit receivable was collected in July 2026 and is in cash; the remaining $280M face ($150M due by 31 Dec 2026, ~$130M by 30 Apr 2027) is in legacyEV, cut 650 → 400",
     "netDebt": "$1,870M at 30 Sep 2026 (10-Q): debt principal $5,725M ($3,200M 7.75% WULF Compute notes + converts $500M 2030 / $1,000M 2031 / $1,025M 2032) less cash $1,602M and restricted cash $753M, with the 2030s (conv ~$8.48) and 2031s (conv ~$12.43) counted as shares and removed here; the 2032s (conv ~$19.94) are out of the money and stay in debt. KNIFE-EDGE: the 2031s sit on their strike at ~$12.5 — as debt, netDebt is $2,870M and the share count ~670M [edgar]",
-    "shares": "FD 751M = 501.5M on the Q3-26 10-Q cover (2 Nov 2026) + 59.0M (2030 converts) + 80.5M (2031 converts, on the strike) + 73.6M Google penny warrants + ~3.6M other warrants + 32.8M unvested awards; the 2032 converts are out of the money [edgar]"
+    "shares": "FD 751M = 501.5M on the Q3-26 10-Q cover (2 Nov 2026) + 59.0M (2030 converts) + 80.5M (2031 converts, on the strike) + 73.6M Google penny warrants + ~3.6M other warrants + 32.8M unvested awards; the 2032 converts are out of the money [edgar]",
+    "remainingCapex": "$4,859M at 30 Sep 2026: WULF Compute (Lake Mariner CB-4/CB-5) $1.0B remaining of ~$3.9B, ex parent-funded tenant fit-out (Q3 deck p.21); Justified 400.8 MW x $11M midpoint of $10-12M/MW = $4,409M less ~$550M equity contributed by 30 Sep incl. the $200M site (Q3 call 6 Nov 2026) = $3,859M. Fluor maximum price not yet set; $329M accrued construction payables not added [edgar + call]"
    },
    "narrative": "TeraWulf is a Bitcoin miner that has pivoted decisively into AI/HPC colocation landlord — it builds powered data-center shells at Lake Mariner (NY) and Abernathy (TX) and leases them to tenants (Core42, Fluidstack) who bring their own GPUs, with Google backstopping ~$3.2B of Fluidstack's lease obligations and holding ~14% pro forma. In Q1 2026 HPC lease revenue ($21M) surpassed mining for the first time, and the company carries a large contracted book (~$12.8B incl. extensions) plus a ~2.2 GW owned, mostly-uncontracted pipeline (Muskie KY 1GW+, Lake Hawkeye, Chesapeake). The thesis is a re-rate from miner to long-duration power/colocation landlord, financed by debt rather than dilution.",
    "bull": [
@@ -8480,7 +8577,8 @@
      "grossTotalM": 19000
     }
    ],
-   "sharesReported": 501.5
+   "sharesReported": 501.5,
+   "remainingCapex": 4859
   },
   {
    "tk": "FRMI",
@@ -9187,7 +9285,7 @@
    "tier": "ig",
    "contractedPct": 66,
    "termYrs": 15,
-   "netDebt": 703,
+   "netDebt": -1447,
    "shares": 391,
    "price": 16.68,
    "legacyEV": 629,
@@ -9344,10 +9442,11 @@
    "basis": {
     "plannedRaise": "~$1B judgmental: APLD funds buildout via $2.15B PF2 senior secured notes (6.75% '31), Macquarie $5B perpetual preferred ($2.25M/MW, 12.75%) + ~$900M NCI + converts; telegraphs minimal common-equity/ATM issuance",
     "tier": "IG — ~1.2 GW under 15-yr take-or-pay, ~65% of revenue backed by U.S. investment-grade hyperscalers (Polaris Forge 2/3, Delta Forge 1); CoreWeave book de-risked to A3 via springing guarantee",
-    "committedDebt": "ComputeCo-2 $2.15B (closed 3/10/26, PF2 200MW; escrow released 6/17/26) + ComputeCo-3 $1.59B (closed 6/16/26, ELN-04) — funded paper only, $430M FNBO revolver capacity excluded",
+    "committedDebt": "ComputeCo-2 $2.15B (closed 3/10/26, PF2 200MW), escrowed at 31 May 2026 with its proceeds credited in netDebt; ComputeCo-3 ($1.59B, closed 6/16/26) post-dates the 31 May balance sheet and is excluded until netDebt rolls forward",
     "seniorClaims": "$3,348M = the $3,285M Macquarie floor CONFIRMED at the FY26 10-K, plus $62.8M of corporate-level redeemable preferred. RESOLVED 2026-08-24: MAM has funded $1,825.0M across four closings (10/6/25 $112.5M + 11/25/25 $450.0M + 12/9/25 $337.5M + 5/29/26 $925.0M); the 1.80x minimum MOIC floor is therefore $3,285M and our carried figure was right. MAM holds 13.5% of TopCo 2 fully-diluted common (NOT the 15% the June deck showed, nor the 10%/$130M our older basis carried). PERIMETER ANSWERED: TopCo 2 wholly owns APLD ComputeCo (ELN-02/03 = Polaris Forge 1) AND APLD ComputeCo 2 (FAR-01/02 = Polaris Forge 2) — so PF1 and PF2, with Delta Forge outside; PF3's inclusion is unconfirmed. WHICH LEG BINDS: on liquidation the 1.80x is expressly INCLUSIVE of common-unit value so common does not stack on top, but on a REDEMPTION available from 4/6/2028 the price is MOIC PLUS 120% of common FMV — so $3,285M is a FLOOR, not a cap. Book redeemable NCI is $1,956.3M and accretes toward the floor at 12.75%. Every incremental MAM dollar under the remaining ~$3.2B of the up-to-$5.0B program (headline $5.0B less $1,825.0M funded; corrected 2026-09-15 vs FY26 10-K) grows the floor by $1.80. Corporate leg: Series E $6.306M + Series E-1 $56.460M = $62.8M of 9.0% cumulative redeemable preferred in temporary equity at 5/31/26 [edgar: FY26 10-K filed 2026-07-29]",
     "legacy": "includes $229M capped-call intrinsic value (strike $9.752/cap $14.72, covers the full 46.1M convert shares; stock far above cap so value is fixed; Ex 10.2 unwind terms preserve it on redemption/early conversion)",
-    "netDebt": "Restated to the FY26 10-K's single as-of date, 5/31/26 (ComputeCo-2 and ComputeCo-3 bonds sit in committedDebt; the convert's $450M principal is removed because its 46.1M if-converted shares are inside fully-diluted shares). Borrowings in netDebt = $2,350.0M (2030 9.250% ComputeCo 1 notes) + $300.0M GS bridge + $56.7M other (Starion Ellendale $8.1M, Cornerstone $9.9M, Starion Term $3.9M, other/SAFE $34.8M) = $2,706.7M; less cash $1,592.0M; less non-ComputeCo-2 restricted cash $411.4M = $703.3M. JUDGEMENT FLAG: the 10-K does not disaggregate restricted cash, so the ~$2,150M ComputeCo-2 escrow allocation (released 6/18/26) is an inference — netting ALL restricted cash gives -$1,447M, netting none gives $1,115M. Post-FYE for the next as-of date: SAFEs repaid 6/2/26 (-$13.3M), the $300M bridge refinanced 6/16/26 by ComputeCo 3 (already in committedDebt), Texas Capital Bank $58.5M term note 6/30/26, revolver upsized to $430M committed with only $65M of standby LCs and no cash borrowings [edgar]"
+    "netDebt": "Restated 12 Nov 2026 at 31 May 2026: $703M less the ~$2,150M ComputeCo-2 bond proceeds held in escrow at 31 May (released 17 Jun) = -$1,447M; ComputeCo-3 ($1.59B, 16 Jun) post-dates the balance sheet, so its paper is not in committedDebt and the build it funds sits in remainingCapex. Borrowings: ComputeCo-1 $2,350M + revolver + other; the convert principal is excluded because its if-converted shares are in fully-diluted shares (FY26 10-K).",
+    "remainingCapex": "$12,700M at 31 May 2026 (the netDebt date): 1,410 signed MW x $12M (midpoint of $11-13M anticipated capex/MW for all five campuses, Jun-26 deck) = $16,920M less ~$4.2B spent on signed sites (PP&E gross $4,314M less blockchain, capitalized interest and spec-build estimates, plus most equipment/construction deposits; FY26 10-K). Range about +/-$1.4B; low confidence [edgar + deck]"
    },
    "narrative": "A pure-play AI data-center landlord that exited its own GPU cloud (spun into ChronoScale, ~97%-owned) precisely so hyperscalers would stop seeing it as a competitor — now leasing purpose-built powered shells under ~15-year take-or-pay leases. It has crossed ~1.41 GW of contracted capacity across four campuses (~$31B base / up to ~$73B with renewals): Ellendale/Polaris Forge 1 (400 MW, CoreWeave, now A3-guaranteed) plus Polaris Forge 2, Polaris Forge 3 and Delta Forge 1 leased to U.S. investment-grade hyperscalers (~65% of revenue IG). The investable question is execution and energization on a ~$3B-per-campus buildout funded largely by project debt, Macquarie's perpetual preferred and NCI rather than common equity.",
    "bull": [
@@ -9514,7 +9613,7 @@
     }
    ],
    "thesis": "Undervalued — ~1.41 GW of 15-yr triple-net leases (~$36B) credited near-full while the market discounts execution and the capital stack. The counterparty mix has shifted: 810 MW / ~$20B (Delta Forge 1, Polaris Forge 3, Delta Forge 2) now sits with a single high-IG hyperscaler, alongside CoreWeave (400 MW, A3 springing guarantee) and Oracle (200 MW). The common is struck behind a Macquarie preferred carried at its 1.80x MOIC floor of $3.3B on $1.825B funded — above the $2.0B book value, and growing with every draw against the $5B programme.",
-   "committedDebt": 3740,
+   "committedDebt": 2150,
    "seniorClaims": 3348,
    "verified": {
     "capital": "2026-11-10",
@@ -9614,7 +9713,8 @@
      "gpuCount": 6144
     }
    ],
-   "sharesReported": 302.4
+   "sharesReported": 302.4,
+   "remainingCapex": 12700
   },
   {
    "tk": "ABTC",
@@ -9700,7 +9800,7 @@
    "tier": "proven",
    "contractedPct": 15,
    "termYrs": 12,
-   "netDebt": 1538,
+   "netDebt": -704,
    "shares": 327,
    "price": 6.57,
    "legacyEV": 450,
@@ -9767,7 +9867,9 @@
    "basis": {
     "plannedRaise": "~$300M kept per owner ruling 7/14/26: mgmt anti-dilution; ~$2B Sandersville build expected project-financeable against the 20yr IG NNN lease — committedDebt when bonds/facility print (watch item)",
     "tier": "proven — OWNER RULING 7/14/26: stay Proven despite the IG anchor (one signed lease = 15% of book, entered on PR). Re-rate trigger going forward: 8-K-confirmed terms plus a second IG lease (e.g. the TX exclusivity converting). IG was quantified at +$4.20/sh and declined.",
-    "committedDebt": "$2,276M 7.875% senior secured notes due 1 Oct 2031 at CSDC Finance I (wholly owned), issued at 98.5 and closed 25 Sep 2026; guaranteed by CSRE Properties Sandersville with a CleanSpark completion guarantee only — project paper funding the credited Sandersville lease, so charged here; its escrowed proceeds are not netted (the 30 Sep 2026 balance sheet is not yet filed) [edgar 8-K 25-Sep-2026]"
+    "committedDebt": "$2,276M 7.875% senior secured notes due 1 Oct 2031 at CSDC Finance I (wholly owned), issued at 98.5 and closed 25 Sep 2026; guaranteed by CSRE Properties Sandersville with a CleanSpark completion guarantee only — project paper funding the credited Sandersville lease, so charged here; its escrowed proceeds are not netted (the 30 Sep 2026 balance sheet is not yet filed) [edgar 8-K 25-Sep-2026]",
+    "remainingCapex": "$2,083M: 175 IT MW Sandersville (Meta/Anviran NNN) x ~$11.9M/IT MW development cost (bond deck, 8-K 17 Sep 2026 Ex.99.1); lease and construction agreement signed 10 Jul 2026, after the 30 Jun net-debt date, so ~nil spent (10-Q 30 Jun 2026 Note 16). Funded by the $2,276M 2031 notes in committedDebt, whose cash proceeds are credited in netDebt [edgar]",
+    "netDebt": "Restated 12 Nov 2026: $1,538M at 30 Jun 2026 less the $2,241.9M of cash raised by the $2,276M 2031 notes at 98.5 (construction and $327.0M debt-service reserve accounts; 8-K 25 Sep 2026, indenture Ex.4.1) = -$704M, so the notes (committedDebt, at face) and the build (remainingCapex) are each charged once. Roll both to 30 Sep with the FY26 10-K."
    },
    "narrative": "CleanSpark is a top-tier U.S. Bitcoin miner (~50 EH/s, ~13,470 BTC treasury, 1.8 GW of contracted power across Georgia/Tennessee/Mississippi/Wyoming) executing a deliberate, capital-disciplined pivot into AI/HPC as a powered-shell LANDLORD — not a GPU owner-operator. Management is explicit: it will \"build the shell, slot in the reference architecture\" per tenant and sign long-term leases with \"Grade A credit quality\" tenants, owning the real estate and power, not the compute. The pivot is real but entirely pre-contract: the AI book has ZERO signed leases or LOIs as of mid-2026 — only basis-of-design negotiations, with Meta cited as the \"clear frontrunner\" for the 250 MW Sandersville, GA campus and advanced talks with an investment-grade hyperscaler. The land grab is genuine: two greenfield ERCOT campuses near Houston (Sealy/Austin County 285 MW, energizing ~207 MW H1 2027; Brazoria County 300 MW, expandable to 600 MW, ~late-2027/early-2028), both fee-simple land with secured/approved power, plus the existing energised Sandersville site being converted from mining to AI. Capital structure is now convert-heavy ($1.84B of 0% notes, ~$1.56B net debt excl. BTC) but un-diluted — mgmt repaid all BTC-backed lines and bought back $463M of stock, and intends to fund the ~$9-11M/MW buildout via project/high-yield debt against future IG leases rather than equity. The investable question is pure execution: can CLSK convert \"frontrunner\" talks into a signed IG anchor lease (the single re-rating event) before the speculative TX capex commits, and is the AI optionality already priced into a stock that has run on Meta headlines?",
    "bull": [
@@ -9859,7 +9961,8 @@
      "source": "PR 7/14/26: $6.6B/20yr/175MW IT, NNN w/ annual escalators, ~100% NOI margin (avg ~$330M/yr); two 5-yr extensions ($11.6B all-in); deliveries begin Q4-27; landlord cost $10-12M/MW; tenant confidential 'high-investment-grade cohort'; same tenant holds LOI+exclusivity over entire 718-acre/885MW TX portfolio. 8-K PENDING — verify on filing || 8-K 17 Sep 2026 (bond-investor presentation, Ex-99.1) and the 25 Sep indenture name the tenant; lease dated 10 Jul 2026 (8-K 14 Jul): 175 MW critical IT, 20-yr NNN + two 5-yr options, 3.0% escalator, ~$6.6B base-term value, ~$330M average annual NOI; rent from 30 Nov 2027, completion March 2028"
     }
    ],
-   "committedDebt": 2276
+   "committedDebt": 2276,
+   "remainingCapex": 2083
   },
   {
    "tk": "BTBT",

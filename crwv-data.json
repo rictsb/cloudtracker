@@ -2,7 +2,7 @@
   "tk": "CRWV",
   "name": "CoreWeave",
   "asOf": "2026-11-10",
-  "kicker": "CoreWeave · NASDAQ · from the Q3-26 results release of 10 Nov and the Q2-26 10-Q",
+  "kicker": "CoreWeave · NASDAQ · from the Q3-26 results release of 10 Nov and the Q2-26 10-Q; capex revised 17 Nov on SemiAnalysis’s model",
   "title": "CoreWeave: from MW to $",
   "sub": "Power › GPUs › CapEx › ARR › Funding › Value",
   "px": {
@@ -1193,55 +1193,55 @@
       0
     ],
     "2026Q4": [
-      5400,
+      3457,
       0
     ],
     "2027Q1": [
-      9900,
+      6022,
       0
     ],
     "2027Q2": [
-      11880,
+      11462,
       0
     ],
     "2027Q3": [
-      11880,
+      4761,
       0
     ],
     "2027Q4": [
-      12540,
+      33,
       0
     ],
     "2028Q1": [
-      11400,
+      12000,
       0
     ],
     "2028Q2": [
-      11400,
+      12000,
       0
     ],
     "2028Q3": [
-      11400,
+      12000,
       0
     ],
     "2029Q1": [
-      25650,
+      27000,
       0
     ],
     "2030Q1": [
-      14625,
+      13000,
       0
     ],
     "2030Q2": [
-      14625,
+      13000,
       0
     ],
     "2030Q3": [
-      14625,
+      13000,
       0
     ],
     "2030Q4": [
-      14625,
+      13000,
       0
     ]
   },
@@ -1310,7 +1310,7 @@
         ]
       ]
     ],
-    "cap": "how ONE active megawatt of new build is paid for · $m per MW, against $40m of GPU cost (2027 vintage) · the shell is leased from Core Scientific, Applied Digital, Galaxy and others, rent inside EBITDA"
+    "cap": "how ONE active megawatt of new build is paid for · $m per MW, against $40m of GPU cost for a new contract (SemiAnalysis) · the shell is leased from Core Scientific, Applied Digital, Galaxy and others, rent inside EBITDA"
   },
   "bridge": {
     "label": "2026 capex guide",
@@ -1323,7 +1323,7 @@
       [
         23.6,
         "var(--s1)",
-        "nine-month purchases of property and equipment (cash-flow statement)"
+        "already paid in the first nine months (purchases of property and equipment, cash-flow statement)"
       ],
       [
         9,
@@ -1473,7 +1473,7 @@
           "amt": 5
         }
       ],
-      "basis": "weighted-average prepayment 15-25% of TCV at signing (424B4/10-K), credited against billings in the final months of the contract; 42% of the $40m GPU cost is $16.8m per MW: 20% of TCV on a 5-yr contract at $16.8m per MW-yr, below the $20-25m management quotes for new 4-5 yr contracts (Q3-26 call) and the top of SemiAnalysis’s $10-16.8m per MW range; deferred revenue $10.0bn at 30-Sep-26 (Q3 release) is the opening balance; the company expects ~$9bn of customer prepayments and deposits in the three months from 10 Nov 2026, which the modeled receipts on the Q4-26 and Q1-27 tranches (~$6bn) do not exceed, credited half in-window (2028-30) and half after 2030 (OpenAI to May-31, Meta to Dec-32) Modeled future receipts retain the capex-based funding assumption; they are not secured financing. Inferred credits use modeled service start and contract expiry: final four quarters. Explicit opening-balance credits and special receipts retain their own dated schedules. Mixed future tranches allocate inferred credits by contractual IT MW; purchase capex remains scheduled if delivery slips.",
+      "basis": "weighted-average prepayment 15-25% of TCV at signing (424B4/10-K), credited against billings in the final months of the contract; 42% of the $40m GPU cost is $16.8m per MW: 20% of TCV on a 5-yr contract at $16.8m per MW-yr, below the $20-25m management quotes for new 4-5 yr contracts (Q3-26 call) and the top of SemiAnalysis’s $10-16.8m per MW range; deferred revenue $10.0bn at 30-Sep-26 (Q3 release) is the opening balance; the company expects ~$9bn of customer prepayments and deposits in the three months from 10 Nov 2026, which the modeled receipts in Q4-26 and Q1-27 (~$4bn, 42% of the cash capex) do not exceed, credited half in-window (2028-30) and half after 2030 (OpenAI to May-31, Meta to Dec-32) Modeled future receipts retain the capex-based funding assumption; they are not secured financing. Inferred credits use modeled service start and contract expiry: final four quarters. Explicit opening-balance credits and special receipts retain their own dated schedules. Mixed future tranches allocate inferred credits by contractual IT MW; purchase capex remains scheduled if delivery slips.",
       "creditTiming": {
         "mode": "final-quarters",
         "quarters": 4
@@ -1695,7 +1695,7 @@
     [
       "<b>Success-based capex.</b> Contracted revenue more than covers capex within the contract term; each deployment is financed by a self-amortising delayed-draw term loan plus prepayments. DDTL 4.0 ($8.5bn, SOFR+225 / 5.9% fixed, non-recourse, A3) advances 90% of cost; DDTL 5.5 ($2.6bn, SOFR+550) finances 3-year contracts.<span class=\"src\">8-Ks 30 Mar, 15 May, 7 Aug 2026</span>",
       "<b>Debt is $46.9bn, up $11bn in a quarter.</b> Recourse $41.6bn and non-recourse $5.3bn at 30 September, including a new $4.2bn 2.875% convertible due 2033 and the $2.6bn DDTL 5.5. Net interest ran $846m in Q3 against $2.26bn of adjusted EBITDA and is guided to $1.05–1.15bn for Q4. The unsecured notes sold off to mid-teens yields in mid-October.<span class=\"src\">Q3-26 release · 8-K 22 Sep 2026 · press</span>",
-      "<b>The catch:</b> prepayments are 15–25% of contract value and lenders advance 90% only against signed take-or-pay; the company expects ~$9bn of prepayments and deposits in the next three months. Unsigned capacity needs ~$16.5m of equity per MW, and new equity now prices near $49 — the ATM has been open since mid-October — against placements at $87 and $109 earlier in the year.<span class=\"src\">Q3-26 release · 424B5 17 Sep 2026</span>"
+      "<b>The catch:</b> prepayments are 15–25% of contract value and lenders advance 90% only against signed take-or-pay; the company expects ~$9bn of prepayments and deposits in the next three months. Unsigned capacity needs ~$20m of equity per MW, and new equity now prices near $49 — the ATM has been open since mid-October — against placements at $87 and $109 earlier in the year.<span class=\"src\">Q3-26 release · 424B5 17 Sep 2026</span>"
     ],
     [
       "<b>Common calculation, different costs.</b> The steady-state multiple is recomputed from horizon earned revenue per IT MW. Company margins, leased or owned shell costs, maintenance, tax and discount assumptions remain explicit.",
@@ -1711,10 +1711,10 @@
     "cap": "Annualized earned revenue is split into existing book (including estimates), assumed renewals, assumed new contracts and spot. Full-capacity contracted run-rate is a separate measure."
   },
   "footer": {
-    "sources": "Q3-26 results release (8-K, 10 Nov 2026); 8-Ks of 17 and 22 Sep 2026 (ATM programme, 2033 convertible notes); SemiAnalysis “Neoclouds 3Q2026 Update” (Nov 2026, owner export) for site timing; Q2-26 10-Q (filed 12 Aug 2026), Q1-26 10-Q, FY25 10-K (2 Mar 2026), IPO 424B4; 8-Ks for DDTL 3.0/4.0/5.0/5.5, both convertible issues, the senior notes, the NVIDIA and Jane Street placements, the OpenAI, Meta and NVIDIA order forms; FactSet corrected transcripts Q1-25 to Q2-26 (IR CDN); Core Scientific, Applied Digital and Galaxy filings for lease terms; Epoch AI satellite site assessments; SemiAnalysis ClusterMAX and public GPU index.",
+    "sources": "Q3-26 results release (8-K, 10 Nov 2026); 8-Ks of 17 and 22 Sep 2026 (ATM programme, 2033 convertible notes); SemiAnalysis “Neoclouds 3Q2026 Update” (Nov 2026, owner export) for site timing; SemiAnalysis “Introducing Our CoreWeave Model: The Fleet’s Second Life” and the AI Cloud and TCO Model workbook (14 Nov 2026, owner export) for cash capex; Q2-26 10-Q (filed 12 Aug 2026), Q1-26 10-Q, FY25 10-K (2 Mar 2026), IPO 424B4; 8-Ks for DDTL 3.0/4.0/5.0/5.5, both convertible issues, the senior notes, the NVIDIA and Jane Street placements, the OpenAI, Meta and NVIDIA order forms; FactSet corrected transcripts Q1-25 to Q2-26 (IR CDN); Core Scientific, Applied Digital and Galaxy filings for lease terms; Epoch AI satellite site assessments; SemiAnalysis ClusterMAX and public GPU index.",
     "model": "Shared pricing and contract-cohort model. Existing commitments, estimated coverage, same-hardware renewals and new business are distinguished. Pricing, expiry and continuity assumptions are exposed with their evidence. Company financing and capex retain the dated research snapshot."
   },
-  "capexBasis": "GPUs + ancillaries per active MW by vintage: $36m Blackwell, +10% on 2027 orders ($39.6m), Rubin ~$38m, next-gen ~$45m; long-run replacement $40m. Blackwell follows SemiAnalysis’s ~$40m/MW IT capex for current AI clusters (GB300 NVL72 at ~$83k per GPU, 12 Nov 2026), above the $25-37m derived from management capex ÷ active MW added (FY25, H1-26); no shell capex — every data centre is leased (10-K: “we lease all of our existing data centers”; $35.5bn of signed-not-commenced leases at 30-Jun-26)",
+  "capexBasis": "Cash capex by quarter follows SemiAnalysis’s CoreWeave model (AI Cloud and TCO Model, 14 Nov 2026). The signed book (3.1 GW, complete by end-2027) has $25.7bn still to pay from Q4-26: $30m per MW delivered Q3-26 to Q4-27, less $11.9bn of equipment already paid for and held in construction in progress at 30-Jun-26 ($9.3bn at 30-Sep-26). Capacity beyond the signed book costs $40m per MW of a new contract ($140k per GPU all-in × 306 GPUs per MW), flat for later cohorts; long-run replacement $40m. Servers are paid one quarter before delivery, so the Q4-27 megawatts are paid for in Q3-27. Earlier quarters are $25m per MW on Hopper and $36m on Blackwell. SemiAnalysis notes that guidance implies about $36bn for Q4-26 to end-2027; the page takes their $25.7bn. No shell capex — every data centre is leased (10-K: “we lease all of our existing data centers”; $35.5bn of signed-not-commenced leases at 30-Jun-26)",
   "prints": {
     "2024Q1": 188.7,
     "2024Q2": 395.4,
@@ -2621,7 +2621,7 @@
       {
         "id": "base",
         "label": "Shared pricing base",
-        "valuePerShare": 133.7862143128866,
+        "valuePerShare": 159.27648971107553,
         "runRateBn": 96.6304,
         "multiple": 2.876965550821744,
         "note": "Existing book, same-hardware renewals and shared new-business pricing."
@@ -2629,7 +2629,7 @@
       {
         "id": "newdown",
         "label": "New prices −20%",
-        "valuePerShare": 67.85496858996005,
+        "valuePerShare": 91.16864810677028,
         "runRateBn": 82.2208,
         "multiple": 2.4124438164373188,
         "note": "Shared new-business prices 20% lower; original existing-book rates protected."
@@ -2637,7 +2637,7 @@
       {
         "id": "newup",
         "label": "New prices +20%",
-        "valuePerShare": 194.3742625582287,
+        "valuePerShare": 222.43339369380152,
         "runRateBn": 111.04039999999999,
         "multiple": 3.222195520224045,
         "note": "Shared new-business prices 20% higher; original existing-book rates protected."
@@ -2645,7 +2645,7 @@
       {
         "id": "renewdown",
         "label": "Renewal prices −20%",
-        "valuePerShare": 109.359023373446,
+        "valuePerShare": 135.11352548794144,
         "runRateBn": 90.83319999999999,
         "multiple": 2.7075714558874604,
         "note": "Same hardware renews at 80% of its original all-in price."
@@ -2653,7 +2653,7 @@
       {
         "id": "retention",
         "label": "80% renewal retention",
-        "valuePerShare": 157.5714545361474,
+        "valuePerShare": 183.6359099467998,
         "runRateBn": 103.55680000000001,
         "multiple": 3.002975652446022,
         "note": "80% renews at each contract expiry; released capacity uses the shared spot assumptions."
@@ -2661,7 +2661,7 @@
       {
         "id": "longterm",
         "label": "Five-year new business, lower price",
-        "valuePerShare": 84.13676741135698,
+        "valuePerShare": 107.13873858795866,
         "runRateBn": 85.8232,
         "multiple": 2.412340956238427,
         "note": "New capacity signs for five years at 15% lower prices; this term spread is an assumption. The normalized post-horizon contract regime also uses five years."
@@ -2669,7 +2669,7 @@
       {
         "id": "slip",
         "label": "Delivery slips two quarters",
-        "valuePerShare": 92.7343194200429,
+        "valuePerShare": 117.42142582663134,
         "runRateBn": 82.6712,
         "multiple": 2.788822243491434,
         "note": "Future deliveries beyond 2027Q4 slip two quarters; disclosed calendar expiries remain fixed. Capex purchases stay on the original calendar."
@@ -2677,7 +2677,7 @@
       {
         "id": "joint",
         "label": "Joint downside",
-        "valuePerShare": 16.070280124446104,
+        "valuePerShare": 35.976441363389,
         "runRateBn": 65.58760000000001,
         "multiple": 2.0755661877872584,
         "note": "New prices and renewal prices fall 20%, spot falls 30%, and future deliveries slip two quarters. Capex purchases stay on the original calendar."
@@ -2685,7 +2685,7 @@
       {
         "id": "legacybook",
         "label": "Legacy book allocations retained",
-        "valuePerShare": 69.35346523539829,
+        "valuePerShare": 91.68245384228544,
         "runRateBn": 82.53960000000001,
         "multiple": 2.424452398139683,
         "note": "Keeps the prior inferred customer-price allocations on unmapped future power tranches. Tests contract coverage uncertainty; not a sourced committed-book case."

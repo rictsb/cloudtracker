@@ -75,14 +75,14 @@ Intuition: the real discount on future compute = discount − trend.
 
 ## Fields (per company, `data.json`)
 - **Move the target:** `model` (owner/landlord/holdco) · `tier` (proven/ig/ig-reit) · `sites[]` {n, mw, owned, region cheap/mid/exp/eu/au, yr, mo, prov disclosed/estimated/rumored} · `contractedPct` · `termYrs` (owner lock) · `mtm` (landlord) · `netDebt` · `committedDebt` (issued project bonds funding credited sites, even if escrowed) · `seniorClaims` (drawn preferred + NCI) · `shares` (fully diluted) · `legacyEV` · `btc` · `eth` · `stake` {tk, pct} · `plannedRaise` · `equityDiscount`.
-- **Need a `basis` note:** `plannedRaise`, non-Proven `tier`, `equityDiscount`, `committedDebt`, `seniorClaims`.
+- **Need a `basis` note:** `plannedRaise`, non-Proven `tier`, `equityDiscount`, `committedDebt`, `remainingCapex`, `seniorClaims`.
 - **Coverage-screen only (display, never touch the engine):** `sharesReported` (basic shares for the reported market cap) · `grossTotalM` on each lease (gross headline contract value vs the engine's `noiPerMWyr` NOI).
 - **Reference only:** `narrative`, `thesis`, `bull`, `bear`, `catalysts`, `risks`, `finMix`, `log`, `raises[]` (the raise event registry, spec §6c).
 
 ## Conventions
 - **Provenance = existence** (will the MW energize), not leasing. Leasing risk lives in `contractedPct`.
 - **Uncontracted = upside**, not a markdown: valued at the future (rising) rate, not a spot haircut.
-- **Net debt** = borrowings + finance leases − cash. Exclude operating leases and crypto. **Financing is charged symmetrically with the credit**: issued project bonds funding credited sites count via `committedDebt` even while escrowed (the escrow becomes the building we already credit).
+- **Net debt** = borrowings + finance leases − cash. Exclude operating leases and crypto. **Financing is charged symmetrically with the credit**: issued project bonds funding credited sites count via `committedDebt` even while escrowed, and a signed-lease landlord site credited at finished-building value is charged the company's own capital still to spend on it via `remainingCapex`; escrowed project cash stays in net debt as cash, so each dollar is charged once.
 - **Shares = fully diluted** (if-converted): count in-the-money converts (and remove their principal from net debt), RSUs, ITM warrants; out-of-money converts stay debt.
 - **Dilution** = the realistic equity raise (`plannedRaise`), not full build capex.
 - **Holdco (SOTP)** = stakes (live look-through, diluted through the held name's raise; a controlling stake uses pre-discount equity) + crypto treasuries (live) + legacy − net debt; no sites.

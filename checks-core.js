@@ -22,7 +22,7 @@
     { k: 'sites',   name: 'Site schedules',         guards: 'energization dates & months in range; MW > 0; phased blocks ≤ ~800MW; no duplicates' },
     { k: 'prov',    name: 'Provenance consistency', guards: 'past capacity must be disclosed; 2031+ "disclosed" questioned; contracted% vs rumored-MW tension' },
     { k: 'capital', name: 'Capital structure',      guards: 'shares/price/net-debt sanity; raise vs market cap; claims non-negative; discount bounds; raise registry dated/typed/sourced' },
-    { k: 'basis',   name: 'Judgement discipline',   guards: 'every plannedRaise / non-Proven tier / equityDiscount / committedDebt / seniorClaims carries a sourced basis' },
+    { k: 'basis',   name: 'Judgement discipline',   guards: 'every plannedRaise / non-Proven tier / equityDiscount / committedDebt / remainingCapex / seniorClaims carries a sourced basis' },
     { k: 'stakes',  name: 'Stake integrity',        guards: 'stake targets tracked; pct in (0,1]; no self-stakes or cycles at any depth' },
     { k: 'fresh',   name: 'Freshness',              guards: 'thesis present & ≤3 sentences; developments log recency; filing-verification age' },
     { k: 'leases',  name: 'Lease registry',         guards: 'every leaseId resolves; signed NOI within sane bounds; effective leases map to sites; sources present; leased sites disclosed; contracted% ≈ leased share; gross contract value ≥ NOI base-term' },
@@ -414,7 +414,8 @@
       failIf('capital', id, c.contractedPct < 0 || c.contractedPct > 100, 'contractedPct out of range');
       failIf('capital', id, !!c.equityDiscount && (c.equityDiscount < 0 || c.equityDiscount > 0.5), 'equityDiscount out of range');
       failIf('capital', id, (c.plannedRaise || 0) < 0, 'negative plannedRaise');
-      failIf('capital', id, (c.committedDebt || 0) < 0 || (c.seniorClaims || 0) < 0, 'negative committedDebt/seniorClaims');
+      failIf('capital', id, (c.committedDebt || 0) < 0 || (c.seniorClaims || 0) < 0 || (c.remainingCapex || 0) < 0, 'negative committedDebt/remainingCapex/seniorClaims');
+      failIf('capital', id, c.remainingCapex != null && (!Number.isFinite(c.remainingCapex) || c.model !== 'landlord'), 'remainingCapex must be a finite number on a landlord');
       warnIf('capital', id, (c.plannedRaise || 0) > c.shares * c.price * 3, `plannedRaise ${c.plannedRaise} > 3x market cap — check`);
 
       /* capital-raise registry (spec §6c) — dated facts, display-only; returns derive from the ledger */
@@ -437,6 +438,7 @@
       failIf('basis', id, c.tier !== 'proven' && !bz.tier, 'non-Proven tier without basis');
       failIf('basis', id, (c.equityDiscount || 0) > 0 && !bz.equityDiscount, 'equityDiscount without basis');
       failIf('basis', id, (c.committedDebt || 0) > 0 && !bz.committedDebt, 'committedDebt without basis');
+      failIf('basis', id, (c.remainingCapex || 0) > 0 && !bz.remainingCapex, 'remainingCapex without basis');
       failIf('basis', id, (c.seniorClaims || 0) > 0 && !bz.seniorClaims, 'seniorClaims without basis');
 
       if (c.stake) {

@@ -13,7 +13,7 @@ const own = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
 const BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 const COMPANY_FIELDS = {
   shares:[0.000001,1000000,'million shares'], netDebt:[-1000000,1000000,'USD million'],
-  plannedRaise:[0,1000000,'USD million'], committedDebt:[0,1000000,'USD million'], seniorClaims:[0,1000000,'USD million'],
+  plannedRaise:[0,1000000,'USD million'], committedDebt:[0,1000000,'USD million'], remainingCapex:[0,1000000,'USD million'], seniorClaims:[0,1000000,'USD million'],
   contractedPct:[0,100,'percent'], termYrs:[0,50,'years'], signedRate:[0.000001,100,'USD million/IT MW/year'],
   genAccess:[0,2,'multiple'], signedRegionFactor:[0.000001,2,'multiple'], equityDiscount:[0,0.99,'fraction']
 };

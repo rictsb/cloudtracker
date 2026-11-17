@@ -103,21 +103,22 @@
       const ev=gross*hair*dfac;
       return{gross,ev,contractedEV:ev*contractedShare,expectedEV:ev*(1-contractedShare),hair,yrs,dfac,ppm,contractedShare,dr,calc};}
     function value(c){let ev=0,cEV=0,eEV=0;const segs=[];c.sites.forEach(s=>{const sv=siteValue(c,s);ev+=sv.ev;cEV+=sv.contractedEV;eEV+=sv.expectedEV;segs.push({s,...sv});});ev+=legacyOf(c);
-      // claims senior to common: net debt + ISSUED project bonds funding credited sites (committedDebt, even if escrowed) + drawn preferred/NCI (seniorClaims)
-      const claims=c.netDebt+(c.committedDebt||0)+(c.seniorClaims||0);
-      const equityPre=ev-claims,equity=equityPre*(1-(c.equityDiscount||0)),px=priceOf(c);
       // Funding dilution: charge only the REALISTIC equity each name actually issues (its ATM / telegraphed
       // raises, `plannedRaise`), NOT full build capex — the rest is debt / prepayments / project finance, and a
       // revenue multiple already embeds capital intensity. New shares raised at the live price; a global
       // `dilutionStress` dial scales every planned raise. Built-out equity is spread over the funded share count.
       const equityRaise=(c.plannedRaise||0)*(A.dilutionStress!=null?A.dilutionStress:1);
+      // claims senior to common: net debt + ISSUED project bonds funding credited sites (committedDebt, even if escrowed) + own capital still to
+      // spend on signed-lease sites credited at finished-building value (remainingCapex) + drawn preferred/NCI (seniorClaims)
+      const remainingCapex=c.remainingCapex||0,claims=c.netDebt+(c.committedDebt||0)+remainingCapex+(c.seniorClaims||0);
+      const equityPre=ev-claims,equity=equityPre*(1-(c.equityDiscount||0)),px=priceOf(c);
       const newShares=px>0?equityRaise/px:0, fundedShares=c.shares+newShares;
       const target=equity/fundedShares;
       // Floor target: what the equity is worth if NOTHING more is ever signed — executed contracts + legacy only,
       // net of the same claims, discount and dilution as the headline target (spec: the execution-visibility floor).
       const floorEquity=Math.max(0,cEV+legacyOf(c)-claims)*(1-(c.equityDiscount||0));
       const floorTarget=floorEquity/fundedShares;
-      return{ev,equity,equityPre,claims,contractedEV:cEV,expectedEV:eEV,target,floorTarget,upside:target/px-1,price:px,segs,equityRaise,newShares,fundedShares};}
+      return{ev,equity,equityPre,claims,remainingCapex,contractedEV:cEV,expectedEV:eEV,target,floorTarget,upside:target/px-1,price:px,segs,equityRaise,newShares,fundedShares};}
 
     return { A, BASE, ctx, CFG, YEAR, NOW, HORIZON, SLIDERS, REGION, CONST, TIERS, PROV, PROV_OP, COMPANIES,
              priceOf, btcPrice, ethPrice, stakeValue, legacyOf, prevailingRate, ownerRate, effTrend, leaseUp,

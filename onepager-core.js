@@ -83,12 +83,15 @@
     return { C, N, last, rr, ev, DF, liab, scheduledOwed, unscheduledOwed, sh30, S, convSh, dil, ps, addb, pl, eqTot, issued: last.sh - SH0, year: hy, otmDebt: o.convAsDebt ? 0 : otm, ndc: last.nd + (o.convAsDebt ? CONV : otm) };
   }
 
+  /* the debt-cost sensitivity tests 8%; a page already on 8% tests 10%, so the row always moves */
+  function altRate(F) { return Math.abs((F.RATE || 0) - .08) < 5e-4 ? .10 : .08; }
+
   /* the standard sensitivities every page shows the same way */
   function sensitivities(L, CAPQ, F, ARRC, PX) {
     const base = waterfall(L, CAPQ, F, ARRC).ps;
     const S = [
       [F.MULT_PREMIUM ? 'Default · DCF multiple +' + F.MULT_PREMIUM + '×' : 'Base', {}],
-      ['Debt at 8% instead of ' + Math.round(F.RATE * 100) + '%', { rate: .08 }],
+      ['Debt at ' + Math.round(altRate(F) * 100) + '% instead of ' + Math.round(F.RATE * 100) + '%', { rate: altRate(F) }],
       ['Equity raised at today’s price, not $' + F.EQ_PX, { eqPx: PX }],
       ['Prepayments kept as funding, never credited back', { noCredit: true }],
       ['Converts carried as debt, not converted', { convAsDebt: true }],
@@ -121,5 +124,5 @@
     return { blend: (1 - ss) * c + ss * s, contracted: c, spot: s };
   }
 
-  return { waterfall, sensitivities, steadyMultiple, steadyValue, QS };
+  return { waterfall, sensitivities, altRate, steadyMultiple, steadyValue, QS };
 });

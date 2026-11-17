@@ -158,6 +158,7 @@
           netDebt: c.netDebt,
           netDebtM: c.netDebt,
           committedDebtM: c.committedDebt || 0,
+          remainingCapexM: v.remainingCapex || 0,
           seniorClaimsM: c.seniorClaims || 0,
           claimsM: v.claims,
           equityPreDiscountM: v.equityPre,

@@ -186,7 +186,7 @@ function analyze(data, marks = {}, options = {}) {
       { model: c.model, signedRegionFactor: c.signedRegionFactor });
     if (holdco) for (const f of ['capacity', 'economics']) row.tests[f] = { status: 'not-applicable', summary: 'Holding-company assets require a look-through claim analysis; GPU/MW parity does not apply.' };
     const badCapital = ['shares', 'price'].filter(k => !positive(c[k]));
-    for (const k of ['netDebt', 'plannedRaise', 'committedDebt', 'seniorClaims']) if ((k === 'netDebt' || c[k] != null) && (!finite(c[k]) || (k !== 'netDebt' && c[k] < 0))) badCapital.push(k);
+    for (const k of ['netDebt', 'plannedRaise', 'committedDebt', 'remainingCapex', 'seniorClaims']) if ((k === 'netDebt' || c[k] != null) && (!finite(c[k]) || (k !== 'netDebt' && c[k] < 0))) badCapital.push(k);
     if (badCapital.length) add(c, 'funding', 'capital-inputs', 'error', 'Capital inputs cannot support a finite per-share value',
       'Shares and price must be positive; claims and raises need finite values in USD millions. Net cash is allowed as negative net debt.', badCapital.join(', '), src,
       'Correct the input units and reconcile to the capital table before interpreting valuation.', badCapital.map(k => [k, c[k]]));
@@ -246,9 +246,9 @@ function analyze(data, marks = {}, options = {}) {
       }
       add(c, 'funding', 'funding-bridge-missing', 'gap', 'Funding and dilution have only static coverage',
         'The asset model subtracts current claims and divides by shares including planned issuance. It does not prove that construction, maturities, covenants, restricted cash and partner interests can be financed through time.',
-        `${fmt(c.shares)}m existing shares + ${fmt(asset?.newShares)}m modeled issuance; net debt ${fmt(c.netDebt)}m, committed debt ${fmt(c.committedDebt || 0)}m, senior claims ${fmt(c.seniorClaims || 0)}m.`, src,
+        `${fmt(c.shares)}m existing shares + ${fmt(asset?.newShares)}m modeled issuance; net debt ${fmt(c.netDebt)}m, committed debt ${fmt(c.committedDebt || 0)}m, remaining build cost ${fmt(c.remainingCapex || 0)}m, senior claims ${fmt(c.seniorClaims || 0)}m.`, src,
         'Reconcile the capital table and a dated sources-and-uses bridge, including convertible settlement and minority ownership.',
-        { shares: c.shares, netDebt: c.netDebt, plannedRaise: c.plannedRaise, committedDebt: c.committedDebt, seniorClaims: c.seniorClaims, basis: c.basis, price: engine.priceOf(c) });
+        { shares: c.shares, netDebt: c.netDebt, plannedRaise: c.plannedRaise, committedDebt: c.committedDebt, remainingCapex: c.remainingCapex, seniorClaims: c.seniorClaims, basis: c.basis, price: engine.priceOf(c) });
       continue;
     }
 

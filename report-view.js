@@ -81,7 +81,7 @@
   function scenarioOptions(P, key) {
     const F = P.finance;
     switch (key) {
-      case 'rate8': return { rate: .08 };
+      case 'rate8': return { rate: root.OnePager.altRate(F) };
       case 'equityPrice': return Number.isFinite(P.px.v) && P.px.v > 0 ? { eqPx: P.px.v } : {};
       case 'noCredit': return { noCredit: true };
       case 'convAsDebt': return { convAsDebt: true };
@@ -217,7 +217,7 @@
       ['sec', 'GPUs'], ['Installed', c => f0(c.gi)], ['Commissioned', c => f0(c.gc)],
       ['sec', 'Rate'], ['$ per GPU-hr, fleet blend', c => c.bl != null ? n(c.bl, 2) : ''], ['$m per IT MW-yr, fleet blend', c => c.itE > 0 ? f1(c.perMW) : '—'],
       ['sec', 'Revenue'], ['Contracted ARR — ' + P.arrLabel + ', $bn', c => c.arrc != null ? n(c.arrc, 1) : ''], ['Model, $m', c => f1(c.rev)], ['Street, $m', c => c.st != null ? f0(c.st) : ''], ['Run-rate, $bn', c => n(c.rr, 1)],
-      ['sec', 'Cash'], ['EBITDA at ' + p0(F.M) + ', $m', c => f0(c.eb)], ['Capex — GPUs + ancillaries, by vintage', c => f0(c.capG)], [lb.shellRow, c => f0(c.capS)], ['Capex, total', c => f0(c.capex)],
+      ['sec', 'Cash'], ['EBITDA at ' + p0(F.M) + ', $m', c => f0(c.eb)], ['Capex — GPUs + ancillaries', c => f0(c.capG)], [lb.shellRow, c => f0(c.capS)], ['Capex, total', c => f0(c.capex)],
       ['Cash before financing', c => f0(c.cbf), c => c.cbf < 0 ? 'neg' : c.cbf > 0 ? 'pos' : ''],
       ['Customer prepayments received', c => c.r ? f0(c.r.pre) : ''], ['Prepayments credited against fees', c => c.r ? f0(-c.r.cred) : '', c => c.r && c.r.cred > 0 ? 'neg' : ''],
       ['Equity raised', c => c.r ? f0(c.r.eq) : ''], ['Debt drawn', c => c.r ? f0(c.r.draw) : ''],
