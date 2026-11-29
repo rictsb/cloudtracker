@@ -1,6 +1,6 @@
 {
   "ruleVersion": "1.1.1",
-  "asOf": "2026-11-28",
+  "asOf": "2026-11-29",
   "summary": {
     "companies": 22,
     "findings": 117,
@@ -4273,9 +4273,9 @@
   },
   "schemaVersion": 1,
   "status": "ready",
-  "checkedAt": "2026-11-28T11:42:31.804Z",
-  "attemptedAt": "2026-11-28T11:42:31.804Z",
-  "lastSuccessAt": "2026-11-28T11:42:31.804Z",
+  "checkedAt": "2026-11-29T05:01:34.166Z",
+  "attemptedAt": "2026-11-29T05:01:34.166Z",
+  "lastSuccessAt": "2026-11-29T05:01:34.166Z",
   "sourceHash": "55da2fcf08d8a7b26c861c2d68beb3e6fd11e7d40e9bc7975ea11258d20fd981",
   "quoteHash": "c936a5073b32cf0dcdfb6807576a3da6742b126eb214a7694ab3e582ea71f230",
   "modelHash": "7371b84b6ff18c6ab038bafe40dcc29748091fc3fab06ab74087858897ea847a",
@@ -4309,8 +4309,8 @@
       ]
     },
     "run": {
-      "trigger": "schedule",
-      "commit": "542717602f53c4b2a2e209121932bb3fc829875a"
+      "trigger": "workflow_run",
+      "commit": "dbd1493666f4e402d54284c6e74dd130bf83bca3"
     }
   },
   "cadence": {
