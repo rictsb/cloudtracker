@@ -40,11 +40,20 @@
     "SLNH",
     "HIVE"
    ],
-   "summary": null,
-   "brief": null,
-   "facts": [],
-   "view": null,
-   "verify": [],
+   "summary": "1. The video discusses recent developments and news in the AI infrastructure sector including ERCOT policy changes, GPU pricing trends, financing deals, insider buying activity, and site construction progress for companies like IREN, BTDR, SLNH, HIVE, MARA, CORZ.\n\n2. Key facts by company:\n- **IREN**: Anthropic signed a lease agreement with SpaceX for ~325k GPUs at Colossus campus for $1.25B/month; later leased Google ~110k more GPUs for $920M/month.\n- **BTDR**: Tether purchased an additional 3.7M shares of BitDeer at avg price $2.69, taking total to 41.4M shares (close to 18% of outstanding class A shares).\n- **CORZ**: Closed on a $1.25B delayed drawbridge credit agreement with initial draw of $925M and remaining ~$200M undrawn; interest rate SOFA + 3.5%.\n- **MARA**: Closed Longridge energy acquisition, adding 505MW generation capacity (90% authorized to sell today, full 505MW by H1 2027).\n- **SLNH**: Released renderings of Dorothy 3 site; CATI2 site will host >300MW HPC.\n- **HIVE**: Posted comparison showing global wait times for 50MW interconnects range from 10 years (Amsterdam) to 2.5 years (Dallas).\n\n3. Host's view: The hosts express cautious optimism about the sector, noting positive developments like resumed ERCOT approvals and attractive financing rates but emphasize that stock prices remain near 52-week lows despite recent green days. They highlight that while GPU pricing is increasing significantly (60% higher in last 4-5 months), market valuations aren't yet reflecting future growth potential.\n\n4. Worth checking: Verify the specifics of SpaceX's GPU lease agreements with Anthropic and Google, Core Scientific's credit agreement terms, Marathon's Longridge acquisition details, and Tether's BitDeer share purchase against company filings and official announcements.",
+   "brief": "Recent developments and news in the AI infrastructure sector including ERCOT policy changes, GPU pricing trends, financing deals, insider buying activity, and site construction progress for companies like IREN, BTDR, SLNH, HIVE, MARA, CORZ.",
+   "facts": [
+    "**IREN**: Anthropic signed a lease agreement with SpaceX for ~325k GPUs at Colossus campus for $1.25B/month; later leased Google ~110k more GPUs for $920M/month.",
+    "**BTDR**: Tether purchased an additional 3.7M shares of BitDeer at avg price $2.69, taking total to 41.4M shares (close to 18% of outstanding class A shares).",
+    "**CORZ**: Closed on a $1.25B delayed drawbridge credit agreement with initial draw of $925M and remaining ~$200M undrawn; interest rate SOFA + 3.5%.",
+    "**MARA**: Closed Longridge energy acquisition, adding 505MW generation capacity (90% authorized to sell today, full 505MW by H1 2027).",
+    "**SLNH**: Released renderings of Dorothy 3 site; CATI2 site will host >300MW HPC.",
+    "**HIVE**: Posted comparison showing global wait times for 50MW interconnects range from 10 years (Amsterdam) to 2.5 years (Dallas)."
+   ],
+   "view": "The hosts express cautious optimism about the sector, noting positive developments like resumed ERCOT approvals and attractive financing rates but emphasize that stock prices remain near 52-week lows despite recent green days. They highlight that while GPU pricing is increasing significantly (60% higher in last 4-5 months), market valuations aren't yet reflecting future growth potential.",
+   "verify": [
+    "Verify the specifics of SpaceX's GPU lease agreements with Anthropic and Google, Core Scientific's credit agreement terms, Marathon's Longridge acquisition details, and Tether's BitDeer share purchase against company filings and official announcements."
+   ],
    "signal": [
     {
      "tk": "IREN",
