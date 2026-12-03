@@ -4053,7 +4053,7 @@
    "name": "Riot Platforms",
    "model": "landlord",
    "tier": "ig",
-   "contractedPct": 75,
+   "contractedPct": 81,
    "termYrs": 15.6,
    "leaseQ": 3.8,
    "netDebt": -668,
@@ -4066,7 +4066,7 @@
     "Three signed leases, 1,151 critical IT MW: ~$38B of contracted revenue and ~$2.2B of average annual NOI — Corsicana alone is ~$1.8B a year at a ~99% margin",
     "Corsicana is capital-light for a 910 MW campus: $6M of Riot capital per IT MW ($5.5B) against $130 per kW-month rent with 3% escalators — the tenant owns and runs the modules",
     "Execution has proof: AMD 25 MW delivered on time, the next 10 MW due in November 2026; the Rockdale Anthropic build is on its Dec-2027 / Jun-2028 dates",
-    "Owned, energized ERCOT power outside the batch process, with ~200-250 IT MW still leasable at Rockdale plus AMD's 150 MW of expansion rights"
+    "Owned, energized ERCOT power outside the batch process: AMD holds rights over a further 150 IT MW at Rockdale (contract potential 1,301 IT MW on the company's count) and an estimated ~126 IT MW of the 700 MW campus is unallocated beyond that"
    ],
    "bear": [
     "One tenant is 96% of contracted MW; no guarantee, letter of credit or investment-grade backstop is disclosed for Corsicana and Rockdale's credit support is still unsigned",
@@ -4177,13 +4177,13 @@
      "prov": "disclosed"
     },
     {
-     "n": "Rockdale — open capacity (~200-250 IT MW leasable after the AMD rights)",
-     "mw": 225,
+     "n": "Rockdale — unallocated power after the leases and AMD rights (~126 IT MW, sell-side estimate; outside the company's 1,301 IT MW contract potential)",
+     "mw": 126,
      "owned": true,
      "region": "cheap",
      "yr": 2029,
      "mo": 6,
-     "prov": "disclosed"
+     "prov": "estimated"
     }
    ],
    "raises": [
@@ -4198,6 +4198,12 @@
     }
    ],
    "log": [
+    {
+     "d": "2026-11-19",
+     "t": "note",
+     "s": "[sell-side] Northland industry update (capacity and tenant facts only) + [edgar] Q3-26 deck",
+     "x": "Rockdale capacity re-based: the Q3-26 deck counts contract potential at 1,301 IT MW (1,151 leased + AMD's 150 MW of rights) and calls the existing portfolio \"substantially leased\"; Northland estimates ~126 IT MW of the 700 MW campus is still unallocated if AMD takes its 150 MW. The unleased row is cut from 225 MW disclosed to 126 MW estimated. Northland also reports that Anthropic, tenant on 1,101 of the 1,151 leased MW, priced its initial public offering on 18 Nov (~980M shares at $83) — not yet checked against a filing."
+    },
     {
      "d": "2026-11-04",
      "t": "contract",
