@@ -58,6 +58,14 @@ main.iren-page{padding-top:22px}.rp-context{margin-bottom:14px}.rp-hero{margin-b
 
 /* Cohort run-off (spec §6k): a sub-block of the valuation section. */
 .rp-cohorts{margin-top:8px;scroll-margin-top:64px}.rp-cohorts .rp-runoff-facts{border-top:0;padding-top:4px}.rp-cohorts>.rp-fold:last-child{margin-bottom:0}
+.rp-life{margin:2px 0 20px}.rp-life-head{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.rp-life-head strong{font-size:13px;font-weight:600;white-space:nowrap}.rp-life-head span{font-size:11px;line-height:1.5;color:var(--muted)}
+.rp-life-grid{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));gap:8px}.rp-life-choice{border:1px solid var(--line);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:5px;min-width:0;transition:background .15s,border-color .15s}
+.rp-life-choice>span{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:11px;white-space:nowrap}.rp-life-choice small{font-size:9px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#73839c}.rp-life-choice>strong{font-size:16px;font-weight:600;letter-spacing:-.2px}
+.rp-life-choice.selected,.rp-life-choice:hover{border-color:#9bb3e0;background:#f2f6fc}.rp-life-choice.selected>strong{color:var(--blue)}.rp-life-choice:focus-visible{outline:2px solid #345cd0;outline-offset:2px}
+@media(max-width:1050px){.rp-life-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.rp-life-head{display:block}.rp-life-head span{display:block;margin-top:4px}}
+@media(max-width:480px){.rp-life-choice{padding:9px 8px;position:relative}.rp-life-choice>strong{font-size:14px}.rp-life-choice small{position:absolute;top:-7px;right:7px;padding:0 4px;background:#fff;font-size:8px;line-height:13px}.rp-life-choice.selected small,.rp-life-choice:hover small{background:#f2f6fc}}
+@media print{.rp-life-head span,.rp-life-choice:not(.selected){display:none}.rp-life-grid{display:block}.rp-life-choice{display:inline-flex}}
 .rp-runoff-table{min-width:860px}.rp-runoff-table th,.rp-runoff-table td{vertical-align:top;line-height:1.5;padding:12px 10px}.rp-runoff-table thead th,.rp-runoff-table thead th.num{white-space:normal}.rp-runoff-table th:first-child,.rp-runoff-table td:first-child{padding-left:0}.rp-runoff-table tbody th{font-size:12px;font-weight:500;color:#243751;background:none;white-space:normal;min-width:190px;max-width:320px}
 .rp-runoff-table small{display:block;font-weight:400;color:var(--muted);font-size:10px;line-height:1.5;margin-top:3px;white-space:normal}
 .rp-runoff-table tr.rp-theme th{font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#73839c;background:#f5f7fb;padding:9px 10px;max-width:none}

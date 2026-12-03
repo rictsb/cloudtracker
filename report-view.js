@@ -265,6 +265,15 @@
         if(target){e.preventDefault();history.replaceState({},'',location.pathname+location.search+jump.getAttribute('href'));target.scrollIntoView({behavior:root.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
         return;
       }
+      /* chip-life control of the cohort run-off (spec §6k): page state only; CVApp.refresh keeps the reader's place and the focused choice */
+      const pick=e.target.closest && e.target.closest('[data-report-life-link]');
+      if(pick && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey){
+        e.preventDefault();const q=new URLSearchParams(location.search),years=pick.getAttribute('data-report-life-link');
+        q.delete('tab');years==='base'?q.delete('life'):q.set('life',years);
+        history.pushState({},'',location.pathname+(q.size?'?'+q.toString():'')+'#report-cohorts');
+        if(root.CVApp && root.CVApp.refresh)root.CVApp.refresh();
+        return;
+      }
       const choice=e.target.closest && e.target.closest('[data-report-scenario-link]');
       if(choice && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey){
         e.preventDefault();const q=new URLSearchParams(location.search),key=choice.getAttribute('data-report-scenario-link');

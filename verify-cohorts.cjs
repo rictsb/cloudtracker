@@ -121,6 +121,10 @@ for(const c of names){
   assert.ok(ps({rentRise:.03,rentRiseFrom:'today'})<ps({rentRise:.03})&&ps({rentRise:.03})<r.ps,tk+' a rent rise does not lower the value');
   assert.ok(ps({rentRise:.03,rentRunning:R0-10,rentNew:R0-10})>ps({rentRise:.03}),tk+' a lower starting rent does not raise the value');
   assert.ok(ps({leaseTailYears:4})<r.ps&&ps({leaseTailYears:7})<ps({leaseTailYears:4}),tk+' rent past the chips does not lower the value');
+  // a lease length is the chip life plus the empty years left on it, at any chip life; a lease no longer than the chips leaves none
+  near(ps({leaseYears:K.lifeYears+4}),ps({leaseTailYears:4}),1e-12,tk+' a lease four years longer than the chips is not four empty years');
+  near(ps({lifeYears:K.lifeYears-2,leaseYears:K.lifeYears+4}),ps({lifeYears:K.lifeYears-2,leaseTailYears:6}),1e-12,tk+' a shorter chip life does not lengthen the empty years of a fixed lease');
+  near(ps({leaseYears:K.lifeYears-1}),r.ps,1e-12,tk+' a lease shorter than the chips leaves empty years');checks+=3;
   const stepped=C.fromTranches(c,data.researchPricing,{rentRise:.03}).cohorts.flatMap(k=>k.rent.slice(1).map((x,i)=>(x.kwmo-power)/(k.rent[i].kwmo-power)));
   assert.ok(stepped.length>0&&stepped.some(v=>Math.abs(v-1.03)<1e-9)&&stepped.every(v=>Math.abs(v-1)<1e-9||Math.abs(v-1.03)<1e-9),tk+' a rent step is not the stated yearly rise on the rent part alone');
   near(ps({pageMargin:true,rentRise:.03}),ps({pageMargin:true}),1e-12,tk+' the flat-margin basis moved with a rent dial');checks+=6;
@@ -135,6 +139,26 @@ for(const c of names){
    near(part(0,at('ev')),r.ev,1e-6,tk+' cohort values, tax and working capital do not add to the value of the business');near(B[at('ev')].bn,r.ev,1e-9,tk+' bridge enterprise total');
    near(part(0,B.length),B.at(-1).bn,1e-6,tk+' bridge does not add to the equity it shows');near(B.at(-1).bn*1000/P.cohorts.base.sharesM,P.cohorts.base.valuePerShare,1e-6,tk+' bridge equity over shares is not the headline');}
   assert.ok(P.cohorts.tie.maxGap<1e-6,tk+' payload revenue tie');checks+=6+K.scenarios.length;
+  // chip-life control: the payload carries one complete run-off per listed life, and each is the engine at that life
+  if(K.lifeChoices){
+    assert.ok(K.lifeChoices.includes(K.lifeYears)&&K.lifeChoices.every((n,i)=>Number.isInteger(n)&&(!i||n>K.lifeChoices[i-1])),tk+' chip-life choices must be rising whole years that include the base life');
+    assert.deepStrictEqual(P.cohorts.lifeChoices,K.lifeChoices,tk+' payload chip-life choices are stale');
+    assert.deepStrictEqual(Object.keys(P.cohorts.lives).map(Number),K.lifeChoices.filter(n=>n!==K.lifeYears),tk+' payload chip-life blocks do not match the choices');checks+=3;
+    let before=-Infinity;
+    for(const n of K.lifeChoices){
+      const own=n===K.lifeYears,V=own?P.cohorts:P.cohorts.lives[n],L={lifeYears:n},x=C.run(C.fromTranches(c,data.researchPricing,L)),at=tk+' at a '+n+'-year chip life: ';
+      assert.equal(V.lifeYears,n,at+'block carries the wrong life');near(V.base.valuePerShare,x.ps,1e-9,at+'payload value is stale');near(V.base.debtLeftBn,x.R.debt.at(-1),1e-9,at+'debt left at the end');
+      assert.ok(V.base.valuePerShare>before,at+'a longer chip life does not raise the run-off');before=V.base.valuePerShare;
+      const shown=K.scenarios.filter(s=>own||s.d.lifeYears==null);
+      assert.deepStrictEqual(V.scenarios.map(s=>s.id),shown.map(s=>s.id),at+'scenario list');
+      for(const s of shown)near(V.scenarios.find(y=>y.id===s.id).valuePerShare,ps(Object.assign({},L,s.d)),1e-9,at+'scenario '+s.id+' is stale');
+      const B=V.bridge,ev=B.findIndex(b=>b.id==='ev'),part=(a,b)=>sum(B.slice(a,b).filter(y=>y.kind==='delta').map(y=>y.bn));
+      near(part(0,ev),x.ev,1e-6,at+'bridge does not add to the value of the business');near(part(0,B.length),B.at(-1).bn,1e-6,at+'bridge does not add to the equity it shows');
+      near(B.at(-1).bn*1000/V.base.sharesM,V.base.valuePerShare,1e-6,at+'bridge equity over shares is not the value');
+      assert.equal(V.tie.firstGap==null,V.tie.maxGap<1e-6,at+'the revenue tie and its first gap disagree');
+      assert.equal(V.years.at(-1).year,Math.floor(x.mid.at(-1)),at+'year table ends in the wrong year');checks+=9+shown.length;
+    }
+  }
   for(const block of ['costs','finance','tax','receivables'])assert.ok(K[block].basis&&K[block].source?.length,tk+' cohort '+block+' inputs carry no basis or source');
   assert.ok(K.debt.basis&&K.debt.source?.length&&K.debt.secured.basis,tk+' cohort debt schedule carries no basis or source');checks+=2;
   console.log(`  ${tk}: run-off $${r.ps.toFixed(2)} a share (enterprise basis $${r.evPs.toFixed(2)}) beside the page's $${a.W.ps.toFixed(2)}; ${tied} quarters of revenue tied; ${K.scenarios.length} scenarios current`);

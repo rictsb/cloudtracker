@@ -213,7 +213,8 @@
     const premium = cfg.softwarePremium != null ? cfg.softwarePremium : (market.softwarePremium || 0), cal = (R.calibration && R.calibration.rampMult) || 1;
     const life = d.lifeYears != null ? d.lifeYears : K.lifeYears, relet = d.reletIndex != null ? d.reletIndex : (K.reletIndex != null ? K.reletIndex : 1);
     const keep = d.retention != null ? d.retention : (market.renewal && market.renewal.retention != null ? market.renewal.retention : 1);
-    const tail = d.leaseTailYears || 0, pAll = d.priceAll != null ? d.priceAll : 1, pOpen = pAll * (d.priceUnsigned != null ? d.priceUnsigned : 1);
+    /* rent past the chips: leaseYears is a lease length, so the empty years are what is left of it once the chips retire; leaseTailYears states them outright */
+    const tail = d.leaseYears != null ? Math.max(0, d.leaseYears - life) : (d.leaseTailYears || 0), pAll = d.priceAll != null ? d.priceAll : 1, pOpen = pAll * (d.priceUnsigned != null ? d.priceUnsigned : 1);
     const fin = K.finance, costs = K.costs;
     const rateAdd = d.rateAdd || 0, loanRate = fin.loanRate + rateAdd, advance = d.advance != null ? d.advance : fin.advance, spotAdvance = fin.spotAdvance;
     const prepayRatio = d.prepayRatio != null ? d.prepayRatio : fin.prepayRatio, drop = new Set(d.dropGroups || []);
@@ -318,7 +319,8 @@
     const K = c.page.cohorts, ys = years(r), win = ys.filter(y => y.year >= K.dscrWindow[0] && y.year <= K.dscrWindow[1] && y.dscr != null), labels = r.grid.map(g => g.label);
     const tight = win.reduce((a, b) => b.dscr < a.dscr ? b : a, win[0]);
     return { valuePerShare: r.ps, cashPerShare: r.cashPs, evPerShare: r.evPs, evBn: r.ev, equityCashBn: r.equityCash, equityEvBn: r.equityEV, debtBn: r.debt0, cashBn: r.cash0,
-      sharesM: r.shares, convertSharesM: r.convSh, newSharesM: r.newShares, equityRaisedBn: r.equityRaised, peakCorporate: peak(r.R.corp, labels), cashLow: trough(r.R.noNew, labels), dscrMin: tight ? { x: tight.dscr, year: tight.year } : null };
+      sharesM: r.shares, convertSharesM: r.convSh, newSharesM: r.newShares, equityRaisedBn: r.equityRaised, peakCorporate: peak(r.R.corp, labels), cashLow: trough(r.R.noNew, labels), dscrMin: tight ? { x: tight.dscr, year: tight.year } : null,
+      debtLeftBn: r.R.debt[r.R.debt.length - 1] };
   }
   /* the uniform fall in every price, signed contracts included, at which cash reaches zero at its low point with no new corporate borrowing */
   function breakEven(c, market, d) {
@@ -328,40 +330,53 @@
     return 1 - hi;
   }
   function report(c, market, page) {
-    const K = c.page.cohorts, QL = RC.RAMP_QL, M = fromTranches(c, market, {}), r = run(M), head = headline(c, r), pv = a => sum(a.map((x, p) => x * r.df[p]));
-    const groups = K.groups.map(g => {
-      const members = M.cohorts.filter(x => x.group === g.id), sims = r.cohorts.filter(x => x.group === g.id), mw = sum(members.map(x => x.meta.itMW));
-      const wavg = f => mw > 0 ? sum(members.map(x => f(x.meta) * x.meta.itMW)) / mw : null, agg = k => sum(sims.map(x => pv(x[k])));
-      const rateOf = m => m.ss + m.ns > 0 ? (m.ss * m.r0 + m.ns * m.rNew) / (m.ss + m.ns) : null, contracted = sum(members.map(x => (x.meta.ss + x.meta.ns) * x.meta.itMW));
-      const ebitda = agg('ebitda'), capexPV = agg('capex'), resid = agg('residual');
-      const capexBn = sum(members.map(x => x.meta.capexBn));
-      return { id: g.id, name: g.name, note: g.note || null, stage: g.stage, reference: g.reference || null, itMW: mw,
-        firstRevenue: QL(Math.min(...members.map(x => x.meta.rs))), lastRevenue: QL(Math.max(...members.map(x => x.meta.rs))),
-        termEnds: QL(Math.max(...members.map(x => Math.max(x.meta.ss > 0 ? x.meta.end : 0, x.meta.ns > 0 ? x.meta.newEnd : 0)))), retires: QL(Math.max(...members.map(x => x.meta.retire))),
-        signedShare: wavg(m => m.ss), contractShare: wavg(m => m.ctr), ratePerMW: contracted > 0 ? sum(members.map(x => (rateOf(x.meta) || 0) * (x.meta.ss + x.meta.ns) * x.meta.itMW)) / contracted : null,
-        capexBn, prepayBn: sum(members.map(x => x.meta.prepayBn)), loanBn: sum(members.map(x => x.meta.loanBn)), equityBn: sum(members.map(x => x.meta.equityBn)),
-        pvEbitdaBn: ebitda, pvCapexBn: capexPV, pvNetBn: ebitda - capexPV + resid };
-    });
-    const stage = s => sum(groups.filter(g => g.stage === s).map(g => g.pvNetBn));
-    const pvTax = pv(r.R.tax), pvAR = pv(r.R.dAR), pvPrepay = pv(r.T.prepayIn.map((x, p) => x - r.T.credit[p] - r.R.deferred[p]));
-    /* the bridge from cohorts to the headline: every row is a present value at the discount rate, and the rows add to the totals they sit above */
-    const onCash = M.equity.basis !== 'ev', pvNew = pv(r.equitySold), equity = onCash ? r.equityCash : r.equityEV, row = (id, label, bn, kind) => ({ id, label, bn, kind: kind || 'delta' });
-    const bridge = K.stages.map(s => row(s.id, s.name, stage(s.id))).concat([row('tax', 'Tax', -pvTax), row('receivables', 'Customers paying in arrears', -pvAR),
-      row('prepayments', 'Customer prepayments, net of what is earned back', pvPrepay), row('ev', 'Value of the business', r.ev, 'total'),
-      row('debt', 'Debt today', -r.debt0), row('cash', 'Cash today', r.cash0)], pvNew ? [row('newshares', 'Money from new shares', pvNew)] : [],
-      onCash ? [row('financing', 'Loan costs against the discount rate', r.equityCash - r.equityEV)] : [], [row('equity', 'Left for shareholders', equity, 'total')]);
-    const ys = years(r), pageRev = new Map((page.rawQuarters || []).map(q => [q.lbl, q.rev / 1000]));
-    const tie = r.grid.map((g, p) => pageRev.has(g.label) ? { quarter: g.label, pageBn: pageRev.get(g.label), runoffBn: r.T.rev[p] } : null).filter(Boolean);
-    const scenarios = (K.scenarios || []).map(s => { const m = fromTranches(c, market, s.d), x = run(m), h = headline(c, x);
-      return { id: s.id, theme: s.theme || null, label: s.name, note: s.note, valuePerShare: x.ps, evPerShare: x.evPs, equityRaisedBn: x.equityRaised, newSharesM: x.newShares, shortfall: m.equity.shortfall, peakCorporateBn: h.peakCorporate.bn, peakCorporatePeriod: h.peakCorporate.period,
-        dscrMin: h.dscrMin ? h.dscrMin.x : null, dscrYear: h.dscrMin ? h.dscrMin.year : null, priceFallAbsorbed: breakEven(c, market, s.d) }; });
-    return { asOf: c.page.asOf, valuationDate: M.valuationDate, discountRate: M.W, lifeYears: K.lifeYears, pageValuePerShare: page.W.ps, pageYear: page.year,
-      base: Object.assign(head, { priceFallAbsorbed: breakEven(c, market, {}), converted: r.converted.length }),
-      bridge, groups, years: ys.map(y => ({ year: y.year, revenueBn: y.revenue, ebitdaBn: y.ebitda, capexBn: y.capex, prepayInBn: y.prepayIn, creditBn: y.credit, interestBn: y.interest, principalBn: y.principal,
-        taxBn: y.tax, loansDrawnBn: y.draw, cashBn: y.cash, corporateBn: y.corporate, debtBn: y.debt, earningITMW: y.mw, dscr: y.dscr })),
-      scenarios, tie: { quarters: tie.length, pageBn: sum(tie.map(x => x.pageBn)), runoffBn: sum(tie.map(x => x.runoffBn)), maxGap: Math.max(0, ...tie.map(x => Math.abs(x.runoffBn / x.pageBn - 1))) },
+    const K = c.page.cohorts, QL = RC.RAMP_QL, pageRev = new Map((page.rawQuarters || []).map(q => [q.lbl, q.rev / 1000]));
+    if (K.lifeChoices && !K.lifeChoices.includes(K.lifeYears)) throw Error(c.tk + ': the chip-life choices must include the run-off\u2019s own life');
+    /* one complete run-off at a chip life; null is the block's own life. A scenario keeps its own dials on top of the chosen life,
+       and one that sets the chip life itself is shown at the block's own life only */
+    const at = life => {
+      const L = life == null ? {} : { lifeYears: life }, M = fromTranches(c, market, L), r = run(M), head = headline(c, r), pv = a => sum(a.map((x, p) => x * r.df[p]));
+      const groups = K.groups.map(g => {
+        const members = M.cohorts.filter(x => x.group === g.id), sims = r.cohorts.filter(x => x.group === g.id), mw = sum(members.map(x => x.meta.itMW));
+        const wavg = f => mw > 0 ? sum(members.map(x => f(x.meta) * x.meta.itMW)) / mw : null, agg = k => sum(sims.map(x => pv(x[k])));
+        const rateOf = m => m.ss + m.ns > 0 ? (m.ss * m.r0 + m.ns * m.rNew) / (m.ss + m.ns) : null, contracted = sum(members.map(x => (x.meta.ss + x.meta.ns) * x.meta.itMW));
+        const ebitda = agg('ebitda'), capexPV = agg('capex'), resid = agg('residual');
+        const capexBn = sum(members.map(x => x.meta.capexBn));
+        return { id: g.id, name: g.name, note: g.note || null, stage: g.stage, reference: g.reference || null, itMW: mw,
+          firstRevenue: QL(Math.min(...members.map(x => x.meta.rs))), lastRevenue: QL(Math.max(...members.map(x => x.meta.rs))),
+          termEnds: QL(Math.max(...members.map(x => Math.max(x.meta.ss > 0 ? x.meta.end : 0, x.meta.ns > 0 ? x.meta.newEnd : 0)))), retires: QL(Math.max(...members.map(x => x.meta.retire))),
+          signedShare: wavg(m => m.ss), contractShare: wavg(m => m.ctr), ratePerMW: contracted > 0 ? sum(members.map(x => (rateOf(x.meta) || 0) * (x.meta.ss + x.meta.ns) * x.meta.itMW)) / contracted : null,
+          capexBn, prepayBn: sum(members.map(x => x.meta.prepayBn)), loanBn: sum(members.map(x => x.meta.loanBn)), equityBn: sum(members.map(x => x.meta.equityBn)),
+          pvEbitdaBn: ebitda, pvCapexBn: capexPV, pvNetBn: ebitda - capexPV + resid };
+      });
+      const stage = s => sum(groups.filter(g => g.stage === s).map(g => g.pvNetBn));
+      const pvTax = pv(r.R.tax), pvAR = pv(r.R.dAR), pvPrepay = pv(r.T.prepayIn.map((x, p) => x - r.T.credit[p] - r.R.deferred[p]));
+      /* the bridge from cohorts to the headline: every row is a present value at the discount rate, and the rows add to the totals they sit above */
+      const onCash = M.equity.basis !== 'ev', pvNew = pv(r.equitySold), equity = onCash ? r.equityCash : r.equityEV, row = (id, label, bn, kind) => ({ id, label, bn, kind: kind || 'delta' });
+      const bridge = K.stages.map(s => row(s.id, s.name, stage(s.id))).concat([row('tax', 'Tax', -pvTax), row('receivables', 'Customers paying in arrears', -pvAR),
+        row('prepayments', 'Customer prepayments, net of what is earned back', pvPrepay), row('ev', 'Value of the business', r.ev, 'total'),
+        row('debt', 'Debt today', -r.debt0), row('cash', 'Cash today', r.cash0)], pvNew ? [row('newshares', 'Money from new shares', pvNew)] : [],
+        onCash ? [row('financing', 'Loan costs against the discount rate', r.equityCash - r.equityEV)] : [], [row('equity', 'Left for shareholders', equity, 'total')]);
+      const ys = years(r);
+      const tie = r.grid.map((g, p) => pageRev.has(g.label) ? { quarter: g.label, pageBn: pageRev.get(g.label), runoffBn: r.T.rev[p] } : null).filter(Boolean);
+      const apart = tie.filter(x => Math.abs(x.runoffBn / x.pageBn - 1) > 1e-6);
+      const scenarios = (K.scenarios || []).filter(s => life == null || s.d.lifeYears == null).map(s => { const d = Object.assign({}, L, s.d), m = fromTranches(c, market, d), x = run(m), h = headline(c, x);
+        return { id: s.id, theme: s.theme || null, label: s.name, note: s.note, valuePerShare: x.ps, evPerShare: x.evPs, equityRaisedBn: x.equityRaised, newSharesM: x.newShares, shortfall: m.equity.shortfall, peakCorporateBn: h.peakCorporate.bn, peakCorporatePeriod: h.peakCorporate.period,
+          dscrMin: h.dscrMin ? h.dscrMin.x : null, dscrYear: h.dscrMin ? h.dscrMin.year : null, priceFallAbsorbed: breakEven(c, market, d) }; });
+      return { M, view: { lifeYears: life == null ? K.lifeYears : life, base: Object.assign(head, { priceFallAbsorbed: breakEven(c, market, L), converted: r.converted.length }),
+        bridge, groups, years: ys.map(y => ({ year: y.year, revenueBn: y.revenue, ebitdaBn: y.ebitda, capexBn: y.capex, prepayInBn: y.prepayIn, creditBn: y.credit, interestBn: y.interest, principalBn: y.principal,
+          taxBn: y.tax, loansDrawnBn: y.draw, cashBn: y.cash, corporateBn: y.corporate, debtBn: y.debt, earningITMW: y.mw, dscr: y.dscr })),
+        scenarios, tie: { quarters: tie.length, pageBn: sum(tie.map(x => x.pageBn)), runoffBn: sum(tie.map(x => x.runoffBn)), maxGap: Math.max(0, ...tie.map(x => Math.abs(x.runoffBn / x.pageBn - 1))),
+          firstGap: apart.length ? apart[0].quarter : null } } };
+    };
+    /* the block's own life first; then, where the record lists chip-life choices, the same complete run-off at each other life (the page's chip-life control) */
+    const own = at(null), M = own.M, V = own.view, lives = {};
+    (K.lifeChoices || []).filter(n => n !== K.lifeYears).forEach(n => { lives[n] = at(n).view; });
+    return Object.assign({ asOf: c.page.asOf, valuationDate: M.valuationDate, discountRate: M.W, lifeYears: K.lifeYears, pageValuePerShare: page.W.ps, pageYear: page.year,
+      base: V.base, bridge: V.bridge, groups: V.groups, years: V.years, scenarios: V.scenarios, tie: V.tie,
       inputs: { costs: K.costs, finance: K.finance, tax: Object.assign({ rate: M.tax.rate }, K.tax), receivables: K.receivables, debt: K.debt, dscrWindow: K.dscrWindow, basisNote: K.basisNote,
-        newShares: { rule: M.equity.shortfall === 'shares' ? 'shortfall' : 'policy', share: c.page.finance.EQ_SHARE || 0, from: c.page.finance.EQ_FROM || 2027, price: M.equity.issuePrice }, cashFloorBn: M.cash.min, basis: M.equity.basis, sources: K.sources || [] } };
+        newShares: { rule: M.equity.shortfall === 'shares' ? 'shortfall' : 'policy', share: c.page.finance.EQ_SHARE || 0, from: c.page.finance.EQ_FROM || 2027, price: M.equity.issuePrice }, cashFloorBn: M.cash.min, basis: M.equity.basis, sources: K.sources || [] } },
+      K.lifeChoices ? { lifeChoices: K.lifeChoices, lives } : {});
   }
 
   return { run, simulate, years, fromTranches, report, capexByTranche, convShares };

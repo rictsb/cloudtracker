@@ -97,6 +97,8 @@ function assertCanonicalJSON(actual,expected,label='canonical payload',at='$'){
   close(r.ev-r.ndc-r.liab+(p.finance.NONCORE||0),r.ps*r.dil/1000*r.DF);
   const scenarioKeys=['base','rate8','equityPrice','noCredit','convAsDebt','noRestricted','rev90','multLow','multHigh'];
   const pages=['','tab=overview','tab=delivery&metric=gpus','tab=delivery&metric=power','tab=delivery&metric=revenue','tab=evidence',...scenarioKeys.map(x=>'tab=valuation&scenario='+x),'tab=valuation&scenario=unknown'];
+  // report states add the chip-life states of the cohort run-off (spec §6k); a name without the control ignores them
+  const reportPages=pages.concat(['life=4','life=6','life=10&scenario='+scenarioKeys[3],'life=8','life=99','life=x']);
   // (rendered via ReportView in the wave-3 block below — iren-view.js is retired)
   for(const query of ['','tab=financing','tab=outlook','tab=outlook&view=earnings','company=IREN','company=NOTREAL','limit=50']){
     const html=context.ResearchView.render(model,new URLSearchParams(query));assert.ok(!/NaN|undefined|\[object Object\]/.test(html));
@@ -221,7 +223,7 @@ function assertCanonicalJSON(actual,expected,label='canonical payload',at='$'){
       }
     }
     close(W.ev-W.ndc-W.liab+(D.finance.NONCORE||0),W.ps*W.dil/1000*W.DF);
-    for(const query of pages){
+    for(const query of reportPages){
       const h=context.ReportView.render(tk,new URLSearchParams(query));
       assert.ok(!/NaN|\[object Object\]/.test(h),tk+' report emits NaN at '+query);
       assert.ok(undefCount(h)<=undefCount(raw),tk+' report emits unauthored undefined at '+query);
@@ -233,7 +235,14 @@ function assertCanonicalJSON(actual,expected,label='canonical payload',at='$'){
       assert.ok(parts['report-power'].includes('timeline'),'campus power timeline missing');
       assert.ok(parts['report-valuation'].includes('Valuation waterfall'),'graphical valuation waterfall missing');
       assert.equal(h.includes('id="report-cohorts"'),!!D.cohorts,tk+' cohort run-off block does not match the payload at '+query);
-      if(D.cohorts)assert.ok(h.includes('data-runoff-value="'+D.cohorts.base.valuePerShare.toFixed(2)+'"')&&h.includes('$'+N(D.cohorts.pageValuePerShare,2)),tk+' cohort run-off value missing at '+query);
+      if(D.cohorts){
+        const asked=Number(new URLSearchParams(query).get('life')),RO=D.cohorts.lives&&D.cohorts.lives[asked]?D.cohorts.lives[asked]:D.cohorts;
+        assert.ok(h.includes('data-runoff-value="'+RO.base.valuePerShare.toFixed(2)+'"')&&h.includes('data-runoff-life="'+RO.lifeYears+'"')&&h.includes('$'+N(D.cohorts.pageValuePerShare,2)),tk+' cohort run-off value missing at '+query);
+        assert.equal(h.includes('data-runoff-life-note'),RO!==D.cohorts,tk+' chip-life note does not match the selected life at '+query);
+        for(const L of D.cohorts.lifeChoices||[]){const own=L===D.cohorts.lifeYears,V=own?D.cohorts:D.cohorts.lives[L];
+          assert.ok(h.includes('data-report-life-link="'+(own?'base':L)+'"')&&h.includes('run-off value $'+N(V.base.valuePerShare,2)),tk+' chip-life choice '+L+' missing at '+query);}
+        assert.equal((h.match(/class="rp-life-choice selected"/g)||[]).length,D.cohorts.lifeChoices?1:0,tk+' chip-life control must mark exactly one choice at '+query);
+      }
       assert.ok(/<table\b/.test(parts['report-cash-ledger']),'full cash-flow ledger missing');
       assert.equal(parts['report-cash-ledger'],baseLedger,tk+' sensitivity unexpectedly changes the base quarterly ledger');
       assert.ok(h.includes('data-base-value="'+W.ps.toFixed(2)+'"'),tk+' headline lost the canonical base value');
@@ -284,5 +293,5 @@ function assertCanonicalJSON(actual,expected,label='canonical payload',at='$'){
   assert.deepStrictEqual(JSON.parse(JSON.stringify(browserChecks)),JSON.parse(JSON.stringify(nodeChecks)),'Browser and CLI checks differ');
   const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
   for(const match of html.matchAll(/(?:src|href)="(\/(?:[\w.-]+\/)*[\w.-]+\.(?:js|css|svg))"/g))assert.ok(fs.existsSync(path.join(base,match[1])),match[1]);
-  console.log(`PASS: ${companyChecks} company comparisons across ${cases.length} cases; ramp revenue bridges; ${pages.length} complete graphical report states x 4 names (${Object.entries(repFixture).map(([tk,value])=>tk+' $'+value.toFixed(2)).join(' / ')}), all 9 valuation sensitivities plus pricing/renewal paths, matched earned-MW denominators, base ledger invariance and convert reconciliation + compare; canonical research assembly + data freshness; asset-engine canonical baseline parity; 7 research states; live-mark propagation; 7 wave-2 views incl. approvals byte-contract; local asset paths.`);
+  console.log(`PASS: ${companyChecks} company comparisons across ${cases.length} cases; ramp revenue bridges; ${reportPages.length} complete graphical report states x 4 names (${Object.entries(repFixture).map(([tk,value])=>tk+' $'+value.toFixed(2)).join(' / ')}), all 9 valuation sensitivities plus pricing/renewal paths, matched earned-MW denominators, base ledger invariance and convert reconciliation + compare; canonical research assembly + data freshness; asset-engine canonical baseline parity; 7 research states; live-mark propagation; 7 wave-2 views incl. approvals byte-contract; local asset paths.`);
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -2201,13 +2201,22 @@
      "asOf": "2026-12-03",
      "basis": "cash",
      "lifeYears": 8,
+     "lifeChoices": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
      "reletIndex": 1,
      "residualPct": 0,
      "dscrWindow": [
       2027,
       2030
      ],
-     "basisNote": "Each cohort is a delivery of chips with the contracts sold on it, the data-hall cost under it and the loan against it. Megawatts, dates, contract shares and prices are the tranches of the revenue section, unchanged, and capex is the funding section’s cash calendar. A cohort earns its first-term price to the end of that term, then re-lets at the same price (the shared renewal assumption) until the chips are eight years old, and then stops: nothing is assumed after that, no growth and no replacement fleet. Running costs are physical — rent and power per kilowatt, plus operating cost fixed in dollars — so a price change falls straight through to cash profit. Every loan is repaid on its schedule. New shares are sold only when cash would otherwise fall below its floor, at the funding section’s issue price. The value is the cash left for shareholders, discounted at the house rate.",
+     "basisNote": "Each cohort is a delivery of chips with the contracts sold on it, the data-hall cost under it and the loan against it. Megawatts, dates, contract shares and prices are the tranches of the revenue section, unchanged, and capex is the funding section’s cash calendar. A cohort earns its first-term price to the end of that term, then re-lets at the same price (the shared renewal assumption) until the chips retire, eight years after first revenue in the base, and then stops: nothing is assumed after that, no growth and no replacement fleet. Running costs are physical — rent and power per kilowatt, plus operating cost fixed in dollars — so a price change falls straight through to cash profit. Every loan is repaid on its schedule. New shares are sold only when cash would otherwise fall below its floor, at the funding section’s issue price. The value is the cash left for shareholders, discounted at the house rate.",
      "stages": [
       {
        "id": "earning",
@@ -2617,19 +2626,19 @@
       {
        "id": "lease12",
        "theme": "Rent and leases",
-       "name": "Rent runs four years past the chips",
-       "note": "A 12-year lease under eight-year chips, and no new chips go in. Core Scientific’s licences to CoreWeave run 12 years, and CoreWeave’s leases average 12 years remaining.",
+       "name": "Rent runs to the end of a 12-year lease",
+       "note": "No new chips go in when these retire, so the hall is paid for and stands empty for the rest of the lease: four years under eight-year chips, longer if the chips retire sooner. Core Scientific’s licences to CoreWeave run 12 years, and CoreWeave’s leases average 12 years remaining.",
        "d": {
-        "leaseTailYears": 4
+        "leaseYears": 12
        }
       },
       {
        "id": "lease15",
        "theme": "Rent and leases",
-       "name": "Rent runs seven years past the chips",
-       "note": "A 15-year lease, the base term at Applied Digital and Galaxy, with no new chips. A refilled hall earns again; that business is outside the run-off.",
+       "name": "Rent runs to the end of a 15-year lease",
+       "note": "The base term at Applied Digital and Galaxy, again with no new chips: seven empty years under eight-year chips. A refilled hall earns again; that business is outside the run-off.",
        "d": {
-        "leaseTailYears": 7
+        "leaseYears": 15
        }
       },
       {
