@@ -2,7 +2,7 @@
   "tk": "CRWV",
   "name": "CoreWeave",
   "asOf": "2026-11-10",
-  "kicker": "CoreWeave · NASDAQ · from the Q3-26 results release of 10 Nov and the Q2-26 10-Q; capex revised 17 Nov on SemiAnalysis’s model",
+  "kicker": "CoreWeave · NASDAQ · from the Q3-26 results release of 10 Nov and the Q3-26 10-Q of 12 Nov; capex revised 17 Nov on SemiAnalysis’s model, 2027 sites re-phased 19 Nov",
   "title": "CoreWeave: from MW to $",
   "sub": "Power › GPUs › CapEx › ARR › Funding › Value",
   "px": {
@@ -170,32 +170,32 @@
       1495,
       [
         [
-          "2027 Q1 (Dalton, Ellendale 3)",
-          250,
+          "2027 Q1 (Dalton)",
+          100,
           "2027Q1",
           "2027Q1",
           2,
           0
         ],
         [
-          "2027 Q2 (Helios 2 from Q2-27, Kenilworth)",
-          300,
+          "2027 Q2 (Ellendale 3, Kenilworth)",
+          190,
           "2027Q2",
           "2027Q2",
           2,
           0
         ],
         [
-          "2027 Q3 (Lancaster, Chicago)",
-          300,
+          "2027 Q3 (Helios 2 building 1, Lancaster, Chicago)",
+          430,
           "2027Q3",
           "2027Q3",
           2,
           0
         ],
         [
-          "2027 Q4 (Vera Rubin: Meta, Jane Street)",
-          300,
+          "2027 Q4 (Vera Rubin: Meta, Jane Street; Helios 2 building 2)",
+          430,
           "2027Q4",
           "2027Q4",
           2,
@@ -316,61 +316,61 @@
     ],
     [
       "2027Q1",
-      5384.8,
-      5384.8,
+      5047.3,
+      5047.3,
       0,
-      1975,
-      2730,
-      931000,
+      1900,
+      2535,
+      901000,
       {
         "hopper": 329000,
-        "blackwell": 602000,
+        "blackwell": 572000,
         "rubin": 0,
         "next": 0
       }
     ],
     [
       "2027Q2",
-      6622.3,
-      6622.3,
+      5699.8,
+      5699.8,
       0,
-      2250,
-      3120,
-      1041000,
+      2045,
+      2782,
+      959000,
       {
         "hopper": 329000,
-        "blackwell": 712000,
+        "blackwell": 630000,
         "rubin": 0,
         "next": 0
       }
     ],
     [
       "2027Q3",
-      7972.3,
-      7972.3,
+      7094.8,
+      7094.8,
       0,
-      2550,
-      3510,
-      1161000,
+      2355,
+      3341,
+      1083000,
       {
         "hopper": 329000,
-        "blackwell": 832000,
+        "blackwell": 754000,
         "rubin": 0,
         "next": 0
       }
     ],
     [
       "2027Q4",
-      9322.3,
-      9322.3,
+      9029.8,
+      9029.8,
       0,
-      2850,
+      2785,
       3900,
-      1258500,
+      1222750,
       {
         "hopper": 329000,
-        "blackwell": 892000,
-        "rubin": 37500,
+        "blackwell": 840000,
+        "rubin": 53750,
         "next": 0
       }
     ],
@@ -381,11 +381,11 @@
       0,
       3150,
       4290,
-      1333500,
+      1314000,
       {
         "hopper": 329000,
-        "blackwell": 892000,
-        "rubin": 112500,
+        "blackwell": 840000,
+        "rubin": 145000,
         "next": 0
       }
     ],
@@ -396,11 +396,11 @@
       0,
       3450,
       4680,
-      1408500,
+      1389000,
       {
         "hopper": 329000,
-        "blackwell": 892000,
-        "rubin": 187500,
+        "blackwell": 840000,
+        "rubin": 220000,
         "next": 0
       }
     ],
@@ -411,11 +411,11 @@
       0,
       3750,
       5070,
-      1483500,
+      1464000,
       {
         "hopper": 329000,
-        "blackwell": 892000,
-        "rubin": 262500,
+        "blackwell": 840000,
+        "rubin": 295000,
         "next": 0
       }
     ],
@@ -426,11 +426,11 @@
       0,
       3900,
       5070,
-      1521000,
+      1501500,
       {
         "hopper": 329000,
-        "blackwell": 892000,
-        "rubin": 300000,
+        "blackwell": 840000,
+        "rubin": 332500,
         "next": 0
       }
     ],
@@ -441,11 +441,11 @@
       0,
       4238,
       5948,
-      1605375,
+      1585875,
       {
         "hopper": 329000,
-        "blackwell": 892000,
-        "rubin": 384375,
+        "blackwell": 840000,
+        "rubin": 416875,
         "next": 0
       }
     ],
@@ -456,11 +456,11 @@
       0,
       4575,
       5948,
-      1689750,
+      1670250,
       {
         "hopper": 329000,
-        "blackwell": 892000,
-        "rubin": 468750,
+        "blackwell": 840000,
+        "rubin": 501250,
         "next": 0
       }
     ],
@@ -471,11 +471,11 @@
       0,
       4575,
       5948,
-      1689750,
+      1670250,
       {
         "hopper": 329000,
-        "blackwell": 892000,
-        "rubin": 468750,
+        "blackwell": 840000,
+        "rubin": 501250,
         "next": 0
       }
     ],
@@ -486,11 +486,11 @@
       0,
       4575,
       5948,
-      1689750,
+      1670250,
       {
         "hopper": 329000,
-        "blackwell": 892000,
-        "rubin": 468750,
+        "blackwell": 840000,
+        "rubin": 501250,
         "next": 0
       }
     ],
@@ -501,11 +501,11 @@
       0,
       4738,
       6371,
-      1722250,
+      1702750,
       {
         "hopper": 329000,
-        "blackwell": 892000,
-        "rubin": 468750,
+        "blackwell": 840000,
+        "rubin": 501250,
         "next": 32500
       }
     ],
@@ -516,11 +516,11 @@
       0,
       5063,
       6794,
-      1787250,
+      1767750,
       {
         "hopper": 329000,
-        "blackwell": 892000,
-        "rubin": 468750,
+        "blackwell": 840000,
+        "rubin": 501250,
         "next": 97500
       }
     ],
@@ -531,11 +531,11 @@
       0,
       5388,
       7217,
-      1852250,
+      1832750,
       {
         "hopper": 329000,
-        "blackwell": 892000,
-        "rubin": 468750,
+        "blackwell": 840000,
+        "rubin": 501250,
         "next": 162500
       }
     ],
@@ -546,11 +546,11 @@
       0,
       5713,
       7640,
-      1917250,
+      1897750,
       {
         "hopper": 329000,
-        "blackwell": 892000,
-        "rubin": 468750,
+        "blackwell": 840000,
+        "rubin": 501250,
         "next": 227500
       }
     ]
@@ -618,17 +618,17 @@
     ],
     [
       "2027Q1",
-      23.79,
+      21.09,
       0
     ],
     [
       "2027Q2",
-      29.19,
+      24.51,
       0
     ],
     [
       "2027Q3",
-      34.59,
+      32.25,
       0
     ],
     [
@@ -888,52 +888,52 @@
       2.48,
       11,
       null,
-      4100
+      4836
     ],
     [
       "2027Q1",
-      2730,
-      2100,
-      1975,
-      981000,
-      931000,
+      2535,
+      1950,
+      1900,
+      921000,
+      901000,
       0,
-      5384.8,
-      5384.8,
+      5047.3,
+      5047.3,
       0,
-      2.64,
+      2.56,
       18,
       null,
       null
     ],
     [
       "2027Q2",
-      3120,
-      2400,
-      2250,
-      1101000,
-      1041000,
+      2782,
+      2140,
+      2045,
+      997000,
+      959000,
       0,
-      6622.3,
-      6622.3,
+      5699.8,
+      5699.8,
       0,
-      2.9,
+      2.71,
       18,
       null,
       null
     ],
     [
       "2027Q3",
-      3510,
-      2700,
-      2550,
-      1221000,
-      1161000,
+      3341,
+      2570,
+      2355,
+      1169000,
+      1083000,
       0,
-      7972.3,
-      7972.3,
+      7094.8,
+      7094.8,
       0,
-      3.14,
+      2.99,
       18,
       null,
       null
@@ -942,14 +942,14 @@
       "2027Q4",
       3900,
       3000,
-      2850,
-      1296000,
-      1258500,
+      2785,
+      1276500,
+      1222750,
       0,
-      9322.3,
-      9322.3,
+      9029.8,
+      9029.8,
       0,
-      3.38,
+      3.37,
       18,
       null,
       null
@@ -959,13 +959,13 @@
       4290,
       3300,
       3150,
-      1371000,
-      1333500,
+      1351500,
+      1314000,
       0,
       10709.8,
       10709.8,
       0,
-      3.67,
+      3.72,
       19,
       null,
       null
@@ -975,13 +975,13 @@
       4680,
       3600,
       3450,
-      1446000,
-      1408500,
+      1426500,
+      1389000,
       0,
       12134.8,
       12134.8,
       0,
-      3.93,
+      3.99,
       19,
       null,
       null
@@ -991,13 +991,13 @@
       5070,
       3900,
       3750,
-      1521000,
-      1483500,
+      1501500,
+      1464000,
       0,
       13559.8,
       13559.8,
       0,
-      4.17,
+      4.23,
       19,
       null,
       null
@@ -1007,13 +1007,13 @@
       5070,
       3900,
       3900,
-      1521000,
-      1521000,
+      1501500,
+      1501500,
       0,
       14272.3,
       14272.3,
       0,
-      4.28,
+      4.34,
       null,
       null,
       null
@@ -1023,13 +1023,13 @@
       5948,
       4575,
       4237.5,
-      1689750,
-      1605375,
+      1670250,
+      1585875,
       0,
       16030.1,
       15866,
       0,
-      4.56,
+      4.62,
       20,
       null,
       null
@@ -1039,13 +1039,13 @@
       5948,
       4575,
       4575,
-      1689750,
-      1689750,
+      1670250,
+      1670250,
       0,
       17787.9,
       17459.8,
       0,
-      4.81,
+      4.86,
       null,
       null,
       null
@@ -1055,13 +1055,13 @@
       5948,
       4575,
       4575,
-      1689750,
-      1689750,
+      1670250,
+      1670250,
       0,
       17787.9,
       17459.8,
       0,
-      4.81,
+      4.86,
       null,
       null,
       null
@@ -1071,13 +1071,13 @@
       5948,
       4575,
       4575,
-      1689750,
-      1689750,
+      1670250,
+      1670250,
       0,
       17787.9,
       17459.8,
       0,
-      4.81,
+      4.86,
       null,
       null,
       null
@@ -1087,13 +1087,13 @@
       6371,
       4900,
       4737.5,
-      1754750,
-      1722250,
+      1735250,
+      1702750,
       0,
       18697.9,
       18227.6,
       0,
-      4.96,
+      5.01,
       21,
       null,
       null
@@ -1103,13 +1103,13 @@
       6794,
       5225,
       5062.5,
-      1819750,
-      1787250,
+      1800250,
+      1767750,
       0,
       20517.8,
       19763.2,
       0,
-      5.24,
+      5.3,
       21,
       null,
       null
@@ -1119,13 +1119,13 @@
       7217,
       5550,
       5387.5,
-      1884750,
-      1852250,
+      1865250,
+      1832750,
       0,
       22337.7,
       21298.8,
       0,
-      5.51,
+      5.57,
       21,
       null,
       null
@@ -1135,13 +1135,13 @@
       7640,
       5875,
       5712.5,
-      1949750,
-      1917250,
+      1930250,
+      1897750,
       0,
       24157.6,
       22834.5,
       0,
-      5.75,
+      5.81,
       21,
       null,
       null
@@ -1258,9 +1258,9 @@
     "2026Q2": 15.44,
     "2026Q3": 17.64,
     "2026Q4": 19.29,
-    "2027Q1": 23.79,
-    "2027Q2": 29.19,
-    "2027Q3": 34.59,
+    "2027Q1": 21.09,
+    "2027Q2": 24.51,
+    "2027Q3": 32.25,
     "2027Q4": 39.99,
     "2028Q1": 45.69,
     "2028Q2": 51.39,
@@ -1321,19 +1321,14 @@
     "quote": "“full year 2026 capital expenditures of $37 billion to $39 billion, raising the low end of our prior guidance range” — Q3-26 release, 10 Nov 2026",
     "segs": [
       [
-        23.6,
+        30.65,
         "var(--s1)",
-        "already paid in the first nine months (purchases of property and equipment, cash-flow statement)"
+        "capital expenditures in the first nine months on the company’s measure, $14.5bn of it in Q3 (10-Q property note; cash paid was $23.6bn, the rest is in payables and vendor financing)"
       ],
       [
-        9,
+        7.35,
         "var(--s2)",
-        "Q4-26: customer prepayments and deposits expected within three months"
-      ],
-      [
-        5.4,
-        "var(--sunk)",
-        "DDTLs, OEM financing, corporate"
+        "Q4-26 to the guide midpoint, against ~$9bn of customer prepayments and deposits expected within three months and nearly $5bn undrawn on existing DDTLs"
       ]
     ],
     "total": "≈ $38bn",
@@ -1613,7 +1608,7 @@
       "spotShell": 0
     },
     "wfMarginBasis": "the quarterly waterfall runs at 59%, the adjusted EBITDA margin printed for the first nine months of 2026 (57/56/59/62% from Q4-25 to Q3-26); the per-MW multiple uses 60%, a mature-MW margin between the print and management’s ~70% contract-level zone",
-    "basis": "debt 8% (senior notes 9.0-9.75%, DDTL 4.0 SOFR+225/5.9% fixed, DDTL 5.0/5.5 SOFR+450/550, OEM financing; converts 1.75% and 2.875%; Q3-26 net interest $846m on ~$41bn of average debt; unsecured notes traded at mid-teens yields in the mid-October sell-off, per press reports), 16%/yr pool amortisation (DDTLs amortise over 5 yrs, notes bullet), $3bn cash floor; lenders advance 90% of GPU cost on contracted capacity (DDTL 4.0 90% LTC), 50% on spot; the shell is leased (rent inside EBITDA, no shell capex, lease liabilities not double-counted as debt); 10% of capex from 2027 as policy equity at $48.73 (the 10 Nov 2026 close; a 35m-share ATM has been open since mid-October) plus the residual; converts (2031 $2.59bn at $107.80 cap $215.60; 2032 $4.0bn at $119.60 cap $230; 2033 $4.2bn at $97.85 cap $199.70, issued 22 Sep 2026) convert only where the model 2030 price clears the strike; balance sheet at 30 Sep 2026 (Q3 release): debt $46.9bn at carrying value (recourse $41.6bn, non-recourse $5.3bn), cash $4.1bn, restricted cash $2.3bn counted; fully diluted count before converts 616m = 559m weighted-average basic shares in Q3-26 (the 10-Q cover count is pending) + 24m options at $1.84 + 4m warrants at $1.55 + 29m RSUs; discounted 4.14 years from 10 Nov 2026 to end-2030",
+    "basis": "debt 8% (senior notes 9.0-9.75%, DDTL 4.0 SOFR+225/5.9% fixed, DDTL 5.0/5.5 SOFR+450/550, OEM financing; converts 1.75% and 2.875%; Q3-26 net interest $846m on ~$41bn of average debt; unsecured notes traded at mid-teens yields in the mid-October sell-off, per press reports), 16%/yr pool amortisation (DDTLs amortise over 5 yrs, notes bullet), $3bn cash floor; lenders advance 90% of GPU cost on contracted capacity (DDTL 4.0 90% LTC), 50% on spot; the shell is leased (rent inside EBITDA, no shell capex, lease liabilities not double-counted as debt); 10% of capex from 2027 as policy equity at $48.73 (the 10 Nov 2026 close; a 35m-share ATM has been open since mid-October) plus the residual; converts (2031 $2.59bn at $107.80 cap $215.60; 2032 $4.0bn at $119.60 cap $230; 2033 $4.2bn at $97.85 cap $199.70, issued 22 Sep 2026) convert only where the model 2030 price clears the strike; balance sheet at 30 Sep 2026 (Q3 release): debt $46.9bn at carrying value (recourse $41.6bn, non-recourse $5.3bn), cash $4.1bn, restricted cash $2.3bn counted; fully diluted count before converts 616m = 559m weighted-average basic shares in Q3-26 (the 10-Q of 12 Nov shows 554m outstanding at 30 Sep and 556m on the 30 Oct cover) + 24m options at $1.84 + 4m warrants at $1.55 + 29m RSUs; discounted 4.14 years from 10 Nov 2026 to end-2030",
     "MULT": 2.876965550821744
   },
   "labels": {
@@ -1641,7 +1636,7 @@
     [
       "Shares out",
       "559m",
-      "Q3 weighted average · 551.5m on the 31 Jul cover"
+      "Q3 weighted average · 554m outstanding at 30 Sep, 556m on the 30 Oct cover"
     ],
     [
       "Net debt",
@@ -1667,8 +1662,8 @@
     ],
     [
       "Lease commitments",
-      "$35.5bn",
-      "signed, not yet commenced · 30 Jun"
+      "$47.4bn",
+      "signed, not yet commenced · 30 Sep"
     ],
     [
       "2026 capex guide",
@@ -1703,7 +1698,7 @@
     ],
     [
       "<b>Reconciled value.</b> Updated quarterly revenue passes through the existing debt, prepayment and dilution waterfall. The terminal multiple is recalculated from the displayed steady-state inputs.",
-      "<b>Separate clocks.</b> Pricing policy is dated 15 September 2026. The balance sheet is 30 September 2026 from the Q3 results release; the 10-Q and its share count are pending. New equity is issued at the 10 November 2026 close, $48.73."
+      "<b>Separate clocks.</b> Pricing policy is dated 15 September 2026. The balance sheet is 30 September 2026 from the Q3 results release and the 10-Q filed 12 November. New equity is issued at the 10 November 2026 close, $48.73."
     ]
   ],
   "arr": {
@@ -1711,10 +1706,10 @@
     "cap": "Annualized earned revenue is split into existing book (including estimates), assumed renewals, assumed new contracts and spot. Full-capacity contracted run-rate is a separate measure."
   },
   "footer": {
-    "sources": "Q3-26 results release (8-K, 10 Nov 2026); 8-Ks of 17 and 22 Sep 2026 (ATM programme, 2033 convertible notes); SemiAnalysis “Neoclouds 3Q2026 Update” (Nov 2026, owner export) for site timing; SemiAnalysis “Introducing Our CoreWeave Model: The Fleet’s Second Life” and the AI Cloud and TCO Model workbook (14 Nov 2026, owner export) for cash capex; Q2-26 10-Q (filed 12 Aug 2026), Q1-26 10-Q, FY25 10-K (2 Mar 2026), IPO 424B4; 8-Ks for DDTL 3.0/4.0/5.0/5.5, both convertible issues, the senior notes, the NVIDIA and Jane Street placements, the OpenAI, Meta and NVIDIA order forms; FactSet corrected transcripts Q1-25 to Q2-26 (IR CDN); Core Scientific, Applied Digital and Galaxy filings for lease terms; Epoch AI satellite site assessments; SemiAnalysis ClusterMAX and public GPU index.",
+    "sources": "Q3-26 results release (8-K, 10 Nov 2026); 8-Ks of 17 and 22 Sep 2026 (ATM programme, 2033 convertible notes); SemiAnalysis “Neoclouds 3Q2026 Update” (Nov 2026, owner export) for site timing; SemiAnalysis “Introducing Our CoreWeave Model: The Fleet’s Second Life” and the AI Cloud and TCO Model workbook (14 Nov 2026, owner export) for cash capex; Q3-26 10-Q (filed 12 Nov 2026), Q2-26 10-Q (filed 12 Aug 2026), Q1-26 10-Q, FY25 10-K (2 Mar 2026), IPO 424B4; 8-Ks for DDTL 3.0/4.0/5.0/5.5, both convertible issues, the senior notes, the NVIDIA and Jane Street placements, the OpenAI, Meta and NVIDIA order forms; FactSet corrected transcripts Q1-25 to Q2-26 (IR CDN); Core Scientific, Applied Digital and Galaxy filings for lease terms and, from their Q3-26 reports (5 Nov, 7 Oct and 27 Oct 2026), delivery timing; Epoch AI satellite site assessments; SemiAnalysis ClusterMAX and public GPU index.",
     "model": "Shared pricing and contract-cohort model. Existing commitments, estimated coverage, same-hardware renewals and new business are distinguished. Pricing, expiry and continuity assumptions are exposed with their evidence. Company financing and capex retain the dated research snapshot."
   },
-  "capexBasis": "Cash capex by quarter follows SemiAnalysis’s CoreWeave model (AI Cloud and TCO Model, 14 Nov 2026). The signed book (3.1 GW, complete by end-2027) has $25.7bn still to pay from Q4-26: $30m per MW delivered Q3-26 to Q4-27, less $11.9bn of equipment already paid for and held in construction in progress at 30-Jun-26 ($9.3bn at 30-Sep-26). Capacity beyond the signed book costs $40m per MW of a new contract ($140k per GPU all-in × 306 GPUs per MW), flat for later cohorts; long-run replacement $40m. Servers are paid one quarter before delivery, so the Q4-27 megawatts are paid for in Q3-27. Earlier quarters are $25m per MW on Hopper and $36m on Blackwell. SemiAnalysis notes that guidance implies about $36bn for Q4-26 to end-2027; the page takes their $25.7bn. No shell capex — every data centre is leased (10-K: “we lease all of our existing data centers”; $35.5bn of signed-not-commenced leases at 30-Jun-26)",
+  "capexBasis": "Cash capex by quarter follows SemiAnalysis’s CoreWeave model (AI Cloud and TCO Model, 14 Nov 2026). The signed book (3.1 GW, complete by end-2027) has $25.7bn still to pay from Q4-26: $30m per MW delivered Q3-26 to Q4-27, less $11.9bn of equipment already paid for and held in construction in progress at 30-Jun-26 ($9.3bn at 30-Sep-26). Capacity beyond the signed book costs $40m per MW of a new contract ($140k per GPU all-in × 306 GPUs per MW), flat for later cohorts; long-run replacement $40m. Servers are paid one quarter before delivery, so the Q4-27 megawatts are paid for in Q3-27. Earlier quarters are $25m per MW on Hopper and $36m on Blackwell. SemiAnalysis notes that guidance implies about $36bn for Q4-26 to end-2027; the page takes their $25.7bn. No shell capex — every data centre is leased (10-K: “we lease all of our existing data centers”; $47.4bn of signed-not-commenced leases at 30-Sep-26, commencing 2026–2029)",
   "prints": {
     "2024Q1": 188.7,
     "2024Q2": 395.4,
@@ -1875,37 +1870,37 @@
         "quarter": "2027Q1",
         "existingBn": 17.9848056,
         "renewalBn": 1.3042764,
-        "newBn": 2.25,
+        "newBn": 0.8999999999999999,
         "spotBn": 0,
-        "earningITMW": 1975,
-        "contractedEarningITMW": 1975
+        "earningITMW": 1900,
+        "contractedEarningITMW": 1900
       },
       {
         "quarter": "2027Q2",
         "existingBn": 17.9848056,
         "renewalBn": 1.3042764,
-        "newBn": 7.2,
+        "newBn": 3.51,
         "spotBn": 0,
-        "earningITMW": 2250,
-        "contractedEarningITMW": 2250
+        "earningITMW": 2045,
+        "contractedEarningITMW": 2045
       },
       {
         "quarter": "2027Q3",
         "existingBn": 16.845304799999997,
         "renewalBn": 2.4437772,
-        "newBn": 12.6,
+        "newBn": 9.09,
         "spotBn": 0,
-        "earningITMW": 2550,
-        "contractedEarningITMW": 2550
+        "earningITMW": 2355,
+        "contractedEarningITMW": 2355
       },
       {
         "quarter": "2027Q4",
         "existingBn": 16.845304799999997,
         "renewalBn": 2.4437772,
-        "newBn": 18,
+        "newBn": 16.830000000000002,
         "spotBn": 0,
-        "earningITMW": 2850,
-        "contractedEarningITMW": 2850
+        "earningITMW": 2785,
+        "contractedEarningITMW": 2785
       },
       {
         "quarter": "2028Q1",
@@ -1982,8 +1977,8 @@
       {
         "quarter": "2030Q1",
         "existingBn": 11.47779,
-        "renewalBn": 12.311292,
-        "newBn": 49.121249999999996,
+        "renewalBn": 9.611291999999999,
+        "newBn": 51.82125,
         "spotBn": 1.8811381679999994,
         "earningITMW": 4737.5,
         "contractedEarningITMW": 4683.75
@@ -1991,8 +1986,8 @@
       {
         "quarter": "2030Q2",
         "existingBn": 11.00256,
-        "renewalBn": 18.186521999999997,
-        "newBn": 49.86375,
+        "renewalBn": 13.506521999999999,
+        "newBn": 54.54375,
         "spotBn": 3.0183381539999994,
         "earningITMW": 5062.5,
         "contractedEarningITMW": 4976.25
@@ -2000,8 +1995,8 @@
       {
         "quarter": "2030Q3",
         "existingBn": 11.00256,
-        "renewalBn": 23.586522,
-        "newBn": 50.60625,
+        "renewalBn": 21.246522,
+        "newBn": 52.94625,
         "spotBn": 4.155538139999999,
         "earningITMW": 5387.5,
         "contractedEarningITMW": 5268.75
@@ -2294,9 +2289,9 @@
         "note": "Aggregate physical tranche: commercial coverage and price are model inferences; there is no sourced contract-to-tranche expiry mapping."
       },
       {
-        "name": "2027 Q1 (Dalton, Ellendale 3)",
+        "name": "2027 Q1 (Dalton)",
         "gen": "blackwell",
-        "itMW": 250,
+        "itMW": 100,
         "contractShare": 0,
         "modeledContractShare": 1,
         "newBusinessShare": 1,
@@ -2308,19 +2303,19 @@
         "termYears": 5,
         "newTermYears": 3,
         "ratePerMW": 11.49312,
-        "newRatePerMW": 18,
+        "newRatePerMW": 17.999999999999996,
         "newEndQ": "2030Q1",
         "nextExpiryQ": "2033Q1",
         "existingRenewalRatePerMW": null,
-        "newRenewalRatePerMW": 18,
-        "earningRevenueBn": 4.5,
+        "newRenewalRatePerMW": 17.999999999999996,
+        "earningRevenueBn": 1.7999999999999998,
         "source": "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q2/CRWV-US-CORRECTED-TRANSCRIPT-CoreWeave-Q2-2026-Earnings-Call-11August2026.pdf",
         "note": "Future physical tranche with no verified allocation of customer contract pricing. Base case uses the shared new-business curve; legacy-book sensitivity retains the original inferred rate. Power access and project names do not establish a locked compute contract."
       },
       {
-        "name": "2027 Q2 (Helios 2 from Q2-27, Kenilworth)",
+        "name": "2027 Q2 (Ellendale 3, Kenilworth)",
         "gen": "blackwell",
-        "itMW": 300,
+        "itMW": 190,
         "contractShare": 0,
         "modeledContractShare": 1,
         "newBusinessShare": 1,
@@ -2331,20 +2326,20 @@
         "commitmentBasis": "assumed",
         "termYears": 5,
         "newTermYears": 3,
-        "ratePerMW": 11.49312,
+        "ratePerMW": 11.493119999999998,
         "newRatePerMW": 17.999999999999996,
         "newEndQ": "2030Q2",
         "nextExpiryQ": "2033Q2",
         "existingRenewalRatePerMW": null,
         "newRenewalRatePerMW": 17.999999999999996,
-        "earningRevenueBn": 5.3999999999999995,
+        "earningRevenueBn": 3.4199999999999995,
         "source": "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q2/CRWV-US-CORRECTED-TRANSCRIPT-CoreWeave-Q2-2026-Earnings-Call-11August2026.pdf",
         "note": "Future physical tranche with no verified allocation of customer contract pricing. Base case uses the shared new-business curve; legacy-book sensitivity retains the original inferred rate. Power access and project names do not establish a locked compute contract."
       },
       {
-        "name": "2027 Q3 (Lancaster, Chicago)",
+        "name": "2027 Q3 (Helios 2 building 1, Lancaster, Chicago)",
         "gen": "blackwell",
-        "itMW": 300,
+        "itMW": 430,
         "contractShare": 0,
         "modeledContractShare": 1,
         "newBusinessShare": 1,
@@ -2356,19 +2351,19 @@
         "termYears": 5,
         "newTermYears": 3,
         "ratePerMW": 11.49312,
-        "newRatePerMW": 17.999999999999996,
+        "newRatePerMW": 18,
         "newEndQ": "2030Q3",
         "nextExpiryQ": "2033Q3",
         "existingRenewalRatePerMW": null,
-        "newRenewalRatePerMW": 17.999999999999996,
-        "earningRevenueBn": 5.3999999999999995,
+        "newRenewalRatePerMW": 18,
+        "earningRevenueBn": 7.74,
         "source": "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q2/CRWV-US-CORRECTED-TRANSCRIPT-CoreWeave-Q2-2026-Earnings-Call-11August2026.pdf",
         "note": "Future physical tranche with no verified allocation of customer contract pricing. Base case uses the shared new-business curve; legacy-book sensitivity retains the original inferred rate. Power access and project names do not establish a locked compute contract."
       },
       {
-        "name": "2027 Q4 (Vera Rubin: Meta, Jane Street)",
+        "name": "2027 Q4 (Vera Rubin: Meta, Jane Street; Helios 2 building 2)",
         "gen": "rubin",
-        "itMW": 300,
+        "itMW": 430,
         "contractShare": 0,
         "modeledContractShare": 1,
         "newBusinessShare": 1,
@@ -2380,12 +2375,12 @@
         "termYears": 5,
         "newTermYears": 3,
         "ratePerMW": 11.4975,
-        "newRatePerMW": 18,
+        "newRatePerMW": 18.000000000000004,
         "newEndQ": "2030Q4",
         "nextExpiryQ": "2033Q4",
         "existingRenewalRatePerMW": null,
-        "newRenewalRatePerMW": 18,
-        "earningRevenueBn": 5.4,
+        "newRenewalRatePerMW": 18.000000000000004,
+        "earningRevenueBn": 7.740000000000001,
         "source": "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q2/CRWV-US-CORRECTED-TRANSCRIPT-CoreWeave-Q2-2026-Earnings-Call-11August2026.pdf",
         "note": "Future physical tranche with no verified allocation of customer contract pricing. Base case uses the shared new-business curve; legacy-book sensitivity retains the original inferred rate. Power access and project names do not establish a locked compute contract."
       },
@@ -2621,7 +2616,7 @@
       {
         "id": "base",
         "label": "Shared pricing base",
-        "valuePerShare": 159.27648971107553,
+        "valuePerShare": 158.3483715659872,
         "runRateBn": 96.6304,
         "multiple": 2.876965550821744,
         "note": "Existing book, same-hardware renewals and shared new-business pricing."
@@ -2629,7 +2624,7 @@
       {
         "id": "newdown",
         "label": "New prices −20%",
-        "valuePerShare": 91.16864810677028,
+        "valuePerShare": 90.34313749510973,
         "runRateBn": 82.2208,
         "multiple": 2.4124438164373188,
         "note": "Shared new-business prices 20% lower; original existing-book rates protected."
@@ -2637,7 +2632,7 @@
       {
         "id": "newup",
         "label": "New prices +20%",
-        "valuePerShare": 222.43339369380152,
+        "valuePerShare": 221.31965191969675,
         "runRateBn": 111.04039999999999,
         "multiple": 3.222195520224045,
         "note": "Shared new-business prices 20% higher; original existing-book rates protected."
@@ -2645,7 +2640,7 @@
       {
         "id": "renewdown",
         "label": "Renewal prices −20%",
-        "valuePerShare": 135.11352548794144,
+        "valuePerShare": 134.2939010289249,
         "runRateBn": 90.83319999999999,
         "multiple": 2.7075714558874604,
         "note": "Same hardware renews at 80% of its original all-in price."
@@ -2653,15 +2648,15 @@
       {
         "id": "retention",
         "label": "80% renewal retention",
-        "valuePerShare": 183.6359099467998,
+        "valuePerShare": 182.58868028530998,
         "runRateBn": 103.55680000000001,
-        "multiple": 3.002975652446022,
+        "multiple": 3.002970361551397,
         "note": "80% renews at each contract expiry; released capacity uses the shared spot assumptions."
       },
       {
         "id": "longterm",
         "label": "Five-year new business, lower price",
-        "valuePerShare": 107.13873858795866,
+        "valuePerShare": 106.26154901091455,
         "runRateBn": 85.8232,
         "multiple": 2.412340956238427,
         "note": "New capacity signs for five years at 15% lower prices; this term spread is an assumption. The normalized post-horizon contract regime also uses five years."
@@ -2669,27 +2664,1240 @@
       {
         "id": "slip",
         "label": "Delivery slips two quarters",
-        "valuePerShare": 117.42142582663134,
-        "runRateBn": 82.6712,
-        "multiple": 2.788822243491434,
+        "valuePerShare": 116.56958324558872,
+        "runRateBn": 82.8012,
+        "multiple": 2.7931465055535476,
         "note": "Future deliveries beyond 2027Q4 slip two quarters; disclosed calendar expiries remain fixed. Capex purchases stay on the original calendar."
       },
       {
         "id": "joint",
         "label": "Joint downside",
-        "valuePerShare": 35.976441363389,
-        "runRateBn": 65.58760000000001,
-        "multiple": 2.0755661877872584,
+        "valuePerShare": 36.993880722584294,
+        "runRateBn": 66.066,
+        "multiple": 2.100658361215123,
         "note": "New prices and renewal prices fall 20%, spot falls 30%, and future deliveries slip two quarters. Capex purchases stay on the original calendar."
       },
       {
         "id": "legacybook",
         "label": "Legacy book allocations retained",
-        "valuePerShare": 91.68245384228544,
-        "runRateBn": 82.53960000000001,
-        "multiple": 2.424452398139683,
+        "valuePerShare": 91.02700058883843,
+        "runRateBn": 82.54039999999999,
+        "multiple": 2.4244737610330898,
         "note": "Keeps the prior inferred customer-price allocations on unmapped future power tranches. Tests contract coverage uncertainty; not a sourced committed-book case."
       }
     ]
+  },
+  "cohorts": {
+    "asOf": "2026-11-10",
+    "valuationDate": 2026.8575342465754,
+    "discountRate": 0.105,
+    "lifeYears": 8,
+    "pageValuePerShare": 158.3483715659872,
+    "pageYear": "2030",
+    "base": {
+      "valuePerShare": 193.01078537274316,
+      "cashPerShare": 193.01078537274316,
+      "evPerShare": 190.7039228701,
+      "evBn": 166.2172765506558,
+      "equityCashBn": 139.25070912161962,
+      "equityEvBn": 137.515309074722,
+      "debtBn": 36.717,
+      "cashBn": 6.404,
+      "sharesM": 721.4659473702369,
+      "convertSharesM": 69.55919497060859,
+      "newSharesM": 35.90675239962836,
+      "equityRaisedBn": 1.7497360444338899,
+      "peakCorporate": {
+        "bn": 0,
+        "period": "2026Q4"
+      },
+      "cashLow": {
+        "bn": 1.2502639555661101,
+        "period": "2027Q4"
+      },
+      "dscrMin": {
+        "x": 1.065158408278496,
+        "year": 2027
+      },
+      "priceFallAbsorbed": 0.05790691599249853,
+      "converted": 3
+    },
+    "bridge": [
+      {
+        "id": "earning",
+        "label": "Megawatts earning today",
+        "bn": 55.016722003871166,
+        "kind": "delta"
+      },
+      {
+        "id": "committed",
+        "label": "The signed book still being built, to end-2027",
+        "bn": 56.937169160307526,
+        "kind": "delta"
+      },
+      {
+        "id": "pipeline",
+        "label": "Megawatts beyond the signed book, 2028–30",
+        "bn": 99.96904253330928,
+        "kind": "delta"
+      },
+      {
+        "id": "tax",
+        "label": "Tax",
+        "bn": -40.21789460274962,
+        "kind": "delta"
+      },
+      {
+        "id": "receivables",
+        "label": "Customers paying in arrears",
+        "bn": -8.615951251549898,
+        "kind": "delta"
+      },
+      {
+        "id": "prepayments",
+        "label": "Customer prepayments, net of what is earned back",
+        "bn": 3.1281887074672876,
+        "kind": "delta"
+      },
+      {
+        "id": "ev",
+        "label": "Value of the business",
+        "bn": 166.2172765506558,
+        "kind": "total"
+      },
+      {
+        "id": "debt",
+        "label": "Debt today",
+        "bn": -36.717,
+        "kind": "delta"
+      },
+      {
+        "id": "cash",
+        "label": "Cash today",
+        "bn": 6.404,
+        "kind": "delta"
+      },
+      {
+        "id": "newshares",
+        "label": "Money from new shares",
+        "bn": 1.6110325240661925,
+        "kind": "delta"
+      },
+      {
+        "id": "financing",
+        "label": "Loan costs against the discount rate",
+        "bn": 1.7354000468976096,
+        "kind": "delta"
+      },
+      {
+        "id": "equity",
+        "label": "Left for shareholders",
+        "bn": 139.25070912161962,
+        "kind": "total"
+      }
+    ],
+    "groups": [
+      {
+        "id": "h100",
+        "name": "2023–24 · H100",
+        "note": null,
+        "stage": "earning",
+        "reference": "FundaAI C1–C2",
+        "itMW": 360,
+        "firstRevenue": "2024Q1",
+        "lastRevenue": "2024Q4",
+        "termEnds": "2029Q4",
+        "retires": "2032Q4",
+        "signedShare": 1,
+        "contractShare": 1,
+        "ratePerMW": 10.090546666666665,
+        "capexBn": 0,
+        "prepayBn": 0,
+        "loanBn": 0,
+        "equityBn": 0,
+        "pvEbitdaBn": 9.604830135414952,
+        "pvCapexBn": 0,
+        "pvNetBn": 9.604830135414952
+      },
+      {
+        "id": "2025",
+        "name": "2025 · H200 and GB200",
+        "note": null,
+        "stage": "earning",
+        "reference": "FundaAI C3",
+        "itMW": 490,
+        "firstRevenue": "2025Q1",
+        "lastRevenue": "2025Q4",
+        "termEnds": "2030Q2",
+        "retires": "2033Q4",
+        "signedShare": 1,
+        "contractShare": 1,
+        "ratePerMW": 9.497806530612245,
+        "capexBn": 0,
+        "prepayBn": 0,
+        "loanBn": 0,
+        "equityBn": 0,
+        "pvEbitdaBn": 13.643320845793234,
+        "pvCapexBn": 0,
+        "pvNetBn": 13.643320845793234
+      },
+      {
+        "id": "2026",
+        "name": "2026 Q1–Q3 · GB300",
+        "note": null,
+        "stage": "earning",
+        "reference": "FundaAI C4–C5",
+        "itMW": 850,
+        "firstRevenue": "2026Q1",
+        "lastRevenue": "2026Q3",
+        "termEnds": "2031Q3",
+        "retires": "2034Q3",
+        "signedShare": 1,
+        "contractShare": 1,
+        "ratePerMW": 11.00256,
+        "capexBn": 0,
+        "prepayBn": 0,
+        "loanBn": 0,
+        "equityBn": 0,
+        "pvEbitdaBn": 31.768571022662986,
+        "pvCapexBn": 0,
+        "pvNetBn": 31.768571022662986
+      },
+      {
+        "id": "2026q4",
+        "name": "2026 Q4 · GB300",
+        "note": null,
+        "stage": "committed",
+        "reference": "FundaAI C6",
+        "itMW": 150,
+        "firstRevenue": "2026Q4",
+        "lastRevenue": "2026Q4",
+        "termEnds": "2031Q4",
+        "retires": "2034Q4",
+        "signedShare": 1,
+        "contractShare": 1,
+        "ratePerMW": 11.00256,
+        "capexBn": 2.969423076923077,
+        "prepayBn": 1.2471576923076924,
+        "loanBn": 1.7222653846153848,
+        "equityBn": 0,
+        "pvEbitdaBn": 5.60090973063415,
+        "pvCapexBn": 2.9642492897483614,
+        "pvNetBn": 2.6366604408857888
+      },
+      {
+        "id": "2027",
+        "name": "2027 Q1–Q3 · GB300",
+        "note": null,
+        "stage": "committed",
+        "reference": "FundaAI C7",
+        "itMW": 720,
+        "firstRevenue": "2027Q1",
+        "lastRevenue": "2027Q3",
+        "termEnds": "2030Q3",
+        "retires": "2035Q3",
+        "signedShare": 0,
+        "contractShare": 1,
+        "ratePerMW": 18,
+        "capexBn": 14.25323076923077,
+        "prepayBn": 5.986356923076924,
+        "loanBn": 8.266873846153846,
+        "equityBn": 0,
+        "pvEbitdaBn": 48.2509060895837,
+        "pvCapexBn": 13.703762875990703,
+        "pvNetBn": 34.547143213592996
+      },
+      {
+        "id": "2027q4",
+        "name": "2027 Q4 · Vera Rubin",
+        "note": null,
+        "stage": "committed",
+        "reference": "FundaAI C8",
+        "itMW": 430,
+        "firstRevenue": "2027Q4",
+        "lastRevenue": "2027Q4",
+        "termEnds": "2030Q4",
+        "retires": "2035Q4",
+        "signedShare": 0,
+        "contractShare": 1,
+        "ratePerMW": 18,
+        "capexBn": 8.512346153846153,
+        "prepayBn": 3.5751853846153843,
+        "loanBn": 4.937160769230768,
+        "equityBn": 0,
+        "pvEbitdaBn": 27.724090632872343,
+        "pvCapexBn": 7.970725127043606,
+        "pvNetBn": 19.75336550582874
+      },
+      {
+        "id": "2028",
+        "name": "2028–29 · contracted footprint",
+        "note": null,
+        "stage": "pipeline",
+        "reference": "FundaAI C9, in part",
+        "itMW": 1200,
+        "firstRevenue": "2028Q1",
+        "lastRevenue": "2029Q1",
+        "termEnds": "2032Q1",
+        "retires": "2037Q1",
+        "signedShare": 0,
+        "contractShare": 1,
+        "ratePerMW": 19.25,
+        "capexBn": 48,
+        "prepayBn": 20.16,
+        "loanBn": 27.84,
+        "equityBn": 0,
+        "pvEbitdaBn": 78.3630858601743,
+        "pvCapexBn": 40.51393067087126,
+        "pvNetBn": 37.84915518930303
+      },
+      {
+        "id": "2029",
+        "name": "2029 · contracted power, no customer",
+        "note": null,
+        "stage": "pipeline",
+        "reference": "FundaAI C9, in part",
+        "itMW": 375,
+        "firstRevenue": "2029Q1",
+        "lastRevenue": "2029Q1",
+        "termEnds": "2032Q1",
+        "retires": "2037Q1",
+        "signedShare": 0,
+        "contractShare": 0.9,
+        "ratePerMW": 20,
+        "capexBn": 15,
+        "prepayBn": 5.67,
+        "loanBn": 9.33,
+        "equityBn": 0,
+        "pvEbitdaBn": 26.421223089166784,
+        "pvCapexBn": 11.961035480586986,
+        "pvNetBn": 14.460187608579798
+      },
+      {
+        "id": "2030",
+        "name": "2030 · pipeline",
+        "note": null,
+        "stage": "pipeline",
+        "reference": null,
+        "itMW": 1300,
+        "firstRevenue": "2030Q1",
+        "lastRevenue": "2030Q4",
+        "termEnds": "2033Q4",
+        "retires": "2038Q4",
+        "signedShare": 0,
+        "contractShare": 0.9,
+        "ratePerMW": 21.000000000000004,
+        "capexBn": 52,
+        "prepayBn": 19.656,
+        "loanBn": 32.344,
+        "equityBn": 0,
+        "pvEbitdaBn": 83.81956786149469,
+        "pvCapexBn": 36.15986812606825,
+        "pvNetBn": 47.65969973542644
+      }
+    ],
+    "years": [
+      {
+        "year": 2026,
+        "revenueBn": 4.615972500000001,
+        "ebitdaBn": 2.7817655250000004,
+        "capexBn": 3.457,
+        "prepayInBn": 1.45194,
+        "creditBn": 0,
+        "interestBn": 0.8519663645372597,
+        "principalBn": 2.506196278846154,
+        "taxBn": 0,
+        "loansDrawnBn": 2.0050600000000003,
+        "cashBn": 5.048497021616587,
+        "corporateBn": 0,
+        "debtBn": 36.215863721153845,
+        "earningITMW": 1775,
+        "dscr": 0.8283593799367973
+      },
+      {
+        "year": 2027,
+        "revenueBn": 26.871581999999997,
+        "ebitdaBn": 16.989487980000003,
+        "capexBn": 22.278,
+        "prepayInBn": 9.35676,
+        "creditBn": 0,
+        "interestBn": 3.580589388050481,
+        "principalBn": 12.369609050000001,
+        "taxBn": 0,
+        "loansDrawnBn": 12.921240000000001,
+        "cashBn": 3,
+        "corporateBn": 0,
+        "debtBn": 36.76749467115384,
+        "earningITMW": 2785,
+        "dscr": 1.065158408278496
+      },
+      {
+        "year": 2028,
+        "revenueBn": 50.67658200000001,
+        "ebitdaBn": 34.56225798000001,
+        "capexBn": 36,
+        "prepayInBn": 15.120000000000001,
+        "creditBn": 1.6666666666666667,
+        "interestBn": 4.110862404548078,
+        "principalBn": 10.678671000000001,
+        "taxBn": 0,
+        "loansDrawnBn": 20.88,
+        "cashBn": 15.36027790878526,
+        "corporateBn": 0,
+        "debtBn": 46.96882367115385,
+        "earningITMW": 3900,
+        "dscr": 2.3369403911939117
+      },
+      {
+        "year": 2029,
+        "revenueBn": 69.393802903125,
+        "ebitdaBn": 48.639384583781265,
+        "capexBn": 27,
+        "prepayInBn": 10.71,
+        "creditBn": 6.364293974358975,
+        "interestBn": 4.934844244548078,
+        "principalBn": 13.583371,
+        "taxBn": 0,
+        "loansDrawnBn": 16.29,
+        "cashBn": 35.26401781370947,
+        "corporateBn": 0,
+        "debtBn": 49.675452671153856,
+        "earningITMW": 4575,
+        "dscr": 2.6265697823175005
+      },
+      {
+        "year": 2030,
+        "revenueBn": 85.711020147,
+        "ebitdaBn": 60.831457930830005,
+        "capexBn": 52,
+        "prepayInBn": 19.656,
+        "creditBn": 18.18237108974359,
+        "interestBn": 5.208193928298078,
+        "principalBn": 16.539921,
+        "taxBn": 0.017408510622153466,
+        "loansDrawnBn": 32.344,
+        "cashBn": 49.16634892930166,
+        "corporateBn": 0,
+        "debtBn": 65.47953167115386,
+        "earningITMW": 5712.5,
+        "dscr": 2.7970910642778377
+      },
+      {
+        "year": 2031,
+        "revenueBn": 100.270420119,
+        "ebitdaBn": 72.39117390591001,
+        "capexBn": 0,
+        "prepayInBn": 0,
+        "creditBn": 17.925368269230773,
+        "interestBn": 5.027135215419472,
+        "principalBn": 20.047221067307692,
+        "taxBn": 14.146448125003012,
+        "loansDrawnBn": 0,
+        "cashBn": 63.41403126016873,
+        "corporateBn": 0,
+        "debtBn": 45.43231060384617,
+        "earningITMW": 5875,
+        "dscr": 2.8870601139131824
+      },
+      {
+        "year": 2032,
+        "revenueBn": 98.112109419,
+        "ebitdaBn": 71.07972738291,
+        "capexBn": 0,
+        "prepayInBn": 0,
+        "creditBn": 14.784999999999998,
+        "interestBn": 3.2725635120504823,
+        "principalBn": 19.333620603846153,
+        "taxBn": 14.239504412880498,
+        "loansDrawnBn": 0,
+        "cashBn": 83.8584016375016,
+        "corporateBn": 0,
+        "debtBn": 26.098690000000015,
+        "earningITMW": 5515,
+        "dscr": 3.1442603058747465
+      },
+      {
+        "year": 2033,
+        "revenueBn": 94.524144819,
+        "ebitdaBn": 68.94759888891001,
+        "capexBn": 0,
+        "prepayInBn": 0,
+        "creditBn": 7.371,
+        "interestBn": 1.6935024375000016,
+        "principalBn": 13.686679999999999,
+        "taxBn": 14.1233602547961,
+        "loansDrawnBn": 0,
+        "cashBn": 117.2066333389155,
+        "corporateBn": 0,
+        "debtBn": 12.412010000000016,
+        "earningITMW": 5025,
+        "dscr": 4.482885633450081
+      },
+      {
+        "year": 2034,
+        "revenueBn": 85.79495811899999,
+        "ebitdaBn": 63.559062725909996,
+        "capexBn": 0,
+        "prepayInBn": 0,
+        "creditBn": 0,
+        "interestBn": 0.8084483875000015,
+        "principalBn": 6.71138,
+        "taxBn": 13.177629011066099,
+        "loansDrawnBn": 0,
+        "cashBn": 163.08294010625937,
+        "corporateBn": 0,
+        "debtBn": 5.700630000000015,
+        "earningITMW": 4025,
+        "dscr": 8.452195908029289
+      },
+      {
+        "year": 2035,
+        "revenueBn": 70.811338119,
+        "ebitdaBn": 53.098810925909994,
+        "capexBn": 0,
+        "prepayInBn": 0,
+        "creditBn": 0,
+        "interestBn": 0.16710224375000135,
+        "principalBn": 5.70063,
+        "taxBn": 11.115658823253598,
+        "loansDrawnBn": 0,
+        "cashBn": 204.87015996516578,
+        "corporateBn": 0,
+        "debtBn": 1.50712775592865e-14,
+        "earningITMW": 2875,
+        "dscr": 9.04929003576604
+      },
+      {
+        "year": 2036,
+        "revenueBn": 47.45633811899998,
+        "ebitdaBn": 35.92654092591,
+        "capexBn": 0,
+        "prepayInBn": 0,
+        "creditBn": 0,
+        "interestBn": 1.281058592539353e-15,
+        "principalBn": 0,
+        "taxBn": 7.544573594441099,
+        "loansDrawnBn": 0,
+        "cashBn": 237.93752729663467,
+        "corporateBn": 0,
+        "debtBn": 1.50712775592865e-14,
+        "earningITMW": 1975,
+        "dscr": 28044416652867784
+      },
+      {
+        "year": 2037,
+        "revenueBn": 29.118799943999996,
+        "ebitdaBn": 22.187331950159994,
+        "capexBn": 0,
+        "prepayInBn": 0,
+        "creditBn": 0,
+        "interestBn": 1.281058592539353e-15,
+        "principalBn": 0,
+        "taxBn": 4.659339709533598,
+        "loansDrawnBn": 0,
+        "cashBn": 259.31865499721107,
+        "corporateBn": 0,
+        "debtBn": 1.50712775592865e-14,
+        "earningITMW": 1300,
+        "dscr": 17319529394966702
+      },
+      {
+        "year": 2038,
+        "revenueBn": 10.919549979,
+        "ebitdaBn": 8.320249481309997,
+        "capexBn": 0,
+        "prepayInBn": 0,
+        "creditBn": 0,
+        "interestBn": 9.607939444045146e-16,
+        "principalBn": 0,
+        "taxBn": 1.747252391075099,
+        "loansDrawnBn": 0,
+        "cashBn": 271.87556547593795,
+        "corporateBn": 0,
+        "debtBn": 1.50712775592865e-14,
+        "earningITMW": 325,
+        "dscr": 8659764697483351
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "pagecosts",
+        "theme": "Against the ledger",
+        "label": "Costs at the ledger’s flat 59% margin",
+        "note": "Every cost as one share of revenue, as the quarterly ledger carries it, in place of rent and power per kilowatt.",
+        "valuePerShare": 129.69594581182284,
+        "evPerShare": 127.37584466303952,
+        "equityRaisedBn": 2.943332394433893,
+        "newSharesM": 60.4008289438517,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 0.9939834567937694,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.0026246026158333047
+      },
+      {
+        "id": "policy10",
+        "theme": "Against the ledger",
+        "label": "New shares for 10% of chip cost",
+        "note": "The funding policy behind the base value above: new shares for a tenth of each year’s chip cost from 2027, needed or not. Any shortfall is borrowed at 15%.",
+        "valuePerShare": 154.0439583030872,
+        "evPerShare": 152.71510564860847,
+        "equityRaisedBn": 13.727800000000004,
+        "newSharesM": 281.711471372871,
+        "shortfall": "borrow",
+        "peakCorporateBn": 1.4930679178417,
+        "peakCorporatePeriod": "2027Q4",
+        "dscrMin": 1.0825791037976649,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.07171901389956448
+      },
+      {
+        "id": "new115",
+        "theme": "Prices",
+        "label": "New contracts at $11.5m per MW-year",
+        "note": "The price the Q3-26 backlog implies for megawatts still to come, in place of the house curve of $18–21m.",
+        "valuePerShare": 39.70209511445109,
+        "evPerShare": 32.82064500440788,
+        "equityRaisedBn": 16.511041920812886,
+        "newSharesM": 338.82704536862076,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 0.8934912650366926,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0
+      },
+      {
+        "id": "new225",
+        "theme": "Prices",
+        "label": "New contracts at $22.5m per MW-year",
+        "note": "FundaAI’s price for a new long-term contract.",
+        "valuePerShare": 252.80608082780978,
+        "evPerShare": 250.45246064404364,
+        "equityRaisedBn": 1.0214686078281208,
+        "newSharesM": 20.961801925469338,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.184004892061283,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.08923887684941278
+      },
+      {
+        "id": "mix7030",
+        "theme": "Contract and short-term mix",
+        "label": "Unsigned capacity 70% contract, 30% short-term",
+        "note": "FundaAI’s mix for its last cohort, with short-term megawatts at the contract price. They bring no prepayment and a 50% loan.",
+        "valuePerShare": 180.92229611717784,
+        "evPerShare": 178.09635583980165,
+        "equityRaisedBn": 2.141362892049996,
+        "newSharesM": 43.94342072747786,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.0396737404412368,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.03976842388510726
+      },
+      {
+        "id": "mixspot",
+        "theme": "Contract and short-term mix",
+        "label": "70/30 mix, short-term 30% below contract",
+        "note": "Contract share and short-term price together.",
+        "valuePerShare": 148.4869571324729,
+        "evPerShare": 145.6812660327449,
+        "equityRaisedBn": 2.4087600920499947,
+        "newSharesM": 49.43074270572532,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 0.9979126612871251,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.02772711366415026
+      },
+      {
+        "id": "spotpar",
+        "theme": "Contract and short-term mix",
+        "label": "Short-term at the contract price",
+        "note": "The shared curve pays about $35m per MW-year against $20–21m on contract; in the base it prices the uncontracted tenth of the 2029–30 megawatts.",
+        "valuePerShare": 184.63684059608428,
+        "evPerShare": 182.32997809344107,
+        "equityRaisedBn": 1.7497360444338899,
+        "newSharesM": 35.90675239962836,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.065158408278496,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.05790691599249853
+      },
+      {
+        "id": "relet75",
+        "theme": "After the first contract",
+        "label": "Re-let at 75% of the first price",
+        "note": "After each first term the megawatts earn a quarter less.",
+        "valuePerShare": 135.40116275903782,
+        "evPerShare": 133.1130941590834,
+        "equityRaisedBn": 2.0508440062338877,
+        "newSharesM": 42.08586099392341,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.0357853129016799,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.04458262547850622
+      },
+      {
+        "id": "relet50",
+        "theme": "After the first contract",
+        "label": "Re-let at half the first price",
+        "note": "After each first term the megawatts earn half.",
+        "valuePerShare": 72.5755918998924,
+        "evPerShare": 69.96308013674239,
+        "equityRaisedBn": 2.3519519680338887,
+        "newSharesM": 48.26496958821853,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.0064122175248638,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.030876029282808304
+      },
+      {
+        "id": "termonly",
+        "theme": "After the first contract",
+        "label": "First contract only, chips then sold at 15%",
+        "note": "FundaAI’s convention: no re-letting at all, and the chips sell for 15% of cost.",
+        "valuePerShare": 30.036683377602586,
+        "evPerShare": 20.070758186637544,
+        "equityRaisedBn": 1.0676049436338895,
+        "newSharesM": 21.908576721401385,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 0.9947540270188195,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.0947880022227765
+      },
+      {
+        "id": "life6",
+        "theme": "After the first contract",
+        "label": "Chips last six years, not eight",
+        "note": "The depreciation life the company uses.",
+        "valuePerShare": 130.5391134642045,
+        "evPerShare": 128.15622038959773,
+        "equityRaisedBn": 1.7497360444338899,
+        "newSharesM": 35.90675239962836,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.065158408278496,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.05790691599249853
+      },
+      {
+        "id": "rentrise",
+        "theme": "Rent and leases",
+        "label": "Rent rises 3% a year from today",
+        "note": "Every megawatt’s rent steps up 3% a year from $142, running or still to come; power stays flat. The landlords’ filings give 3.0% at Applied Digital, 3.5% at Core Scientific and 3% to 5% with inflation at Galaxy. $142 is the booked cost, which already averages those rises, so this counts them twice.",
+        "valuePerShare": 186.3912787607931,
+        "evPerShare": 184.08579033561978,
+        "equityRaisedBn": 1.7715845923790914,
+        "newSharesM": 36.355111684364694,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.063788610402309,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.0568949840962889
+      },
+      {
+        "id": "rentcash",
+        "theme": "Rent and leases",
+        "label": "Cash rents as filed, rising 3% a year",
+        "note": "Running megawatts pay about $120 in 2027: scheduled lease payments of $2,375m against a booked cost of $705m a quarter. A new hall starts at about $123, the megawatt-weighted first-year rent at the three landlords. Both rise 3% each lease year.",
+        "valuePerShare": 199.0791603219316,
+        "evPerShare": 196.7289972085626,
+        "equityRaisedBn": 1.0743216334749977,
+        "newSharesM": 22.046411522162895,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.1031412671964789,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.08918924331665035
+      },
+      {
+        "id": "idle2",
+        "theme": "Rent and leases",
+        "label": "Halls empty two years after chips retire",
+        "note": "Rent, not power, runs on with no revenue against it.",
+        "valuePerShare": 185.64615986446628,
+        "evPerShare": 183.339297361823,
+        "equityRaisedBn": 1.7497360444338899,
+        "newSharesM": 35.90675239962836,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.065158408278496,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.05790691599249853
+      },
+      {
+        "id": "lease12",
+        "theme": "Rent and leases",
+        "label": "Rent runs four years past the chips",
+        "note": "A 12-year lease under eight-year chips, and no new chips go in. Core Scientific’s licences to CoreWeave run 12 years, and CoreWeave’s leases average 12 years remaining.",
+        "valuePerShare": 178.4225248714447,
+        "evPerShare": 176.11566236880145,
+        "equityRaisedBn": 1.7497360444338899,
+        "newSharesM": 35.90675239962836,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.065158408278496,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.05790691599249853
+      },
+      {
+        "id": "lease15",
+        "theme": "Rent and leases",
+        "label": "Rent runs seven years past the chips",
+        "note": "A 15-year lease, the base term at Applied Digital and Galaxy, with no new chips. A refilled hall earns again; that business is outside the run-off.",
+        "valuePerShare": 169.09715140182388,
+        "evPerShare": 166.79028889918058,
+        "equityRaisedBn": 1.7497360444338899,
+        "newSharesM": 35.90675239962836,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.065158408278496,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.05790691599249853
+      },
+      {
+        "id": "rates2",
+        "theme": "Cost of money",
+        "label": "Every loan two points dearer",
+        "note": "Secured debt and new cohort loans at 10.5%.",
+        "valuePerShare": 186.0491738784848,
+        "evPerShare": 188.9247880863552,
+        "equityRaisedBn": 2.4514877656310055,
+        "newSharesM": 50.30756752782692,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.0284363023444976,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.02540475651621832
+      },
+      {
+        "id": "disc125",
+        "theme": "Cost of money",
+        "label": "Discount rate 12.5%, not 10.5%",
+        "note": "The ten-year Treasury yield is about two points above its level when the house rate was set.",
+        "valuePerShare": 172.68928317015826,
+        "evPerShare": 165.306496441145,
+        "equityRaisedBn": 1.7497360444338899,
+        "newSharesM": 35.90675239962836,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.065158408278496,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.05790691599249853
+      },
+      {
+        "id": "noprepay",
+        "theme": "Prepayments and lending",
+        "label": "No prepayments on new cohorts",
+        "note": "Same prices; loans and new shares fill the gap.",
+        "valuePerShare": 169.18407189653016,
+        "evPerShare": 165.7640259742764,
+        "equityRaisedBn": 5.806368796980364,
+        "newSharesM": 119.15388460866744,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 0.9891897614993599,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0
+      },
+      {
+        "id": "noprepayup",
+        "theme": "Prepayments and lending",
+        "label": "No prepayments, prices 8% higher",
+        "note": "SemiAnalysis’s trade: a customer who prepays nothing pays about 8% more than one who prepays a quarter.",
+        "valuePerShare": 196.69635989396116,
+        "evPerShare": 193.23757314691812,
+        "equityRaisedBn": 5.350331265914659,
+        "newSharesM": 109.79542922049372,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.0262741418840702,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0
+      },
+      {
+        "id": "prepay50",
+        "theme": "Prepayments and lending",
+        "label": "Half prepaid, prices 7% lower",
+        "note": "Half of each contract’s value prepaid: SemiAnalysis’s trade the other way. A prepayment never exceeds the cost it funds.",
+        "valuePerShare": 183.27812577262267,
+        "evPerShare": 182.6992554887336,
+        "equityRaisedBn": 0,
+        "newSharesM": 0,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.198744095737325,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.1569589458405971
+      },
+      {
+        "id": "advance70",
+        "theme": "Prepayments and lending",
+        "label": "Lenders advance 70%, not 90%",
+        "note": "Prepayments cover 42% of cost, so the loan was never above 58%.",
+        "valuePerShare": 193.01078537274316,
+        "evPerShare": 190.7039228701,
+        "equityRaisedBn": 1.7497360444338899,
+        "newSharesM": 35.90675239962836,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.065158408278496,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.05790691599249853
+      },
+      {
+        "id": "borrowgap",
+        "theme": "Prepayments and lending",
+        "label": "Shortfall borrowed at 15%, no new shares",
+        "note": "New corporate borrowing holds the cash floor in place of new shares.",
+        "valuePerShare": 200.4102462989154,
+        "evPerShare": 198.03778536636338,
+        "equityRaisedBn": 0,
+        "newSharesM": 0,
+        "shortfall": "borrow",
+        "peakCorporateBn": 1.7995685431174235,
+        "peakCorporatePeriod": "2027Q4",
+        "dscrMin": 1.061840945631819,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.05790691599249853
+      },
+      {
+        "id": "advance70np",
+        "theme": "Prepayments and lending",
+        "label": "70% advance and no prepayments",
+        "note": "The two funding legs weaken together.",
+        "valuePerShare": 144.98645659213418,
+        "evPerShare": 142.92356086863245,
+        "equityRaisedBn": 14.815500119477793,
+        "newSharesM": 304.0324260102153,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.035341028949899,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0
+      },
+      {
+        "id": "slip",
+        "theme": "Delivery and scope",
+        "label": "Late-2027 deliveries slip two quarters",
+        "note": "Chips are paid for on the original calendar; revenue and rent start later.",
+        "valuePerShare": 189.62938031905222,
+        "evPerShare": 186.85475173711666,
+        "equityRaisedBn": 1.2425536078281212,
+        "newSharesM": 25.498740156538503,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.0440921132638499,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.09064270555973031
+      },
+      {
+        "id": "nopipeline",
+        "theme": "Delivery and scope",
+        "label": "No 2030 pipeline",
+        "note": "Build stops at the contracted power, 4.6 GW.",
+        "valuePerShare": 141.7099724686222,
+        "evPerShare": 140.421349107413,
+        "equityRaisedBn": 1.7497360444338899,
+        "newSharesM": 35.90675239962836,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.065158408278496,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.05790691599249853
+      },
+      {
+        "id": "signedbook",
+        "theme": "Delivery and scope",
+        "label": "Stop at the signed book",
+        "note": "Build stops at 3.0 GW at end-2027; nothing beyond it is built or paid for.",
+        "valuePerShare": 78.17209811306269,
+        "evPerShare": 78.30134675069755,
+        "equityRaisedBn": 1.7497360444338899,
+        "newSharesM": 35.90675239962836,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 1.065158408278496,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0.05790691599249853
+      },
+      {
+        "id": "cut22",
+        "theme": "Prices",
+        "label": "Every price 22% lower",
+        "note": "Signed contracts included: FundaAI’s debt-service stress.",
+        "valuePerShare": 79.43217945473044,
+        "evPerShare": 77.13222876769109,
+        "equityRaisedBn": 6.750953676308828,
+        "newSharesM": 138.53793712925975,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 0.6945205091350565,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0
+      },
+      {
+        "id": "joint",
+        "theme": "Combined",
+        "label": "Combined downside",
+        "note": "New contracts 20% lower, re-letting at 75%, short-term 30% below the contract price, loans two points dearer, discount rate 12.5%, two-quarter slip.",
+        "valuePerShare": 41.41546168709647,
+        "evPerShare": 30.650939232137333,
+        "equityRaisedBn": 4.046236993452887,
+        "newSharesM": 83.0337983470734,
+        "shortfall": "shares",
+        "peakCorporateBn": 0,
+        "peakCorporatePeriod": "2026Q4",
+        "dscrMin": 0.8977826335032533,
+        "dscrYear": 2027,
+        "priceFallAbsorbed": 0
+      }
+    ],
+    "tie": {
+      "quarters": 17,
+      "pageBn": 237.26895955012498,
+      "runoffBn": 237.26895955012503,
+      "maxGap": 2.220446049250313e-16
+    },
+    "inputs": {
+      "costs": {
+        "rentPowerKWmo": 239,
+        "rentKWmo": 142,
+        "opexShare": 0.11,
+        "basis": "Data-centre rent and power $239 per kW of IT load a month and operating cost 11% of revenue at base prices, both FundaAI. The first ties to the filing: Q3-26 cost of revenue $1,183m, annualised, over about 1,650 average active IT MW is $239. Rent alone is $142: Q3-26 operating lease cost $705m on the same megawatts. Rent and power run from energisation, before the first revenue. On the Q4-26 fleet these costs give a 60% cash margin against the 59% the quarterly ledger uses. Rent is held flat in the base: $142 is the booked cost, which spreads each lease’s yearly rises evenly over its term (nine months of 2026: $1,592m booked, $1,246m paid in cash). The landlords’ filings put the rise at 3.0% a year at Applied Digital, 3.5% at Core Scientific and 3% to 5% with inflation at Galaxy, on leases of 12 to 15 years; the rise, and rent that outlasts the chips, are scenarios.",
+        "source": [
+          {
+            "label": "CoreWeave 10-Q, quarter ended 30 Sep 2026",
+            "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+            "date": "2026-11-12"
+          },
+          {
+            "label": "FundaAI, “Deep|CRWV: How GPU Rental Prices Shape Its Financial Flexibility”",
+            "date": "2026-12-02",
+            "note": "owner export"
+          }
+        ]
+      },
+      "finance": {
+        "loanRate": 0.085,
+        "loanTenor": 5,
+        "loanBalloon": 0.15,
+        "advance": 0.9,
+        "spotAdvance": 0.5,
+        "prepayRatio": 0.42,
+        "newShares": "shortfall",
+        "corporateRate": 0.15,
+        "basis": "New cohort loans at 8.5%, repaid over five years from first revenue with 15% at the end (FundaAI). Lenders advance up to 90% of cost on contracted megawatts and 50% on uncontracted, and customers prepay 42% of cost on contracted megawatts — the funding section’s own terms; the loan fills only what the prepayment leaves. New shares are sold only to cover a cash shortfall, at the funding section’s issue price; that section’s fixed tenth of chip cost is kept as a scenario. Where a scenario borrows the shortfall instead, it pays 15% (FundaAI). Future prepayments and loans are assumptions, not committed funding.",
+        "source": [
+          {
+            "label": "FundaAI, “Deep|CRWV”",
+            "date": "2026-12-02",
+            "note": "owner export"
+          },
+          {
+            "label": "SemiAnalysis, “High Prepayments Are the New Normal”",
+            "date": "2026-12-03",
+            "note": "owner export"
+          }
+        ]
+      },
+      "tax": {
+        "rate": 0.21,
+        "nol0": 4.3,
+        "expensing": 1,
+        "basis": "Federal tax 21%. Equipment is deducted in full in the year it is paid for. Federal loss carry-forwards $4.3bn at 31 Dec 2025 (10-Q risk factors). Tax basis left in equipment bought before the model date is ignored.",
+        "source": [
+          {
+            "label": "CoreWeave 10-Q, quarter ended 30 Sep 2026",
+            "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+            "date": "2026-11-12"
+          }
+        ]
+      },
+      "receivables": {
+        "share": 0.274,
+        "opening": 4.28,
+        "basis": "Customers pay in arrears: receivables are 27.4% of annual revenue (FundaAI); $4.28bn at 30 Sep 2026, 29% of annualised Q3-26 revenue (10-Q).",
+        "source": [
+          {
+            "label": "CoreWeave 10-Q, quarter ended 30 Sep 2026",
+            "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+            "date": "2026-11-12"
+          }
+        ]
+      },
+      "debt": {
+        "asOf": "2026-09-30",
+        "principalBn": 47.505,
+        "unamortisedBn": 0.632,
+        "secured": {
+          "rate": 0.085,
+          "principal": {
+            "2026": 2.433,
+            "2027": 10.974,
+            "2028": 5.479,
+            "2029": 4.727,
+            "2030": 2.247,
+            "2031": 0.835
+          },
+          "basis": "Delayed-draw term loans ($17.6bn), equipment and software financing ($7.7bn), the revolver ($1.2bn) and the Magnetar loan ($0.2bn): $26.7bn. Repayments are the filed schedule for total debt less the notes and converts at their maturities; the $0.8bn due after 2030 is placed in 2031. Interest 8.5% (FundaAI). The filing gives effective rates of 7% to 15% on the term loans, 9.4% weighted by principal, and 9% on short-term equipment financing."
+        },
+        "notes": [
+          {
+            "n": "9.25% senior notes 2030",
+            "amount": 2,
+            "due": "2030Q2",
+            "rate": 0.0925
+          },
+          {
+            "n": "9.00% senior notes 2031",
+            "amount": 1.75,
+            "due": "2031Q1",
+            "rate": 0.09
+          },
+          {
+            "n": "9.75% senior notes 2031",
+            "amount": 2.75,
+            "due": "2031Q4",
+            "rate": 0.0975
+          },
+          {
+            "n": "9.625% senior notes 2032",
+            "amount": 1.25,
+            "due": "2032Q3",
+            "rate": 0.09625
+          },
+          {
+            "n": "8.50% euro senior notes 2032",
+            "amount": 2.272,
+            "due": "2032Q3",
+            "rate": 0.085
+          }
+        ],
+        "converts": [
+          {
+            "n": "1.75% convertible notes 2031",
+            "amount": 2.5875,
+            "due": "2031Q4",
+            "rate": 0.0175,
+            "strike": 107.8,
+            "cap": 215.6
+          },
+          {
+            "n": "1.75% convertible notes 2032",
+            "amount": 4,
+            "due": "2032Q4",
+            "rate": 0.0175,
+            "strike": 119.6,
+            "cap": 230
+          },
+          {
+            "n": "2.875% convertible notes 2033",
+            "amount": 4.2,
+            "due": "2033Q2",
+            "rate": 0.02875,
+            "strike": 97.85,
+            "cap": 199.7
+          }
+        ],
+        "basis": "Principal as filed at 30 Sep 2026: $47.5bn, which is the page’s $46.9bn carrying value plus $0.6bn of unamortised discount and issuance costs. A convertible series becomes shares only when the run-off value, carried forward to its maturity at the discount rate, clears its conversion price; otherwise it is repaid in cash at maturity. The 2030 notes’ 9.25% coupon is worked back from the filed 9.22% weighted note coupon.",
+        "source": [
+          {
+            "label": "CoreWeave 10-Q, quarter ended 30 Sep 2026",
+            "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+            "date": "2026-11-12"
+          }
+        ]
+      },
+      "dscrWindow": [
+        2027,
+        2030
+      ],
+      "basisNote": "Each cohort is a delivery of chips with the contracts sold on it, the data-hall cost under it and the loan against it. Megawatts, dates, contract shares and prices are the tranches of the revenue section, unchanged, and capex is the funding section’s cash calendar. A cohort earns its first-term price to the end of that term, then re-lets at the same price (the shared renewal assumption) until the chips are eight years old, and then stops: nothing is assumed after that, no growth and no replacement fleet. Running costs are physical — rent and power per kilowatt, plus operating cost fixed in dollars — so a price change falls straight through to cash profit. Every loan is repaid on its schedule. New shares are sold only when cash would otherwise fall below its floor, at the funding section’s issue price. The value is the cash left for shareholders, discounted at the house rate.",
+      "newShares": {
+        "rule": "shortfall",
+        "share": 0.1,
+        "from": 2027,
+        "price": 48.73
+      },
+      "cashFloorBn": 3,
+      "basis": "cash",
+      "sources": [
+        {
+          "supports": "Debt by instrument and its repayment schedule (note 10), lease cost, rent paid and scheduled (note 8), receivables, customer prepayments held, loss carry-forwards.",
+          "label": "CoreWeave 10-Q, quarter ended 30 Sep 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+          "date": "2026-11-12"
+        },
+        {
+          "label": "FundaAI, “Deep|CRWV: How GPU Rental Prices Shape Its Financial Flexibility”",
+          "date": "2026-12-02",
+          "note": "owner export",
+          "supports": "The cohort structure, rent and power per kW-month, operating cost share, receivables share, loan terms and the cost of new corporate borrowing. Its prices are not used in the base."
+        },
+        {
+          "label": "SemiAnalysis, “High Prepayments Are the New Normal”",
+          "date": "2026-12-03",
+          "note": "owner export",
+          "supports": "The trade between the share of a contract prepaid and its price."
+        },
+        {
+          "label": "Applied Digital 10-K, year ended 31 May 2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487925000021/apld-20250531.htm",
+          "date": "2025-07-30",
+          "supports": "Minimum payments on the two CoreWeave leases rise 3.00% a year once both buildings are let (FY28 $372.1m, FY29 $383.3m, FY30 $394.8m), $6,764m in all on 250 MW over 15 years: about $121 per kW-month to start. The filed leases redact the rate."
+        },
+        {
+          "label": "Core Scientific 8-K, exhibit 99.2",
+          "url": "https://www.sec.gov/Archives/edgar/data/1839341/000119312526165121/d149019dex992.htm",
+          "date": "2026-04-21",
+          "supports": "CoreWeave’s licence fee is $100 per kW-month ($115 at Austin), rising 3.5% a year (3.0% at Austin), on 12-year terms (seven at Austin); CoreWeave pays for power."
+        },
+        {
+          "label": "Galaxy Digital 8-K, exhibit 99.1 (investor presentation)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000068/launch8-kexhibit99172226.htm",
+          "date": "2026-07-22",
+          "supports": "The Helios lease to CoreWeave rises with inflation each year, no less than 3% and no more than 5%, on a 15-year base term."
+        },
+        {
+          "label": "Galaxy Digital 8-K, exhibit 99.1 (analyst day)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1859392/000185939225000088/exhibit991-glxy2025analy.htm",
+          "date": "2025-12-11",
+          "supports": "Helios Phase I: about $240m of lease payments in the first twelve months on 133 MW, about $150 per kW-month."
+        }
+      ]
+    }
   }
 }

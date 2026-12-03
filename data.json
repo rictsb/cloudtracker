@@ -1187,11 +1187,11 @@
       }
      },
      {
-      "n": "2027 Q1 (Dalton, Ellendale 3)",
+      "n": "2027 Q1 (Dalton)",
       "campus": "Leased DCs — 2027",
-      "grossMW": 325,
-      "itMW": 250,
-      "gpus": 100000,
+      "grossMW": 130,
+      "itMW": 100,
+      "gpus": 40000,
       "gen": "blackwell",
       "energize": "2027Q1",
       "rev": "2027Q1",
@@ -1219,11 +1219,11 @@
       }
      },
      {
-      "n": "2027 Q2 (Helios 2 from Q2-27, Kenilworth)",
+      "n": "2027 Q2 (Ellendale 3, Kenilworth)",
       "campus": "Leased DCs — 2027",
-      "grossMW": 390,
-      "itMW": 300,
-      "gpus": 120000,
+      "grossMW": 247,
+      "itMW": 190,
+      "gpus": 76000,
       "gen": "blackwell",
       "energize": "2027Q2",
       "rev": "2027Q2",
@@ -1251,11 +1251,11 @@
       }
      },
      {
-      "n": "2027 Q3 (Lancaster, Chicago)",
+      "n": "2027 Q3 (Helios 2 building 1, Lancaster, Chicago)",
       "campus": "Leased DCs — 2027",
-      "grossMW": 390,
-      "itMW": 300,
-      "gpus": 120000,
+      "grossMW": 559,
+      "itMW": 430,
+      "gpus": 172000,
       "gen": "blackwell",
       "energize": "2027Q3",
       "rev": "2027Q3",
@@ -1283,11 +1283,11 @@
       }
      },
      {
-      "n": "2027 Q4 (Vera Rubin: Meta, Jane Street)",
+      "n": "2027 Q4 (Vera Rubin: Meta, Jane Street; Helios 2 building 2)",
       "campus": "Leased DCs — 2027",
-      "grossMW": 390,
-      "itMW": 300,
-      "gpus": 75000,
+      "grossMW": 559,
+      "itMW": 430,
+      "gpus": 107500,
       "gen": "rubin",
       "energize": "2027Q4",
       "rev": "2027Q4",
@@ -1651,8 +1651,8 @@
       3520
      ],
      "2026Q4": [
-      4100,
-      4100
+      4836,
+      4836
      ]
     },
     "calibration": {
@@ -1663,7 +1663,7 @@
     },
     "basis": "CoreWeave physical build-out model. 'Active power' and 'contracted power' as reported by the company are critical-IT MW (parity research 10 Sep 2026: the 10-Q lease note tracks Galaxy Helios's critical-IT figures 133/393/525 MW at every filing; the 424B4 counts Core Scientific at its 500/70 MW critical IT, not its 700-840 MW gross; the 4 Aug 2026 Indonesia release says '360 megawatts of contracted IT power'; no filing defines the term) — conversion to IT MW 1.0, range 0.9-1.0; gross is a site attribute (1.36-1.5x at Core Scientific and Galaxy), shown at 1.3x as a display assumption. History from company-reported active power (70 MW Dec-23, >360 Dec-24, 420/470/590/850 MW through 2025, >1 GW Mar-26, 1.5 GW Jun-26; 10-K FY25, 10-Q Q2-26, calls) and AI-cloud revenue by quarter; 2026H2 to the >1.85 GW year-end guide (11 Aug 2026); 2027 to the >3 GW active-by-YE27 framing on the Q2-26 call (Helios 393 MW undelivered, Applied Digital 225 MW, Lancaster, Kenilworth, Core Scientific Dalton/Marble/Muskogee, Chicago); 2028 most of the contracted footprint, the last 300 MW in 2029Q1 (10-Q Note 8: leases not yet commenced begin between 2026 and 2029); 2029 the >1.5 GW of options and LOIs, unsigned (ctr 0.9); 2030 the tracker's rumored pipeline (1.3 GW) — 7.0 GW at 2030Q4 against the company's >=8 GW objective, the gap left unmodelled. Research pricing is governed by data.researchPricing: existing/inferred book is held through its modeled term, same-hardware renewals retain the original all-in price, and new capacity uses one shared curve. Unmapped future power tranches from 2027Q1 use new-business assumptions; the legacy-book sensitivity retains the alternative inferred allocation. Sources for a power lease do not prove a customer compute contract. All expiry quarters currently remain estimates. Contracted and spot earning capacity ramp separately; no software attach is added above the all-in curve. The common curve, renewal continuation, generation factors and realized spot rates are house assumptions. Pre-policy reported-period calculations retain their historical calibration. These research valuations are separate from the broad asset engine.",
     "actualsSource": "AI-cloud revenue by quarter: 10-K FY25 and 10-Qs (2024 quarters from prior-year comparatives in the 2025 releases)",
-    "consensusSource": "company guidance: Q3-26 revenue $3.45-3.6bn (11 Aug 2026)",
+    "consensusSource": "company guidance: Q3-26 revenue $3.45-3.6bn (11 Aug 2026); Q4-26 is the midpoint implied by FY26 revenue guidance of $13.0-13.3bn (10 Nov 2026) less $8,314m reported for nine months ($4,686-4,986m)",
     "chain": [
      {
       "id": "secured",
@@ -1816,7 +1816,7 @@
    },
    "page": {
     "asOf": "2026-11-10",
-    "kicker": "CoreWeave · NASDAQ · from the Q3-26 results release of 10 Nov and the Q2-26 10-Q; capex revised 17 Nov on SemiAnalysis’s model",
+    "kicker": "CoreWeave · NASDAQ · from the Q3-26 results release of 10 Nov and the Q3-26 10-Q of 12 Nov; capex revised 17 Nov on SemiAnalysis’s model, 2027 sites re-phased 19 Nov",
     "title": "CoreWeave: from MW to $",
     "sub": "Power › GPUs › CapEx › ARR › Funding › Value",
     "px": {
@@ -1832,7 +1832,7 @@
      [
       "Shares out",
       "559m",
-      "Q3 weighted average · 551.5m on the 31 Jul cover"
+      "Q3 weighted average · 554m outstanding at 30 Sep, 556m on the 30 Oct cover"
      ],
      [
       "Net debt",
@@ -1900,8 +1900,8 @@
      ],
      [
       "Lease commitments",
-      "$35.5bn",
-      "signed, not yet commenced · 30 Jun"
+      "$47.4bn",
+      "signed, not yet commenced · 30 Sep"
      ],
      [
       "2026 capex guide",
@@ -1955,19 +1955,14 @@
      "quote": "“full year 2026 capital expenditures of $37 billion to $39 billion, raising the low end of our prior guidance range” — Q3-26 release, 10 Nov 2026",
      "segs": [
       [
-       23.6,
+       30.65,
        "var(--s1)",
-       "already paid in the first nine months (purchases of property and equipment, cash-flow statement)"
+       "capital expenditures in the first nine months on the company’s measure, $14.5bn of it in Q3 (10-Q property note; cash paid was $23.6bn, the rest is in payables and vendor financing)"
       ],
       [
-       9,
+       7.35,
        "var(--s2)",
-       "Q4-26: customer prepayments and deposits expected within three months"
-      ],
-      [
-       5.4,
-       "var(--sunk)",
-       "DDTLs, OEM financing, corporate"
+       "Q4-26 to the guide midpoint, against ~$9bn of customer prepayments and deposits expected within three months and nearly $5bn undrawn on existing DDTLs"
       ]
      ],
      "total": "≈ $38bn",
@@ -2042,7 +2037,7 @@
       "spotShell": 0
      },
      "wfMarginBasis": "the quarterly waterfall runs at 59%, the adjusted EBITDA margin printed for the first nine months of 2026 (57/56/59/62% from Q4-25 to Q3-26); the per-MW multiple uses 60%, a mature-MW margin between the print and management’s ~70% contract-level zone",
-     "basis": "debt 8% (senior notes 9.0-9.75%, DDTL 4.0 SOFR+225/5.9% fixed, DDTL 5.0/5.5 SOFR+450/550, OEM financing; converts 1.75% and 2.875%; Q3-26 net interest $846m on ~$41bn of average debt; unsecured notes traded at mid-teens yields in the mid-October sell-off, per press reports), 16%/yr pool amortisation (DDTLs amortise over 5 yrs, notes bullet), $3bn cash floor; lenders advance 90% of GPU cost on contracted capacity (DDTL 4.0 90% LTC), 50% on spot; the shell is leased (rent inside EBITDA, no shell capex, lease liabilities not double-counted as debt); 10% of capex from 2027 as policy equity at $48.73 (the 10 Nov 2026 close; a 35m-share ATM has been open since mid-October) plus the residual; converts (2031 $2.59bn at $107.80 cap $215.60; 2032 $4.0bn at $119.60 cap $230; 2033 $4.2bn at $97.85 cap $199.70, issued 22 Sep 2026) convert only where the model 2030 price clears the strike; balance sheet at 30 Sep 2026 (Q3 release): debt $46.9bn at carrying value (recourse $41.6bn, non-recourse $5.3bn), cash $4.1bn, restricted cash $2.3bn counted; fully diluted count before converts 616m = 559m weighted-average basic shares in Q3-26 (the 10-Q cover count is pending) + 24m options at $1.84 + 4m warrants at $1.55 + 29m RSUs; discounted 4.14 years from 10 Nov 2026 to end-2030"
+     "basis": "debt 8% (senior notes 9.0-9.75%, DDTL 4.0 SOFR+225/5.9% fixed, DDTL 5.0/5.5 SOFR+450/550, OEM financing; converts 1.75% and 2.875%; Q3-26 net interest $846m on ~$41bn of average debt; unsecured notes traded at mid-teens yields in the mid-October sell-off, per press reports), 16%/yr pool amortisation (DDTLs amortise over 5 yrs, notes bullet), $3bn cash floor; lenders advance 90% of GPU cost on contracted capacity (DDTL 4.0 90% LTC), 50% on spot; the shell is leased (rent inside EBITDA, no shell capex, lease liabilities not double-counted as debt); 10% of capex from 2027 as policy equity at $48.73 (the 10 Nov 2026 close; a 35m-share ATM has been open since mid-October) plus the residual; converts (2031 $2.59bn at $107.80 cap $215.60; 2032 $4.0bn at $119.60 cap $230; 2033 $4.2bn at $97.85 cap $199.70, issued 22 Sep 2026) convert only where the model 2030 price clears the strike; balance sheet at 30 Sep 2026 (Q3 release): debt $46.9bn at carrying value (recourse $41.6bn, non-recourse $5.3bn), cash $4.1bn, restricted cash $2.3bn counted; fully diluted count before converts 616m = 559m weighted-average basic shares in Q3-26 (the 10-Q of 12 Nov shows 554m outstanding at 30 Sep and 556m on the 30 Oct cover) + 24m options at $1.84 + 4m warrants at $1.55 + 29m RSUs; discounted 4.14 years from 10 Nov 2026 to end-2030"
     },
     "capexQ": {
      "2023Q4": [
@@ -2142,7 +2137,7 @@
       0
      ]
     },
-    "capexBasis": "Cash capex by quarter follows SemiAnalysis’s CoreWeave model (AI Cloud and TCO Model, 14 Nov 2026). The signed book (3.1 GW, complete by end-2027) has $25.7bn still to pay from Q4-26: $30m per MW delivered Q3-26 to Q4-27, less $11.9bn of equipment already paid for and held in construction in progress at 30-Jun-26 ($9.3bn at 30-Sep-26). Capacity beyond the signed book costs $40m per MW of a new contract ($140k per GPU all-in × 306 GPUs per MW), flat for later cohorts; long-run replacement $40m. Servers are paid one quarter before delivery, so the Q4-27 megawatts are paid for in Q3-27. Earlier quarters are $25m per MW on Hopper and $36m on Blackwell. SemiAnalysis notes that guidance implies about $36bn for Q4-26 to end-2027; the page takes their $25.7bn. No shell capex — every data centre is leased (10-K: “we lease all of our existing data centers”; $35.5bn of signed-not-commenced leases at 30-Jun-26)",
+    "capexBasis": "Cash capex by quarter follows SemiAnalysis’s CoreWeave model (AI Cloud and TCO Model, 14 Nov 2026). The signed book (3.1 GW, complete by end-2027) has $25.7bn still to pay from Q4-26: $30m per MW delivered Q3-26 to Q4-27, less $11.9bn of equipment already paid for and held in construction in progress at 30-Jun-26 ($9.3bn at 30-Sep-26). Capacity beyond the signed book costs $40m per MW of a new contract ($140k per GPU all-in × 306 GPUs per MW), flat for later cohorts; long-run replacement $40m. Servers are paid one quarter before delivery, so the Q4-27 megawatts are paid for in Q3-27. Earlier quarters are $25m per MW on Hopper and $36m on Blackwell. SemiAnalysis notes that guidance implies about $36bn for Q4-26 to end-2027; the page takes their $25.7bn. No shell capex — every data centre is leased (10-K: “we lease all of our existing data centers”; $47.4bn of signed-not-commenced leases at 30-Sep-26, commencing 2026–2029)",
     "labels": {
      "shell": "lease",
      "shellRow": "Capex — shell (leased; rent inside EBITDA)",
@@ -2177,11 +2172,11 @@
      ],
      [
       "<b>Reconciled value.</b> Updated quarterly revenue passes through the existing debt, prepayment and dilution waterfall. The terminal multiple is recalculated from the displayed steady-state inputs.",
-      "<b>Separate clocks.</b> Pricing policy is dated 15 September 2026. The balance sheet is 30 September 2026 from the Q3 results release; the 10-Q and its share count are pending. New equity is issued at the 10 November 2026 close, $48.73."
+      "<b>Separate clocks.</b> Pricing policy is dated 15 September 2026. The balance sheet is 30 September 2026 from the Q3 results release and the 10-Q filed 12 November. New equity is issued at the 10 November 2026 close, $48.73."
      ]
     ],
     "footer": {
-     "sources": "Q3-26 results release (8-K, 10 Nov 2026); 8-Ks of 17 and 22 Sep 2026 (ATM programme, 2033 convertible notes); SemiAnalysis “Neoclouds 3Q2026 Update” (Nov 2026, owner export) for site timing; SemiAnalysis “Introducing Our CoreWeave Model: The Fleet’s Second Life” and the AI Cloud and TCO Model workbook (14 Nov 2026, owner export) for cash capex; Q2-26 10-Q (filed 12 Aug 2026), Q1-26 10-Q, FY25 10-K (2 Mar 2026), IPO 424B4; 8-Ks for DDTL 3.0/4.0/5.0/5.5, both convertible issues, the senior notes, the NVIDIA and Jane Street placements, the OpenAI, Meta and NVIDIA order forms; FactSet corrected transcripts Q1-25 to Q2-26 (IR CDN); Core Scientific, Applied Digital and Galaxy filings for lease terms; Epoch AI satellite site assessments; SemiAnalysis ClusterMAX and public GPU index.",
+     "sources": "Q3-26 results release (8-K, 10 Nov 2026); 8-Ks of 17 and 22 Sep 2026 (ATM programme, 2033 convertible notes); SemiAnalysis “Neoclouds 3Q2026 Update” (Nov 2026, owner export) for site timing; SemiAnalysis “Introducing Our CoreWeave Model: The Fleet’s Second Life” and the AI Cloud and TCO Model workbook (14 Nov 2026, owner export) for cash capex; Q3-26 10-Q (filed 12 Nov 2026), Q2-26 10-Q (filed 12 Aug 2026), Q1-26 10-Q, FY25 10-K (2 Mar 2026), IPO 424B4; 8-Ks for DDTL 3.0/4.0/5.0/5.5, both convertible issues, the senior notes, the NVIDIA and Jane Street placements, the OpenAI, Meta and NVIDIA order forms; FactSet corrected transcripts Q1-25 to Q2-26 (IR CDN); Core Scientific, Applied Digital and Galaxy filings for lease terms and, from their Q3-26 reports (5 Nov, 7 Oct and 27 Oct 2026), delivery timing; Epoch AI satellite site assessments; SemiAnalysis ClusterMAX and public GPU index.",
      "model": "Shared pricing and contract-cohort model. Existing commitments, estimated coverage, same-hardware renewals and new business are distinguished. Pricing, expiry and continuity assumptions are exposed with their evidence. Company financing and capex retain the dated research snapshot."
     },
     "modelAsOf": "2026-09-15",
@@ -2201,6 +2196,622 @@
      "spotW": 0.025,
      "H": 60,
      "basis": "Horizon revenue per earning IT MW and the actual modeled contract/spot revenue mix feed the shared steady-state DCF. Company running-cost margins and maintenance assumptions are retained. A 55% refresh reserve every four years plus 3% annual spares is a long-run house allowance, not compulsory retirement at a contract expiry. Post-horizon market growth of 6% for five years is a separate house assumption; new/renewed contracts reprice every three years in that terminal regime."
+    },
+    "cohorts": {
+     "asOf": "2026-12-03",
+     "basis": "cash",
+     "lifeYears": 8,
+     "reletIndex": 1,
+     "residualPct": 0,
+     "dscrWindow": [
+      2027,
+      2030
+     ],
+     "basisNote": "Each cohort is a delivery of chips with the contracts sold on it, the data-hall cost under it and the loan against it. Megawatts, dates, contract shares and prices are the tranches of the revenue section, unchanged, and capex is the funding section’s cash calendar. A cohort earns its first-term price to the end of that term, then re-lets at the same price (the shared renewal assumption) until the chips are eight years old, and then stops: nothing is assumed after that, no growth and no replacement fleet. Running costs are physical — rent and power per kilowatt, plus operating cost fixed in dollars — so a price change falls straight through to cash profit. Every loan is repaid on its schedule. New shares are sold only when cash would otherwise fall below its floor, at the funding section’s issue price. The value is the cash left for shareholders, discounted at the house rate.",
+     "stages": [
+      {
+       "id": "earning",
+       "name": "Megawatts earning today"
+      },
+      {
+       "id": "committed",
+       "name": "The signed book still being built, to end-2027"
+      },
+      {
+       "id": "pipeline",
+       "name": "Megawatts beyond the signed book, 2028–30"
+      }
+     ],
+     "costs": {
+      "rentPowerKWmo": 239,
+      "rentKWmo": 142,
+      "opexShare": 0.11,
+      "basis": "Data-centre rent and power $239 per kW of IT load a month and operating cost 11% of revenue at base prices, both FundaAI. The first ties to the filing: Q3-26 cost of revenue $1,183m, annualised, over about 1,650 average active IT MW is $239. Rent alone is $142: Q3-26 operating lease cost $705m on the same megawatts. Rent and power run from energisation, before the first revenue. On the Q4-26 fleet these costs give a 60% cash margin against the 59% the quarterly ledger uses. Rent is held flat in the base: $142 is the booked cost, which spreads each lease’s yearly rises evenly over its term (nine months of 2026: $1,592m booked, $1,246m paid in cash). The landlords’ filings put the rise at 3.0% a year at Applied Digital, 3.5% at Core Scientific and 3% to 5% with inflation at Galaxy, on leases of 12 to 15 years; the rise, and rent that outlasts the chips, are scenarios.",
+      "source": [
+       {
+        "label": "CoreWeave 10-Q, quarter ended 30 Sep 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+        "date": "2026-11-12"
+       },
+       {
+        "label": "FundaAI, “Deep|CRWV: How GPU Rental Prices Shape Its Financial Flexibility”",
+        "date": "2026-12-02",
+        "note": "owner export"
+       }
+      ]
+     },
+     "finance": {
+      "loanRate": 0.085,
+      "loanTenor": 5,
+      "loanBalloon": 0.15,
+      "advance": 0.9,
+      "spotAdvance": 0.5,
+      "prepayRatio": 0.42,
+      "newShares": "shortfall",
+      "corporateRate": 0.15,
+      "basis": "New cohort loans at 8.5%, repaid over five years from first revenue with 15% at the end (FundaAI). Lenders advance up to 90% of cost on contracted megawatts and 50% on uncontracted, and customers prepay 42% of cost on contracted megawatts — the funding section’s own terms; the loan fills only what the prepayment leaves. New shares are sold only to cover a cash shortfall, at the funding section’s issue price; that section’s fixed tenth of chip cost is kept as a scenario. Where a scenario borrows the shortfall instead, it pays 15% (FundaAI). Future prepayments and loans are assumptions, not committed funding.",
+      "source": [
+       {
+        "label": "FundaAI, “Deep|CRWV”",
+        "date": "2026-12-02",
+        "note": "owner export"
+       },
+       {
+        "label": "SemiAnalysis, “High Prepayments Are the New Normal”",
+        "date": "2026-12-03",
+        "note": "owner export"
+       }
+      ]
+     },
+     "tax": {
+      "nol0": 4.3,
+      "expensing": 1,
+      "basis": "Federal tax 21%. Equipment is deducted in full in the year it is paid for. Federal loss carry-forwards $4.3bn at 31 Dec 2025 (10-Q risk factors). Tax basis left in equipment bought before the model date is ignored.",
+      "source": [
+       {
+        "label": "CoreWeave 10-Q, quarter ended 30 Sep 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+        "date": "2026-11-12"
+       }
+      ]
+     },
+     "receivables": {
+      "share": 0.274,
+      "opening": 4.28,
+      "basis": "Customers pay in arrears: receivables are 27.4% of annual revenue (FundaAI); $4.28bn at 30 Sep 2026, 29% of annualised Q3-26 revenue (10-Q).",
+      "source": [
+       {
+        "label": "CoreWeave 10-Q, quarter ended 30 Sep 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+        "date": "2026-11-12"
+       }
+      ]
+     },
+     "costPerMW": {
+      "default": 40,
+      "hopper": 25,
+      "blackwell": 36
+     },
+     "capexPools": [
+      {
+       "from": "2026Q4",
+       "to": "2027Q4",
+       "basis": "The signed book has $25.7bn still to pay from Q4-26 to Q4-27; it is shared by IT MW across the megawatts delivered in that window and paid in delivery order."
+      }
+     ],
+     "debt": {
+      "asOf": "2026-09-30",
+      "principalBn": 47.505,
+      "unamortisedBn": 0.632,
+      "secured": {
+       "rate": 0.085,
+       "principal": {
+        "2026": 2.433,
+        "2027": 10.974,
+        "2028": 5.479,
+        "2029": 4.727,
+        "2030": 2.247,
+        "2031": 0.835
+       },
+       "basis": "Delayed-draw term loans ($17.6bn), equipment and software financing ($7.7bn), the revolver ($1.2bn) and the Magnetar loan ($0.2bn): $26.7bn. Repayments are the filed schedule for total debt less the notes and converts at their maturities; the $0.8bn due after 2030 is placed in 2031. Interest 8.5% (FundaAI). The filing gives effective rates of 7% to 15% on the term loans, 9.4% weighted by principal, and 9% on short-term equipment financing."
+      },
+      "notes": [
+       {
+        "n": "9.25% senior notes 2030",
+        "amount": 2,
+        "due": "2030Q2",
+        "rate": 0.0925
+       },
+       {
+        "n": "9.00% senior notes 2031",
+        "amount": 1.75,
+        "due": "2031Q1",
+        "rate": 0.09
+       },
+       {
+        "n": "9.75% senior notes 2031",
+        "amount": 2.75,
+        "due": "2031Q4",
+        "rate": 0.0975
+       },
+       {
+        "n": "9.625% senior notes 2032",
+        "amount": 1.25,
+        "due": "2032Q3",
+        "rate": 0.09625
+       },
+       {
+        "n": "8.50% euro senior notes 2032",
+        "amount": 2.272,
+        "due": "2032Q3",
+        "rate": 0.085
+       }
+      ],
+      "converts": [
+       {
+        "n": "1.75% convertible notes 2031",
+        "amount": 2.5875,
+        "due": "2031Q4",
+        "rate": 0.0175,
+        "strike": 107.8,
+        "cap": 215.6
+       },
+       {
+        "n": "1.75% convertible notes 2032",
+        "amount": 4,
+        "due": "2032Q4",
+        "rate": 0.0175,
+        "strike": 119.6,
+        "cap": 230
+       },
+       {
+        "n": "2.875% convertible notes 2033",
+        "amount": 4.2,
+        "due": "2033Q2",
+        "rate": 0.02875,
+        "strike": 97.85,
+        "cap": 199.7
+       }
+      ],
+      "basis": "Principal as filed at 30 Sep 2026: $47.5bn, which is the page’s $46.9bn carrying value plus $0.6bn of unamortised discount and issuance costs. A convertible series becomes shares only when the run-off value, carried forward to its maturity at the discount rate, clears its conversion price; otherwise it is repaid in cash at maturity. The 2030 notes’ 9.25% coupon is worked back from the filed 9.22% weighted note coupon.",
+      "source": [
+       {
+        "label": "CoreWeave 10-Q, quarter ended 30 Sep 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+        "date": "2026-11-12"
+       }
+      ]
+     },
+     "groups": [
+      {
+       "id": "h100",
+       "name": "2023–24 · H100",
+       "tranches": [
+        "crwv-ramp-01",
+        "crwv-ramp-02",
+        "crwv-ramp-03",
+        "crwv-ramp-04"
+       ],
+       "stage": "earning",
+       "reference": "FundaAI C1–C2"
+      },
+      {
+       "id": "2025",
+       "name": "2025 · H200 and GB200",
+       "tranches": [
+        "crwv-ramp-05",
+        "crwv-ramp-06",
+        "crwv-ramp-07",
+        "crwv-ramp-08"
+       ],
+       "stage": "earning",
+       "reference": "FundaAI C3"
+      },
+      {
+       "id": "2026",
+       "name": "2026 Q1–Q3 · GB300",
+       "tranches": [
+        "crwv-ramp-09",
+        "crwv-ramp-10",
+        "crwv-ramp-11"
+       ],
+       "stage": "earning",
+       "reference": "FundaAI C4–C5"
+      },
+      {
+       "id": "2026q4",
+       "name": "2026 Q4 · GB300",
+       "tranches": [
+        "crwv-ramp-12"
+       ],
+       "stage": "committed",
+       "reference": "FundaAI C6"
+      },
+      {
+       "id": "2027",
+       "name": "2027 Q1–Q3 · GB300",
+       "tranches": [
+        "crwv-ramp-13",
+        "crwv-ramp-14",
+        "crwv-ramp-15"
+       ],
+       "stage": "committed",
+       "reference": "FundaAI C7"
+      },
+      {
+       "id": "2027q4",
+       "name": "2027 Q4 · Vera Rubin",
+       "tranches": [
+        "crwv-ramp-16"
+       ],
+       "stage": "committed",
+       "reference": "FundaAI C8"
+      },
+      {
+       "id": "2028",
+       "name": "2028–29 · contracted footprint",
+       "tranches": [
+        "crwv-ramp-17",
+        "crwv-ramp-18",
+        "crwv-ramp-19",
+        "crwv-ramp-20"
+       ],
+       "stage": "pipeline",
+       "reference": "FundaAI C9, in part"
+      },
+      {
+       "id": "2029",
+       "name": "2029 · contracted power, no customer",
+       "tranches": [
+        "crwv-ramp-21"
+       ],
+       "stage": "pipeline",
+       "reference": "FundaAI C9, in part"
+      },
+      {
+       "id": "2030",
+       "name": "2030 · pipeline",
+       "tranches": [
+        "crwv-ramp-25",
+        "crwv-ramp-26",
+        "crwv-ramp-27",
+        "crwv-ramp-28"
+       ],
+       "stage": "pipeline",
+       "reference": null
+      }
+     ],
+     "scenarios": [
+      {
+       "id": "pagecosts",
+       "theme": "Against the ledger",
+       "name": "Costs at the ledger’s flat 59% margin",
+       "note": "Every cost as one share of revenue, as the quarterly ledger carries it, in place of rent and power per kilowatt.",
+       "d": {
+        "pageMargin": true
+       }
+      },
+      {
+       "id": "policy10",
+       "theme": "Against the ledger",
+       "name": "New shares for 10% of chip cost",
+       "note": "The funding policy behind the base value above: new shares for a tenth of each year’s chip cost from 2027, needed or not. Any shortfall is borrowed at 15%.",
+       "d": {
+        "pagePolicy": true
+       }
+      },
+      {
+       "id": "new115",
+       "theme": "Prices",
+       "name": "New contracts at $11.5m per MW-year",
+       "note": "The price the Q3-26 backlog implies for megawatts still to come, in place of the house curve of $18–21m.",
+       "d": {
+        "newRatePerMW": 11.5
+       }
+      },
+      {
+       "id": "new225",
+       "theme": "Prices",
+       "name": "New contracts at $22.5m per MW-year",
+       "note": "FundaAI’s price for a new long-term contract.",
+       "d": {
+        "newRatePerMW": 22.5
+       }
+      },
+      {
+       "id": "mix7030",
+       "theme": "Contract and short-term mix",
+       "name": "Unsigned capacity 70% contract, 30% short-term",
+       "note": "FundaAI’s mix for its last cohort, with short-term megawatts at the contract price. They bring no prepayment and a 50% loan.",
+       "d": {
+        "ctrUnsigned": 0.7,
+        "spotAtContract": 1
+       }
+      },
+      {
+       "id": "mixspot",
+       "theme": "Contract and short-term mix",
+       "name": "70/30 mix, short-term 30% below contract",
+       "note": "Contract share and short-term price together.",
+       "d": {
+        "ctrUnsigned": 0.7,
+        "spotAtContract": 0.7
+       }
+      },
+      {
+       "id": "spotpar",
+       "theme": "Contract and short-term mix",
+       "name": "Short-term at the contract price",
+       "note": "The shared curve pays about $35m per MW-year against $20–21m on contract; in the base it prices the uncontracted tenth of the 2029–30 megawatts.",
+       "d": {
+        "spotAtContract": 1
+       }
+      },
+      {
+       "id": "relet75",
+       "theme": "After the first contract",
+       "name": "Re-let at 75% of the first price",
+       "note": "After each first term the megawatts earn a quarter less.",
+       "d": {
+        "reletIndex": 0.75
+       }
+      },
+      {
+       "id": "relet50",
+       "theme": "After the first contract",
+       "name": "Re-let at half the first price",
+       "note": "After each first term the megawatts earn half.",
+       "d": {
+        "reletIndex": 0.5
+       }
+      },
+      {
+       "id": "termonly",
+       "theme": "After the first contract",
+       "name": "First contract only, chips then sold at 15%",
+       "note": "FundaAI’s convention: no re-letting at all, and the chips sell for 15% of cost.",
+       "d": {
+        "termOnly": true,
+        "residualPct": 0.15
+       }
+      },
+      {
+       "id": "life6",
+       "theme": "After the first contract",
+       "name": "Chips last six years, not eight",
+       "note": "The depreciation life the company uses.",
+       "d": {
+        "lifeYears": 6
+       }
+      },
+      {
+       "id": "rentrise",
+       "theme": "Rent and leases",
+       "name": "Rent rises 3% a year from today",
+       "note": "Every megawatt’s rent steps up 3% a year from $142, running or still to come; power stays flat. The landlords’ filings give 3.0% at Applied Digital, 3.5% at Core Scientific and 3% to 5% with inflation at Galaxy. $142 is the booked cost, which already averages those rises, so this counts them twice.",
+       "d": {
+        "rentRise": 0.03,
+        "rentRiseFrom": "today"
+       }
+      },
+      {
+       "id": "rentcash",
+       "theme": "Rent and leases",
+       "name": "Cash rents as filed, rising 3% a year",
+       "note": "Running megawatts pay about $120 in 2027: scheduled lease payments of $2,375m against a booked cost of $705m a quarter. A new hall starts at about $123, the megawatt-weighted first-year rent at the three landlords. Both rise 3% each lease year.",
+       "d": {
+        "rentRise": 0.03,
+        "rentRunning": 120,
+        "rentNew": 123
+       }
+      },
+      {
+       "id": "idle2",
+       "theme": "Rent and leases",
+       "name": "Halls empty two years after chips retire",
+       "note": "Rent, not power, runs on with no revenue against it.",
+       "d": {
+        "leaseTailYears": 2
+       }
+      },
+      {
+       "id": "lease12",
+       "theme": "Rent and leases",
+       "name": "Rent runs four years past the chips",
+       "note": "A 12-year lease under eight-year chips, and no new chips go in. Core Scientific’s licences to CoreWeave run 12 years, and CoreWeave’s leases average 12 years remaining.",
+       "d": {
+        "leaseTailYears": 4
+       }
+      },
+      {
+       "id": "lease15",
+       "theme": "Rent and leases",
+       "name": "Rent runs seven years past the chips",
+       "note": "A 15-year lease, the base term at Applied Digital and Galaxy, with no new chips. A refilled hall earns again; that business is outside the run-off.",
+       "d": {
+        "leaseTailYears": 7
+       }
+      },
+      {
+       "id": "rates2",
+       "theme": "Cost of money",
+       "name": "Every loan two points dearer",
+       "note": "Secured debt and new cohort loans at 10.5%.",
+       "d": {
+        "rateAdd": 0.02,
+        "corporateRate": 0.17
+       }
+      },
+      {
+       "id": "disc125",
+       "theme": "Cost of money",
+       "name": "Discount rate 12.5%, not 10.5%",
+       "note": "The ten-year Treasury yield is about two points above its level when the house rate was set.",
+       "d": {
+        "W": 0.125
+       }
+      },
+      {
+       "id": "noprepay",
+       "theme": "Prepayments and lending",
+       "name": "No prepayments on new cohorts",
+       "note": "Same prices; loans and new shares fill the gap.",
+       "d": {
+        "prepayRatio": 0
+       }
+      },
+      {
+       "id": "noprepayup",
+       "theme": "Prepayments and lending",
+       "name": "No prepayments, prices 8% higher",
+       "note": "SemiAnalysis’s trade: a customer who prepays nothing pays about 8% more than one who prepays a quarter.",
+       "d": {
+        "prepayRatio": 0,
+        "newRateMult": 1.084
+       }
+      },
+      {
+       "id": "prepay50",
+       "theme": "Prepayments and lending",
+       "name": "Half prepaid, prices 7% lower",
+       "note": "Half of each contract’s value prepaid: SemiAnalysis’s trade the other way. A prepayment never exceeds the cost it funds.",
+       "d": {
+        "prepayTCV": 0.5,
+        "newRateMult": 0.93
+       }
+      },
+      {
+       "id": "advance70",
+       "theme": "Prepayments and lending",
+       "name": "Lenders advance 70%, not 90%",
+       "note": "Prepayments cover 42% of cost, so the loan was never above 58%.",
+       "d": {
+        "advance": 0.7
+       }
+      },
+      {
+       "id": "borrowgap",
+       "theme": "Prepayments and lending",
+       "name": "Shortfall borrowed at 15%, no new shares",
+       "note": "New corporate borrowing holds the cash floor in place of new shares.",
+       "d": {
+        "shortfall": "borrow"
+       }
+      },
+      {
+       "id": "advance70np",
+       "theme": "Prepayments and lending",
+       "name": "70% advance and no prepayments",
+       "note": "The two funding legs weaken together.",
+       "d": {
+        "advance": 0.7,
+        "prepayRatio": 0
+       }
+      },
+      {
+       "id": "slip",
+       "theme": "Delivery and scope",
+       "name": "Late-2027 deliveries slip two quarters",
+       "note": "Chips are paid for on the original calendar; revenue and rent start later.",
+       "d": {
+        "slipQtrs": 2,
+        "from": 8
+       }
+      },
+      {
+       "id": "nopipeline",
+       "theme": "Delivery and scope",
+       "name": "No 2030 pipeline",
+       "note": "Build stops at the contracted power, 4.6 GW.",
+       "d": {
+        "dropGroups": [
+         "2030"
+        ]
+       }
+      },
+      {
+       "id": "signedbook",
+       "theme": "Delivery and scope",
+       "name": "Stop at the signed book",
+       "note": "Build stops at 3.0 GW at end-2027; nothing beyond it is built or paid for.",
+       "d": {
+        "dropGroups": [
+         "2028",
+         "2029",
+         "2030"
+        ]
+       }
+      },
+      {
+       "id": "cut22",
+       "theme": "Prices",
+       "name": "Every price 22% lower",
+       "note": "Signed contracts included: FundaAI’s debt-service stress.",
+       "d": {
+        "priceAll": 0.78
+       }
+      },
+      {
+       "id": "joint",
+       "theme": "Combined",
+       "name": "Combined downside",
+       "note": "New contracts 20% lower, re-letting at 75%, short-term 30% below the contract price, loans two points dearer, discount rate 12.5%, two-quarter slip.",
+       "d": {
+        "newRateMult": 0.8,
+        "reletIndex": 0.75,
+        "spotAtContract": 0.7,
+        "rateAdd": 0.02,
+        "corporateRate": 0.17,
+        "W": 0.125,
+        "slipQtrs": 2,
+        "from": 8
+       }
+      }
+     ],
+     "sources": [
+      {
+       "supports": "Debt by instrument and its repayment schedule (note 10), lease cost, rent paid and scheduled (note 8), receivables, customer prepayments held, loss carry-forwards.",
+       "label": "CoreWeave 10-Q, quarter ended 30 Sep 2026",
+       "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm",
+       "date": "2026-11-12"
+      },
+      {
+       "label": "FundaAI, “Deep|CRWV: How GPU Rental Prices Shape Its Financial Flexibility”",
+       "date": "2026-12-02",
+       "note": "owner export",
+       "supports": "The cohort structure, rent and power per kW-month, operating cost share, receivables share, loan terms and the cost of new corporate borrowing. Its prices are not used in the base."
+      },
+      {
+       "label": "SemiAnalysis, “High Prepayments Are the New Normal”",
+       "date": "2026-12-03",
+       "note": "owner export",
+       "supports": "The trade between the share of a contract prepaid and its price."
+      },
+      {
+       "label": "Applied Digital 10-K, year ended 31 May 2025",
+       "url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487925000021/apld-20250531.htm",
+       "date": "2025-07-30",
+       "supports": "Minimum payments on the two CoreWeave leases rise 3.00% a year once both buildings are let (FY28 $372.1m, FY29 $383.3m, FY30 $394.8m), $6,764m in all on 250 MW over 15 years: about $121 per kW-month to start. The filed leases redact the rate."
+      },
+      {
+       "label": "Core Scientific 8-K, exhibit 99.2",
+       "url": "https://www.sec.gov/Archives/edgar/data/1839341/000119312526165121/d149019dex992.htm",
+       "date": "2026-04-21",
+       "supports": "CoreWeave’s licence fee is $100 per kW-month ($115 at Austin), rising 3.5% a year (3.0% at Austin), on 12-year terms (seven at Austin); CoreWeave pays for power."
+      },
+      {
+       "label": "Galaxy Digital 8-K, exhibit 99.1 (investor presentation)",
+       "url": "https://www.sec.gov/Archives/edgar/data/1859392/000185939226000068/launch8-kexhibit99172226.htm",
+       "date": "2026-07-22",
+       "supports": "The Helios lease to CoreWeave rises with inflation each year, no less than 3% and no more than 5%, on a 15-year base term."
+      },
+      {
+       "label": "Galaxy Digital 8-K, exhibit 99.1 (analyst day)",
+       "url": "https://www.sec.gov/Archives/edgar/data/1859392/000185939225000088/exhibit991-glxy2025analy.htm",
+       "date": "2025-12-11",
+       "supports": "Helios Phase I: about $240m of lease payments in the first twelve months on 133 MW, about $150 per kW-month."
+      }
+     ]
     }
    }
   },
@@ -17337,7 +17948,7 @@
     "src": "Nov-25 deck · lessor filings (CORZ, APLD, GLXY), 10-Q Note 8 · Q3-25 call",
     "v": {
      "IREN": "$14–16m per MW of capex on a liquid-cooled new build, $5m on an air retrofit; 25-year life.",
-     "CRWV": "Rent of ~$1.4–2.4m per MW-yr on 7–16 year leases (Core Scientific ~$120, Applied Digital ~$153, Galaxy ~$190–200 per kW-month, power excluded); Q2-26 lease cost ≈ $2.1m per active MW-yr; $35.5bn of leases signed and not yet started at 30 Jun 2026 (the Q3 10-Q is pending).",
+     "CRWV": "Rent of ~$1.4–2.4m per MW-yr on 7–16 year leases (Core Scientific ~$120, Applied Digital ~$153, Galaxy ~$190–200 per kW-month, power excluded); Q2-26 lease cost ≈ $2.1m per active MW-yr; $47.4bn of leases signed and not yet started at 30 Sep 2026 (Q3 10-Q).",
      "NBIS": "~$5–8m per MW on owned campuses (data-centre build is 18–20% of capex); rent on co-location sites; the New Jersey build-to-suit lease implies ~$2.1m per MW-yr."
     },
     "trend": "structural — owner ~$0.7m vs tenant ~$2m a year; narrowing as landlord debt fell from 9.25% to 7% and CoreWeave self-builds"
@@ -17505,7 +18116,7 @@
    "picture": [
     "<b>Separate confidence from value.</b> Existing-book allocations may be inferred; assumed renewals and future contracts are separate categories. None is a probability-calibrated confidence measure.",
     "<b>Market comparison.</b> All three reports carry the 10 November 2026 close as the market reference and as the price at which new equity is issued: $19.73 for IREN, $48.73 for CoreWeave, $134.00 for Nebius.",
-    "<b>Balance-sheet dates.</b> IREN and CoreWeave are on 30 September 2026 balance sheets (IREN pro forma for October; CoreWeave from the Q3 results release, with the 10-Q and its share count pending). Nebius is on 30 June 2026 pro forma for the August converts; its Q3 results are due 12 November 2026."
+    "<b>Balance-sheet dates.</b> IREN and CoreWeave are on 30 September 2026 balance sheets (IREN pro forma for October; CoreWeave from the Q3 results release and the 10-Q of 12 November). Nebius is on 30 June 2026 pro forma for the August converts; its Q3 results are due 12 November 2026."
    ],
    "convergence": [
     "<b>One market curve.</b> New business uses the same house curve across all three companies. Term, hardware, cost, delivery and evidence differences remain visible. The initial curve does not calibrate a tenor premium or a company software premium.",

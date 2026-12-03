@@ -11,6 +11,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = process.env.CT_ROOT || __dirname;
 const { assemble } = require(path.join(ROOT, 'onepager.js'));
 const RC = require(path.join(ROOT, 'ramp-core.js'));   /* same instances onepager.js uses (require cache); */
+const CohortCore = require(path.join(ROOT, 'cohort-core.js'));   /* the cohort run-off (spec §6k) */
 const OP = require(path.join(ROOT, 'onepager-core.js')); /* required here so a missing math file fails fast and loudly */
 
 function readData() { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data.json'), 'utf8')); }
@@ -24,7 +25,7 @@ function buildPayload(tk, dataObj) {
   const c = (d.companies || []).find(x => x.tk === tk);
   if (!c) throw new Error('no such company: ' + tk);
   if (!c.page || !c.ramp) throw new Error(tk + ' needs both a page block and a ramp block in data.json');
-  const { Q, L, A, ARRC, gantt, CAPQ, rr, year, F, pg, R, pricing } = assemble(c, d.researchPricing);
+  const { Q, L, A, ARRC, gantt, CAPQ, rr, year, F, pg, R, pricing, rawQuarters, W } = assemble(c, d.researchPricing);
   /* ---- the P payload, verbatim from onepager.js ---- */
   const P = { tk, name: c.name, asOf: pg.asOf, kicker: pg.kicker, title: pg.title, sub: pg.sub, px: pg.px, evArr: pg.evArr, arrLabel: pg.arrLabel, capacity: pg.capacity, gantt, Q, A, L, CAPQ, ARRC,
     fund: pg.fund, bridge: pg.bridge, steady: pg.steady, finance: F, labels: pg.labels || {}, rr, year, gpuMax: Math.ceil(Q[Q.length - 1][6] / 250000) * 250000, arrMax: Math.ceil(A[A.length - 1][1] / 15) * 15, hero: pg.hero };
@@ -45,6 +46,8 @@ function buildPayload(tk, dataObj) {
       return { id:s.id,label:s.name,valuePerShare:a.W.ps,runRateBn:a.rr,multiple:a.F.MULT,note:s.note };
     });
   }
+  /* cohort run-off (spec §6k): the same tranches and capex calendar carried to the end of chip life, shown beside the base value */
+  if (pg.cohorts) P.cohorts = CohortCore.report(c, d.researchPricing, { rawQuarters, W, year });
   return P;
 }
 

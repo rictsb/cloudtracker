@@ -232,6 +232,8 @@ function assertCanonicalJSON(actual,expected,label='canonical payload',at='$'){
       }
       assert.ok(parts['report-power'].includes('timeline'),'campus power timeline missing');
       assert.ok(parts['report-valuation'].includes('Valuation waterfall'),'graphical valuation waterfall missing');
+      assert.equal(h.includes('id="report-cohorts"'),!!D.cohorts,tk+' cohort run-off block does not match the payload at '+query);
+      if(D.cohorts)assert.ok(h.includes('data-runoff-value="'+D.cohorts.base.valuePerShare.toFixed(2)+'"')&&h.includes('$'+N(D.cohorts.pageValuePerShare,2)),tk+' cohort run-off value missing at '+query);
       assert.ok(/<table\b/.test(parts['report-cash-ledger']),'full cash-flow ledger missing');
       assert.equal(parts['report-cash-ledger'],baseLedger,tk+' sensitivity unexpectedly changes the base quarterly ledger');
       assert.ok(h.includes('data-base-value="'+W.ps.toFixed(2)+'"'),tk+' headline lost the canonical base value');
