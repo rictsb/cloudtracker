@@ -1603,6 +1603,37 @@
    "applied": null,
    "sourceId": "mcnallie-money",
    "sourceName": "McNallie Money (YouTube)"
+  },
+  {
+   "fp": "3f13c5cc22316d8f",
+   "tk": "HUT",
+   "kind": "log",
+   "site": null,
+   "title": "log: HUT has an 18-year, $7.2 billion triple net lease target.",
+   "current": null,
+   "proposed": {
+    "d": "2026-12-02",
+    "t": "contract",
+    "s": "[secondary] McNallie Money (YouTube) — All In On AI | Latest KEEL, IREN, GRDX, CORZ, APLD, BTDR, HUT, NVDA & SPCX Stock, 2026-12-02",
+    "x": "HUT has an 18-year, $7.2 billion triple net lease target. — \"They're citing this latest 18-year, $7.2 billion triple net lease target as the main reason\" (thirdparty)"
+   },
+   "evidence": [
+    {
+     "d": "2026-12-02",
+     "quote": "They're citing this latest 18-year, $7.2 billion triple net lease target as the main reason",
+     "claim": "HUT has an 18-year, $7.2 billion triple net lease target.",
+     "by": "thirdparty",
+     "url": "https://www.youtube.com/watch?v=oCZaaKlxs5A&t=2380s",
+     "title": "All In On AI | Latest KEEL, IREN, GRDX, CORZ, APLD, BTDR, HUT, NVDA & SPCX Stock News | AI Stocks"
+    }
+   ],
+   "id": "p-2026-12-03-HUT-001",
+   "created": "2026-12-03",
+   "status": "pending",
+   "decided": null,
+   "applied": null,
+   "sourceId": "mcnallie-money",
+   "sourceName": "McNallie Money (YouTube)"
   }
  ],
  "seen": [
@@ -1610,7 +1641,7 @@
   "b63cb9eceac96641",
   "ca72db58e18ba29b"
  ],
- "asOf": "2026-12-02",
+ "asOf": "2026-12-03",
  "assumptionReviews": {
   "SHAZ:economics:signed-rate-region": {
    "fingerprint": "f5291f2cb83f3cb9a0bbfe462d4b8075d6f22572b4004b5ae160019314261fab",
