@@ -4273,16 +4273,16 @@
   },
   "schemaVersion": 1,
   "status": "ready",
-  "checkedAt": "2026-12-03T19:24:01.025Z",
-  "attemptedAt": "2026-12-03T19:24:01.025Z",
-  "lastSuccessAt": "2026-12-03T19:24:01.025Z",
-  "sourceHash": "cd6459c28c459b1f135e845491c99dade59f7806f9af9b66078f0fe3ef913ee1",
+  "checkedAt": "2026-12-03T20:01:50.677Z",
+  "attemptedAt": "2026-12-03T20:01:50.677Z",
+  "lastSuccessAt": "2026-12-03T20:01:50.677Z",
+  "sourceHash": "4d16600150495ae981ed26a5d81ee50469f1c81bf7c4f099891f4970edb59a4f",
   "quoteHash": "c936a5073b32cf0dcdfb6807576a3da6742b126eb214a7694ab3e582ea71f230",
   "modelHash": "af2a0d35af163d428877429cfd0c48871fdb2132d7fa831afa4db75467fabe1e",
   "provenance": {
     "data": {
       "file": "data.json",
-      "hash": "cd6459c28c459b1f135e845491c99dade59f7806f9af9b66078f0fe3ef913ee1",
+      "hash": "4d16600150495ae981ed26a5d81ee50469f1c81bf7c4f099891f4970edb59a4f",
       "asOf": null
     },
     "quotes": {
@@ -4310,7 +4310,7 @@
     },
     "run": {
       "trigger": "push",
-      "commit": "ee0d755526f5695b5a7e3319d80a305f46fd1ad3"
+      "commit": "7887d175716b35967a109c2a6bcd605779c90180"
     }
   },
   "cadence": {
