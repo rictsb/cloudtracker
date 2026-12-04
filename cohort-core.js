@@ -24,7 +24,9 @@
      deferred: [$bn per period], scaleDeferred,   opening customer prepayments earned back
      received: [$bn per period],     dated customer money still to arrive that the opening schedule earns back
      jv: [$bn per period],
-     debt: [{id, rate, opening, principal: [$bn per period], strike, cap, due}],   existing debt; a strike marks a convertible, due its maturity
+     debt: [{id, rate, opening, principal: [$bn per period], strike, cap, due, premium, hurdle}],   existing debt; a strike marks a convertible, due its maturity;
+                                     premium = cash owed on top of principal where a series is repaid at more than it raised, hurdle = the price it must clear to convert
+     other: {amount, name},          assets outside the cohorts (stakes in other businesses), counted at their stated value today
      corporate: {rate},              new corporate money that holds the cash floor
      tax: {rate, nol0, expensing},
      cash: {opening, min, guided: [$bn per period]},
@@ -89,7 +91,7 @@
     /* existing debt: scheduled principal and interest on the average balance; a converted series pays its coupon to maturity and no principal */
     const blocks = (M.debt || []).map(b => {
       const bal = Z(), int = Z(), prin = Z(), isConv = conv.has(b.id); let open = b.opening;
-      for (let p = 0; p < N; p++) { const pay = (b.principal && b.principal[p]) || 0, close = open - pay; bal[p] = close; int[p] = b.rate * (open + close) / 2 * len[p]; prin[p] = isConv ? 0 : pay; open = close; }
+      for (let p = 0; p < N; p++) { const pay = (b.principal && b.principal[p]) || 0, close = open - pay; bal[p] = close; int[p] = b.rate * (open + close) / 2 * len[p]; prin[p] = isConv ? 0 : pay + ((b.premium && b.premium[p]) || 0); open = close; }
       return { id: b.id, bal, int, prin, opening: b.opening, converted: isConv };
     });
     const R = { deferred: Z(), ar: Z(), dAR: Z(), exInt: Z(), exPrin: Z(), corpInt: Z(), corpDraw: Z(), corpRepay: Z(), corp: Z(), issue: Z(), tax: Z(), nol: Z(), ocf: Z(),
@@ -122,12 +124,12 @@
        Shareholder cash: what the cash balance gains after every lender is paid as scheduled, discounted; anything still owed at the end comes off.
        Money from new shares counts on both, and the new shares join the count the value is divided by. */
     const ev = sum(R.fcf.map((x, p) => x * df[p]));
-    const debt0 = sum(blocks.map(b => b.converted ? 0 : b.opening)), cash0 = M.cash.opening;
-    const equitySold = T.equityIn.map((x, p) => x + R.issue[p]), equityRaised = sum(equitySold), equityEV = ev - debt0 + cash0 + sum(equitySold.map((x, p) => x * df[p]));
-    let equityCash = cash0;
+    const debt0 = sum(blocks.map(b => b.converted ? 0 : b.opening)), cash0 = M.cash.opening, other = (M.other && M.other.amount) || 0;
+    const equitySold = T.equityIn.map((x, p) => x + R.issue[p]), equityRaised = sum(equitySold), equityEV = ev - debt0 + cash0 + other + sum(equitySold.map((x, p) => x * df[p]));
+    let equityCash = cash0 + other;
     for (let p = 0; p < N; p++) equityCash += (R.cash[p] - (p ? R.cash[p - 1] : cash0)) * df[p];
     equityCash -= R.debt[N - 1] * df[N - 1];
-    return { grid: G, len, mid, df, T, R, cohorts, blocks, ev, debt0, cash0, equityEV, equityCash, equitySold, equityRaised, newShares: equityRaised > 0 ? equityRaised * 1000 / M.equity.issuePrice : 0 };
+    return { grid: G, len, mid, df, T, R, cohorts, blocks, ev, debt0, cash0, other, equityEV, equityCash, equitySold, equityRaised, newShares: equityRaised > 0 ? equityRaised * 1000 / M.equity.issuePrice : 0 };
   }
 
   /* shares a convertible series adds at price S: principal ÷ strike, with a capped call handing back the shares between strike and cap.
@@ -153,7 +155,8 @@
   }
 
   /* run(model): the engine plus the convert decision. A series converts only when the model's own price, carried to its maturity, clears its strike;
-     a series sitting on its strike is carried the way that gives the lower price (the §6e rule). */
+     a series sitting on its strike is carried the way that gives the lower price (the §6e rule). Where a series is repaid at more than it raised,
+     the price to clear is the one at which its shares are worth that repayment (hurdle). */
   function run(M) {
     const E = M.equity || {}, convertible = (M.debt || []).filter(b => b.strike);
     let conv = new Set(), sim = simulate(M, conv), px = settle(M, sim, conv);
@@ -161,7 +164,7 @@
       const seen = [];
       for (let i = 0; i < 12; i++) {
         seen.push({ key: [...conv].sort().join('|'), conv, sim, px });
-        const next = new Set(convertible.filter(b => px.head * forward(M, b) > b.strike).map(b => b.id)), key = [...next].sort().join('|');
+        const next = new Set(convertible.filter(b => px.head * forward(M, b) > (b.hurdle != null ? b.hurdle : b.strike)).map(b => b.id)), key = [...next].sort().join('|');
         if (key === seen[seen.length - 1].key) break;
         const again = seen.findIndex(x => x.key === key);
         if (again >= 0) { const best = seen.slice(again).reduce((a, b) => b.px.head < a.px.head ? b : a); conv = best.conv; sim = best.sim; px = best.px; break; }
@@ -188,10 +191,13 @@
   const yearOf = s => 2026 + Math.floor((s - 1) / 4);
   const decimalDate = iso => { const d = new Date(iso + 'T00:00:00Z'), y = d.getUTCFullYear(), a = Date.UTC(y, 0, 1), b = Date.UTC(y + 1, 0, 1); return y + (d - a) / (b - a); };
 
-  /* cash capex by tranche: the page's own calendar (page.capexQ), never a second forecast. A quarter's capex belongs to the tranches
-     energising that quarter; inside a stated pool the total is shared by IT MW and paid in delivery order. */
+  /* the page's own capex calendar, never a second forecast: its dated calendar (page.capexQ) or, where it has none, the calendar its
+     capex rules give, built by the same function the report uses */
+  const calendar = c => c.page.capexQ || (c.page.capexRules ? RC.rampCapexCalendar(c.page.capexRules, c.ramp.tranches) : {});
+  /* cash capex by tranche. A quarter's capex belongs to the tranches energising that quarter; inside a stated pool the total is shared
+     by IT MW and paid in delivery order. */
   function capexByTranche(c, T0, last) {
-    const QS = RC.RAMP_QS, CAPQ = c.page.capexQ || {}, K = c.page.cohorts, TR = c.ramp.tranches, out = {};
+    const QS = RC.RAMP_QS, CAPQ = calendar(c), K = c.page.cohorts, TR = c.ramp.tranches, out = {};
     TR.forEach(t => { out[t.id] = {}; });
     const pooled = new Set();
     for (const pool of K.capexPools || []) {
@@ -260,13 +266,13 @@
     const grid = []; for (let s = T0; s <= last; s++) grid.push({ s: QY(s), e: QY(s + 1), label: RC.RAMP_QL(s) });
     const N = grid.length, Z = () => new Array(N).fill(0), P = s => s - T0;
     const capex = capexByTranche(c, T0, last);
-    /* how each cohort is paid for. The calendar keeps chips and halls apart (page.capexQ = [chips, halls]) and a cohort takes its quarter's
+    /* how each cohort is paid for. The calendar keeps chips and halls apart ([chips, halls] by quarter) and a cohort takes its quarter's
        split. Where the record says so, customers prepay against chip cost only (finance.prepayOn 'gpu') and lenders advance less on halls
        (finance.advanceShell). The funding section's dated schedule (page.finance.prepay) is honoured as it stands: chip spend it marks as
        prepaid already draws no formula prepayment (special.replaceG); money it marks as received before the model date funds its quarter's
        cohorts and is earned back, but is not new cash (alreadyReceived); a dated receipt the opening schedule earns back arrives when
        stated (special.upfront). */
-    const PP = F.prepay || {}, special = PP.special || {}, already = PP.alreadyReceived || {}, CAPQ = pg.capexQ || {}, onGpu = fin.prepayOn === 'gpu';
+    const PP = F.prepay || {}, special = PP.special || {}, already = PP.alreadyReceived || {}, CAPQ = calendar(c), onGpu = fin.prepayOn === 'gpu';
     const paid = rows.map(r => {
       const cx = Z(); Object.entries(capex[r.t.id] || {}).forEach(([s, v]) => { cx[P(+s)] = v; });
       const gpu = cx.map((v, p) => { const q = CAPQ[grid[p].label] || [0, 0]; return q[1] > 0 ? v * q[0] / (q[0] + q[1]) : v; });
@@ -295,21 +301,24 @@
         spot('released', t.itMW * r.ns * (1 - keep) / n, Math.max(a, r.newEnd), r.retire);
       }
       for (let k = 0; k < nS; k++) spot('spot', t.itMW * (1 - r.ctr) / nS, r.rs + k, r.retire);
-      const allIn = d.rentPowerKWmo != null ? d.rentPowerKWmo : costs.rentPowerKWmo;
+      /* where the record says rent is paid on leased megawatts only (costs.rentOn 'leased'), a tranche whose hall is in the capex calendar is owned:
+         it pays the power and site part of the cost and no rent, and no rent dial touches it */
+      const pays = costs.rentOn !== 'leased' || !(t.shellPerMW > 0), rentK = pays ? costs.rentKWmo : 0;
+      const stated = d.rentPowerKWmo != null ? d.rentPowerKWmo : costs.rentPowerKWmo, allIn = pays ? stated : stated - costs.rentKWmo;
       let rent;
       if (stepRent) {
         /* rent as yearly steps: the rent part starts at a stated cash rate and rises each year; power does not. A running cohort
            steps on each anniversary of the valuation date. One still to come steps on each anniversary of its own energisation,
            or of the valuation date when the rise is dated from today (its first rent has then already risen) */
         const on = QY(r.en), running = on <= V0, a = running || d.rentRiseFrom === 'today' ? V0 : on;
-        const start = running ? (d.rentRunning != null ? d.rentRunning : costs.rentKWmo) : (d.rentNew != null ? d.rentNew : costs.rentKWmo);
-        const steps = (from, to, power) => { const out = []; if (from < a) out.push({ mw: t.itMW, kwmo: power + costs.rentKWmo, from, to: Math.min(to, a) });
+        const start = !pays ? 0 : running ? (d.rentRunning != null ? d.rentRunning : rentK) : (d.rentNew != null ? d.rentNew : rentK);
+        const steps = (from, to, power) => { const out = []; if (from < a) out.push({ mw: t.itMW, kwmo: power + rentK, from, to: Math.min(to, a) });
           for (let y = 0; a + y < to; y++) { const s = Math.max(from, a + y), e = Math.min(to, a + y + 1); if (e > s) out.push({ mw: t.itMW, kwmo: power + start * Math.pow(1 + rentRise, y), from: s, to: e }); }
           return out; };
-        rent = steps(on, QY(r.retire), allIn - costs.rentKWmo).concat(tail ? steps(QY(r.retire), QY(r.retire) + tail, 0) : []);
+        rent = steps(on, QY(r.retire), allIn - rentK).concat(tail && pays ? steps(QY(r.retire), QY(r.retire) + tail, 0) : []);
       } else {
         rent = [{ mw: t.itMW, kwmo: pageCosts ? 0 : allIn, from: QY(r.en), to: QY(r.retire) }];
-        if (tail) rent.push({ mw: t.itMW, kwmo: costs.rentKWmo, from: QY(r.retire), to: QY(r.retire) + tail });
+        if (tail && pays) rent.push({ mw: t.itMW, kwmo: rentK, from: QY(r.retire), to: QY(r.retire) + tail });
       }
       const { cx, gpu, fresh, on } = paid[i];
       const total = sum(cx), value = (r.ss * r0 * (Math.min(r.end, r.retire) - r.rs) / 4 + r.ns * rNew * (Math.min(r.newEnd, r.retire) - r.rs) / 4) * t.itMW / 1000;   // first-term contract value, $bn
@@ -334,7 +343,7 @@
       const hallKeep = d.hallValue != null ? d.hallValue : (K.hallValue || 0), hallLeft = hallKeep > 0 ? hallKeep * (total - sum(gpu)) * Math.max(0, 1 - (r.retire - r.en) / 4 / (F.SHELL_LIFE || 25)) : 0;
       return { id: t.id, group: r.g.id, name: t.n, active: !r.dropped, strips, rent, capex: cx, prepay, loan, equityIn,
         residual: chipLeft + hallLeft > 0 ? { amount: chipLeft + hallLeft, at: QY(r.retire) } : null,
-        meta: { itMW: t.itMW, gen: t.gen, rs: r.rs, en: r.en, end: r.end, newEnd: r.newEnd, retire: r.retire, ss: r.ss, ns: r.ns, ctr: r.ctr, r0, rNew, market0, capexBn: total, hallBn: total - sum(gpu), prepayBn: sum(funded), loanBn: sum(draw), equityBn: sum(equityIn) } };
+        meta: { itMW: t.itMW, gen: t.gen, rentKWmo: rentK, rs: r.rs, en: r.en, end: r.end, newEnd: r.newEnd, retire: r.retire, ss: r.ss, ns: r.ns, ctr: r.ctr, r0, rNew, market0, capexBn: total, hallBn: total - sum(gpu), prepayBn: sum(funded), loanBn: sum(draw), equityBn: sum(equityIn) } };
     });
     /* opening customer prepayments, earned back on the page's fixed schedule */
     const deferred = Z();
@@ -345,10 +354,15 @@
     const bullet = (q, v) => { const out = Z(), p = P(QS(q)); if (p < 0 || p >= N) throw Error(c.tk + ': maturity ' + q + ' is outside the run-off grid'); out[p] = v; return out; };
     const debt = [{ id: 'secured', rate: K.debt.secured.rate + rateAdd, opening: sum(Object.values(K.debt.secured.principal)), principal: perQuarter(K.debt.secured.principal) }]
       .concat(K.debt.notes.map((x, i) => ({ id: 'note-' + i, rate: x.rate, opening: x.amount, principal: bullet(x.due, x.amount) })))
-      .concat(K.debt.converts.map((x, i) => ({ id: 'convert-' + i, rate: x.rate, opening: x.amount, principal: bullet(x.due, x.amount), strike: x.strike, cap: x.cap, due: QY(QS(x.due)) })));
+      .concat(K.debt.converts.map((x, i) => Object.assign({ id: 'convert-' + i, rate: x.rate, opening: x.amount, principal: bullet(x.due, x.amount), strike: x.strike, cap: x.cap, due: QY(QS(x.due)) },
+        /* a series whose principal accretes is repaid at redeem, not at the amount raised; its shares are fixed by the amount raised, so it converts only above strike × redeem ÷ amount */
+        x.redeem != null ? { premium: bullet(x.due, x.redeem - x.amount), hurdle: x.strike * x.redeem / x.amount } : {})));
+    /* stakes in other businesses: the funding section's own figure (page.finance.NONCORE), counted at that value today; the record must say what they are */
+    const stakes = (F.NONCORE || 0) * (d.stakesMult != null ? d.stakesMult : 1);
+    if (F.NONCORE && !K.nonCore) throw Error(c.tk + ': the page counts stakes in other businesses (finance.NONCORE) that page.cohorts.nonCore does not describe');
     return { grid, valuationDate: decimalDate(pg.asOf), W: d.W != null ? d.W : F.W, cohorts,
       opexShare: pageCosts ? 1 - F.M : d.opexShare != null ? d.opexShare : costs.opexShare, receivables: { share: K.receivables.share, opening: K.receivables.opening },
-      deferred, received, scaleDeferred: false, jv: [], debt, corporate: { rate: d.corporateRate != null ? d.corporateRate : fin.corporateRate },
+      deferred, received, scaleDeferred: false, jv: [], debt, other: F.NONCORE ? { amount: stakes, name: K.nonCore.name } : null, corporate: { rate: d.corporateRate != null ? d.corporateRate : fin.corporateRate },
       tax: { rate: F.TAX, nol0: K.tax.nol0, expensing: K.tax.expensing != null ? K.tax.expensing : 1 },
       cash: { opening: F.CASH0 + (F.CASH_R || 0), min: F.MINCASH, guided: [] },
       /* shares already paid for under prepaid forwards come back and leave the count, as on the page */
@@ -361,7 +375,7 @@
   function headline(c, r) {
     const K = c.page.cohorts, ys = years(r), win = ys.filter(y => y.year >= K.dscrWindow[0] && y.year <= K.dscrWindow[1] && y.dscr != null), labels = r.grid.map(g => g.label);
     const tight = win.reduce((a, b) => b.dscr < a.dscr ? b : a, win[0]);
-    return { valuePerShare: r.ps, cashPerShare: r.cashPs, evPerShare: r.evPs, evBn: r.ev, equityCashBn: r.equityCash, equityEvBn: r.equityEV, debtBn: r.debt0, cashBn: r.cash0,
+    return { valuePerShare: r.ps, cashPerShare: r.cashPs, evPerShare: r.evPs, evBn: r.ev, equityCashBn: r.equityCash, equityEvBn: r.equityEV, debtBn: r.debt0, cashBn: r.cash0, otherBn: r.other,
       sharesM: r.shares, convertSharesM: r.convSh, newSharesM: r.newShares, equityRaisedBn: r.equityRaised, issuePrice: r.issuePrice, unfunded: !!r.unfunded, peakCorporate: peak(r.R.corp, labels), cashLow: trough(r.R.noNew, labels), dscrMin: tight ? { x: tight.dscr, year: tight.year } : null,
       debtLeftBn: r.R.debt[r.R.debt.length - 1] };
   }
@@ -398,7 +412,7 @@
       const onCash = M.equity.basis !== 'ev', pvNew = pv(r.equitySold), equity = onCash ? r.equityCash : r.equityEV, row = (id, label, bn, kind) => ({ id, label, bn, kind: kind || 'delta' });
       const bridge = K.stages.map(s => row(s.id, s.name, stage(s.id))).concat([row('tax', 'Tax', -pvTax), row('receivables', 'Customers paying in arrears', -pvAR),
         row('prepayments', 'Customer prepayments, net of what is earned back', pvPrepay), row('ev', 'Value of the business', r.ev, 'total'),
-        row('debt', 'Debt today', -r.debt0), row('cash', 'Cash today', r.cash0)], pvNew ? [row('newshares', 'Money from new shares', pvNew)] : [],
+        row('debt', 'Debt today', -r.debt0), row('cash', 'Cash today', r.cash0)], M.other ? [row('stakes', M.other.name, r.other)] : [], pvNew ? [row('newshares', 'Money from new shares', pvNew)] : [],
         onCash ? [row('financing', 'Loan costs against the discount rate', r.equityCash - r.equityEV)] : [],
         /* where no share price raises the money, today's holders are taken to put it up themselves: it comes off what is left for them */
         r.unfunded ? [row('unfunded', 'Less that money, which no share price raises', -r.equityRaised)] : [], [row('equity', 'Left for shareholders', equity - (r.unfunded ? r.equityRaised : 0), 'total')]);
@@ -424,7 +438,7 @@
     (K.lifeChoices || []).filter(n => n !== K.lifeYears).forEach(n => { lives[n] = at(n).view; });
     return Object.assign({ asOf: c.page.asOf, valuationDate: M.valuationDate, discountRate: M.W, lifeYears: K.lifeYears, pageValuePerShare: page.W.ps, pageYear: page.year,
       base: V.base, bridge: V.bridge, groups: V.groups, ladder: V.ladder, years: V.years, scenarios: V.scenarios, tie: V.tie,
-      inputs: { costs: K.costs, finance: K.finance, tax: Object.assign({ rate: M.tax.rate }, K.tax), receivables: K.receivables, debt: K.debt, dscrWindow: K.dscrWindow, basisNote: K.basisNote,
+      inputs: { costs: K.costs, finance: K.finance, tax: Object.assign({ rate: M.tax.rate }, K.tax), receivables: K.receivables, debt: K.debt, dscrWindow: K.dscrWindow, basisNote: K.basisNote, nonCore: K.nonCore || null,
         newShares: { rule: M.equity.shortfall === 'shares' ? 'shortfall' : 'policy', share: c.page.finance.EQ_SHARE || 0, from: c.page.finance.EQ_FROM || 2027, price: M.equity.issuePrice, at: M.equity.issueAt }, cashFloorBn: M.cash.min, basis: M.equity.basis, sources: K.sources || [] } },
       K.lifeChoices ? { lifeChoices: K.lifeChoices, lives } : {});
   }

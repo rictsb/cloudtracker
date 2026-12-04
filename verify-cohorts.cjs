@@ -133,7 +133,7 @@ for(const c of names){
   {const four=r.T.rev.map((_,p)=>sum(r.T.rev.slice(p,p+4))),peak=Math.max(...four);   // the last year earns less than half the peak year, on fewer megawatts than the peak
    assert.ok(r.T.rev.at(-1)>=0&&sum(r.T.rev.slice(-4))<peak/2&&r.T.mw.at(-1)<Math.max(...r.T.mw),tk+' the run-off does not run off');checks++;}
   // the engine's own identities
-  near(r.equityEV,r.ev-r.debt0+r.cash0+sum(r.equitySold.map((x,p)=>x*r.df[p])),1e-9,tk+' enterprise bridge');
+  near(r.equityEV,r.ev-r.debt0+r.cash0+r.other+sum(r.equitySold.map((x,p)=>x*r.df[p])),1e-9,tk+' enterprise bridge');
   near(r.ps*r.shares/1000,M.equity.basis==='ev'?r.equityEV:r.equityCash,1e-6,tk+' value per share × diluted shares');checks+=2;
   // dials move the value the way they say
   const ps=d=>C.run(C.fromTranches(c,data.researchPricing,d)).ps;
@@ -155,7 +155,7 @@ for(const c of names){
   near(ps({leaseYears:K.lifeYears+4}),ps({leaseTailYears:4}),1e-12,tk+' a lease four years longer than the chips is not four empty years');
   near(ps({lifeYears:K.lifeYears-2,leaseYears:K.lifeYears+4}),ps({lifeYears:K.lifeYears-2,leaseTailYears:6}),1e-12,tk+' a shorter chip life does not lengthen the empty years of a fixed lease');
   near(ps({leaseYears:K.lifeYears-1}),r.ps,1e-12,tk+' a lease shorter than the chips leaves empty years');checks+=3;
-  if(R0>0){const stepped=C.fromTranches(c,data.researchPricing,{rentRise:.03}).cohorts.flatMap(k=>k.rent.slice(1).map((x,i)=>(x.kwmo-power)/(k.rent[i].kwmo-power)));
+  if(R0>0){const stepped=C.fromTranches(c,data.researchPricing,{rentRise:.03}).cohorts.filter(k=>k.meta.rentKWmo>0).flatMap(k=>k.rent.slice(1).map((x,i)=>(x.kwmo-power)/(k.rent[i].kwmo-power)));
   assert.ok(stepped.length>0&&stepped.some(v=>Math.abs(v-1.03)<1e-9)&&stepped.every(v=>Math.abs(v-1)<1e-9||Math.abs(v-1.03)<1e-9),tk+' a rent step is not the stated yearly rise on the rent part alone');}
   near(ps({pageMargin:true,rentRise:.03}),ps({pageMargin:true}),1e-12,tk+' the flat-margin basis moved with a rent dial');checks+=6;
   // funding as the report funds it: the share count nets shares already paid for; prepayments follow the funding section's base and dated schedule
@@ -173,6 +173,25 @@ for(const c of names){
    for(const g of K.groups.filter(g=>g.loan)){const ms=M.cohorts.filter(x=>x.group===g.id&&x.loan);
      assert.ok(ms.length>0&&ms.every(x=>(g.loan.rate==null||Math.abs(x.loan.rate-g.loan.rate)<1e-12)&&(g.loan.tenor==null||x.loan.tenor===g.loan.tenor)),tk+' group '+g.id+' loans do not carry the group\u2019s terms');
      if(g.loan.drawBn!=null)near(sum(ms.map(x=>sum(x.loan.draw))),g.loan.drawBn,1e-9,tk+' group '+g.id+' does not draw its committed amount');checks++;}
+   // rent on leased megawatts only: a tranche whose hall is in the capex calendar pays the power and site part and no rent, at any rent dial
+   if(K.costs.rentOn==='leased'){const sitePart=K.costs.rentPowerKWmo-K.costs.rentKWmo,rise=C.fromTranches(c,data.researchPricing,{rentRise:.03,leaseTailYears:3});
+     assert.ok(TR.every(t=>typeof t.shellPerMW==='number'),tk+' a tranche does not say whether its hall is owned');
+     M.cohorts.forEach((x,i)=>{const ownedHall=TR[i].shellPerMW>0;
+       assert.equal(x.meta.rentKWmo,ownedHall?0:K.costs.rentKWmo,tk+' '+x.id+' rent does not follow hall ownership');
+       assert.ok(x.rent.every(y=>Math.abs(y.kwmo-(ownedHall?sitePart:K.costs.rentPowerKWmo))<1e-9),tk+' '+x.id+' running cost per kW');
+       if(ownedHall){assert.ok(rise.cohorts[i].rent.every(y=>Math.abs(y.kwmo-sitePart)<1e-9),tk+' '+x.id+' owns its hall, yet a rent dial moved its cost');if(x.meta.capexBn>0)assert.ok(x.meta.hallBn>0,tk+' '+x.id+' owns its hall, yet none is in its capex');}
+       else assert.ok(!(x.meta.hallBn>1e-12),tk+' '+x.id+' leases its hall, yet pays for one');});
+     assert.ok(M.cohorts.some(x=>x.meta.rentKWmo>0)&&M.cohorts.some(x=>x.meta.rentKWmo===0),tk+' rent on leased megawatts only, yet the sites are not a mix');checks+=4;}
+   else assert.ok(M.cohorts.every(x=>x.meta.rentKWmo===K.costs.rentKWmo),tk+' a cohort does not pay the stated rent');
+   // a convertible series repaid at more than it raised: left as debt it repays the accreted amount, and it converts only above strike × redeem ÷ amount
+   {const acc=K.debt.converts.map((x,i)=>({x,b:M.debt.find(b=>b.id==='convert-'+i)})).filter(o=>o.x.redeem!=null);
+    acc.forEach(({x,b})=>{assert.ok(x.redeem>x.amount,tk+' '+x.n+' accretes to less than it raised');near(sum(b.premium),x.redeem-x.amount,1e-12,tk+' '+x.n+' premium');near(b.hurdle,x.strike*x.redeem/x.amount,1e-9,tk+' '+x.n+' conversion hurdle');});
+    const none=C.simulate(M,new Set());near(sum(none.R.exPrin),sum(M.debt.map(b=>sum(b.principal)+(b.premium?sum(b.premium):0))),1e-9,tk+' debt left unconverted is not repaid in full, premium included');
+    r.converted.forEach(id=>{const b=M.debt.find(y=>y.id===id);assert.ok(r.ps*Math.pow(1+M.W,Math.max(0,b.due-M.valuationDate))>(b.hurdle!=null?b.hurdle:b.strike),tk+' '+id+' converts below the price it must clear');});checks+=3;}
+   // stakes in other businesses: the funding section's figure, described in the block, on both bases
+   if(F.NONCORE){assert.ok(K.nonCore&&K.nonCore.name&&K.nonCore.basis&&K.nonCore.source?.length,tk+' stakes in other businesses carry no description or source');near(r.other,F.NONCORE,1e-12,tk+' stakes differ from the funding section');
+     const none=C.run(C.fromTranches(c,data.researchPricing,{stakesMult:0}));assert.ok(none.other===0&&none.ps<r.ps,tk+' leaving the stakes out does not lower the value');checks+=3;}
+   else assert.ok(!r.other&&!K.nonCore,tk+' counts stakes the funding section does not');
    // lenders never advance more than their stated share of chips and of halls
    M.cohorts.filter(x=>x.loan&&!(K.groups.find(g=>g.id===x.group).loan||{}).drawBn).forEach(x=>x.loan.draw.forEach((v,p)=>{const q=a.CAPQ[r.grid[p].label]||[0,0],cx=x.capex[p],gpu=q[1]>0?cx*q[0]/(q[0]+q[1]):cx,shell=fin.advanceShell!=null?fin.advanceShell:fin.advance;
      assert.ok(v<=(fin.advance*gpu+shell*(cx-gpu))*x.meta.ctr+fin.spotAdvance*cx*(1-x.meta.ctr)+1e-9,tk+' '+x.id+' borrows beyond the advance in '+r.grid[p].label);}));checks++;
@@ -189,7 +208,8 @@ for(const c of names){
   near(sum(P.cohorts.groups.map(g=>g.itMW)),sum(ids.map(id=>c.ramp.tranches.find(t=>t.id===id).itMW)),1e-9,tk+' payload cohort MW');
   {const B=P.cohorts.bridge,at=id=>B.findIndex(b=>b.id===id),part=(a,b)=>sum(B.slice(a,b).filter(x=>x.kind==='delta').map(x=>x.bn));
    near(part(0,at('ev')),r.ev,1e-6,tk+' cohort values, tax and working capital do not add to the value of the business');near(B[at('ev')].bn,r.ev,1e-9,tk+' bridge enterprise total');
-   near(part(0,B.length),B.at(-1).bn,1e-6,tk+' bridge does not add to the equity it shows');near(B.at(-1).bn*1000/P.cohorts.base.sharesM,P.cohorts.base.valuePerShare,1e-6,tk+' bridge equity over shares is not the headline');}
+   near(part(0,B.length),B.at(-1).bn,1e-6,tk+' bridge does not add to the equity it shows');near(B.at(-1).bn*1000/P.cohorts.base.sharesM,P.cohorts.base.valuePerShare,1e-6,tk+' bridge equity over shares is not the headline');
+   assert.equal(at('stakes')>=0,!!F.NONCORE,tk+' the bridge and the funding section disagree on stakes in other businesses');if(F.NONCORE)near(B[at('stakes')].bn,F.NONCORE,1e-12,tk+' bridge stakes');}
   assert.ok(P.cohorts.tie.maxGap<1e-6,tk+' payload revenue tie');checks+=6+K.scenarios.length;
   // chip-life control: the payload carries one complete run-off per listed life, and each is the engine at that life
   if(K.lifeChoices){

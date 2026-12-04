@@ -4706,6 +4706,773 @@
      "spotW": 0.025,
      "H": 60,
      "basis": "Horizon revenue per earning IT MW and the actual modeled contract/spot revenue mix feed the shared steady-state DCF. Company running-cost margins and maintenance assumptions are retained. A 55% refresh reserve every four years plus 3% annual spares is a long-run house allowance, not compulsory retirement at a contract expiry. Post-horizon market growth of 6% for five years is a separate house assumption; new/renewed contracts reprice every three years in that terminal regime."
+    },
+    "cohorts": {
+     "asOf": "2026-12-03",
+     "basis": "cash",
+     "lifeYears": 8,
+     "lifeChoices": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "reletIndex": 1,
+     "residualPct": 0,
+     "dscrWindow": [
+      2027,
+      2030
+     ],
+     "basisNote": "Each cohort is a delivery of chips with the contracts sold on it, the hall under it and the loan against it. Megawatts, dates, contract shares and prices are the tranches of the revenue section, unchanged, and capex is the funding section’s own calendar, chips and halls together. A cohort earns its first-term price to the end of that term, then re-lets at the same price (the shared renewal assumption) until the chips retire, eight years after first revenue in the base, and then stops: nothing is assumed after that, no growth, no replacement fleet and no value for a hall. Nebius owns some sites and leases others. Leased megawatts pay rent and power per kilowatt; owned megawatts pay power and site costs only, and their halls are in the capex calendar. Overhead is fixed in dollars, so a price change falls straight through to cash profit. Every loan is repaid on its schedule, and a convertible series that is not worth converting is repaid at its accreted amount. Stakes in other businesses are counted at the funding section’s figure. New shares are sold only when cash would otherwise fall below its floor, at the value per share the run-off itself arrives at, so buyers pay what a share is worth. The value is the cash left for shareholders, discounted at the house rate. The opening balance sheet is the funding section’s, 30 June 2026 with the August 2026 convertible notes added; it does not yet take the 30 September 2026 statements.",
+     "stages": [
+      {
+       "id": "earning",
+       "name": "Megawatts earning today"
+      },
+      {
+       "id": "committed",
+       "name": "Signed and part-signed megawatts still being built, to mid-2027"
+      },
+      {
+       "id": "pipeline",
+       "name": "Megawatts with no customer contract yet, 2028–30"
+      }
+     ],
+     "costs": {
+      "rentPowerKWmo": 240,
+      "rentKWmo": 112,
+      "rentOn": "leased",
+      "opexShare": 0.11,
+      "basis": "Leased megawatts cost $240 per kW of IT load a month, of which $112 is rent. Owned megawatts cost $128 and pay no rent; their halls are in the capex calendar. Overhead is 11% of revenue at base prices. Rent is the filing’s: operating lease cost was $87.5m in the September 2026 quarter, and the ledger has 260 leased IT MW energised on average over that quarter, which gives $112 a month; the figure includes a little office and land rent. The $128 is the rest of that quarter’s cost of revenues, $219.7m less $88.7m of lease cost, over all 340 IT MW energised, owned and leased alike: power, co-location services, maintenance and site staff. The filing does not split those costs between owned and leased sites. Both run from energisation, before the first revenue. Overhead is the share used for CoreWeave (FundaAI). On the ledger’s 2027 revenue it is $1.0bn, against a filed run-rate of $0.94bn a year: the AI cloud segment’s September-quarter costs before pay in shares, $456m, less the group’s cost of revenues, times four. That filed overhead was 24% of the segment’s September-quarter revenue of $974m; overhead staying at that share of revenue for good is a scenario. Pay in shares is not charged. On the megawatts earning in the second half of 2026 these costs give a cash margin of 54%, against the 53% the AI cloud segment reported for the September quarter and the 55% the quarterly ledger uses in every year. At the house curve’s $20m per MW-year they give about 75% on leased megawatts and 81% on owned ones. Rent is held flat in the base. A yearly rise, and rent that runs past the chips to the end of a twelve-year lease (the longest term the filing gives for leases not yet started), are scenarios; they touch leased megawatts only.",
+      "source": [
+       {
+        "label": "Nebius 6-K, statements for the quarter ended 30 Sep 2026 (exhibit 99.2)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm",
+        "date": "2026-11-12"
+       },
+       {
+        "label": "Nebius 6-K, operating and financial review for the quarter ended 30 Sep 2026 (exhibit 99.1)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d1.htm",
+        "date": "2026-11-12"
+       },
+       {
+        "label": "FundaAI, “Deep|CRWV: How GPU Rental Prices Shape Its Financial Flexibility”",
+        "date": "2026-12-02",
+        "note": "owner export"
+       }
+      ]
+     },
+     "finance": {
+      "loanRate": 0.076,
+      "loanTenor": 4.25,
+      "loanBalloon": 0,
+      "advance": 0.9,
+      "advanceShell": 0.65,
+      "spotAdvance": 0.5,
+      "prepayRatio": 0.45,
+      "prepayOn": "gpu",
+      "newShares": "shortfall",
+      "issueAt": "value",
+      "corporateRate": 0.15,
+      "basis": "Customers prepay 45% of chip cost on contracted megawatts, and lenders advance up to 90% of chip cost and 65% of owned-hall cost on contracted megawatts and 50% on uncontracted: the funding section’s own terms. The loan fills only what the prepayment leaves. A prepayment is earned back over the first two years of service, as the funding section has it. New cohort loans cost 7.6% a year and are repaid in equal instalments over four and a quarter years from first revenue. Those are the effective rate and the term of the one loan Nebius has filed against customer contracts: the $773m facility of July 2026 (one-month SOFR plus 2.50%, monthly instalments to October 2030), secured on agreements with an investment-grade customer. Megawatts without such a customer may borrow on worse terms; IREN’s filed terms for customers below investment grade, 10.6% over three years, are a scenario. Future prepayments and loans are assumptions, not committed funding. New shares are sold only to cover a cash shortfall, at the value per share the run-off itself arrives at: buyers pay what a share is worth, so a sale neither adds to nor takes from the holders already there. One price serves every sale. The funding section’s issue price and its fixed tenth of capex are kept as scenarios, and the plan ladder shows both prices at each stage of the build. Borrowing the shortfall at 15%, the rate FundaAI uses for CoreWeave’s new corporate borrowing, is a scenario.",
+      "source": [
+       {
+        "label": "Nebius 6-K, statements for the quarter ended 30 Sep 2026 (exhibit 99.2)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm",
+        "date": "2026-11-12"
+       },
+       {
+        "label": "Nebius letter to shareholders, Q3 2026 (6-K exhibit 99.2)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+        "date": "2026-11-12"
+       },
+       {
+        "label": "FundaAI, “Deep|CRWV: How GPU Rental Prices Shape Its Financial Flexibility”",
+        "date": "2026-12-02",
+        "note": "owner export"
+       }
+      ]
+     },
+     "tax": {
+      "nol0": 0.83,
+      "expensing": 1,
+      "basis": "Tax 21%, the funding section’s rate. Chips and halls are deducted in full in the year they are paid for; buildings proper are deducted more slowly, so this flatters the early years a little. Loss carry-forwards $0.83bn at 31 Dec 2025 (20-F: $0.60bn in the Netherlands and $0.23bn elsewhere, mostly the United States), treated as one pool. Tax basis left in equipment bought before the model date is ignored.",
+      "source": [
+       {
+        "label": "Nebius 20-F, year ended 31 Dec 2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm",
+        "date": "2026-04-30"
+       }
+      ]
+     },
+     "receivables": {
+      "share": 0.124,
+      "opening": 0.2886,
+      "basis": "Customers pay in arrears: receivables were $289m at 30 June 2026, 12.4% of annualised June-quarter revenue of $582m (6-K), and stay at that share.",
+      "source": [
+       {
+        "label": "Nebius 6-K, statements for the quarter ended 30 Jun 2026 (exhibit 99.2)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812xex99d2.htm",
+        "date": "2026-08-12"
+       }
+      ]
+     },
+     "nonCore": {
+      "name": "Stakes in other businesses",
+      "basis": "ClickHouse (about 28%), Avride, Toloka and TripleTen, at the funding section’s mark of $5.8bn, counted at that value today. The base value above counts the same $5.8bn at the end of 2030 and discounts it to today. Most of the mark rests on private valuations: the filing carries the non-marketable stakes at $1.6bn (30 Sep 2026).",
+      "source": [
+       {
+        "label": "Nebius 6-K, statements for the quarter ended 30 Sep 2026 (exhibit 99.2)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm",
+        "date": "2026-11-12"
+       }
+      ]
+     },
+     "costPerMW": {
+      "default": 38,
+      "hopper": 25,
+      "blackwell": 30,
+      "rubin": 38,
+      "next": 45
+     },
+     "capexPools": [],
+     "debt": {
+      "asOf": "2026-06-30",
+      "principalBn": 14.245,
+      "unamortisedBn": 0,
+      "basis": "Debt as the funding section carries it: the eight convertible series at the $13.4bn they raised, the $773m secured loan of July 2026 and $47m of other current debt at 30 June 2026. Each convertible series accretes: it is repaid at more than it raised, $15.7bn in all at maturity, between 110% and 125% of the amount raised. A series therefore converts only when the run-off’s own price, carried to its maturity date, makes its shares worth more than that repayment; otherwise it is repaid in cash at the accreted amount. Cash coupons are paid on the amount raised. In the base every series converts.",
+      "source": [
+       {
+        "label": "Nebius 6-K, statements for the quarter ended 30 Sep 2026 (exhibit 99.2)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm",
+        "date": "2026-11-12"
+       },
+       {
+        "label": "Nebius 6-K, statements for the quarter ended 30 Jun 2026 (exhibit 99.2)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812xex99d2.htm",
+        "date": "2026-08-12"
+       }
+      ],
+      "secured": {
+       "rate": 0.07,
+       "principal": {
+        "2026": 0.1081,
+        "2027": 0.1676,
+        "2028": 0.1921,
+        "2029": 0.1921,
+        "2030": 0.1601
+       },
+       "basis": "The $773.3m term loan (one-month SOFR plus 2.50%, effective rate 7.60%) is repaid in monthly instalments from August 2026 to October 2030. The yearly amounts are built from the filing: $21.5m repaid by 30 Sep 2026, $159.5m due in the following twelve months, and the rest spread evenly to October 2030. The $47m of other current debt is repaid in 2026. Interest 7%, the funding section’s rate."
+      },
+      "notes": [],
+      "converts": [
+       {
+        "n": "2.00% convertible notes June 2029",
+        "amount": 0.0875,
+        "due": "2029Q2",
+        "rate": 0.02,
+        "strike": 51.45,
+        "cap": null,
+        "redeem": 0.105
+       },
+       {
+        "n": "3.00% convertible notes June 2031",
+        "amount": 0.0875,
+        "due": "2031Q2",
+        "rate": 0.03,
+        "strike": 51.45,
+        "cap": null,
+        "redeem": 0.1094
+       },
+       {
+        "n": "1.00% convertible notes September 2030",
+        "amount": 1.58125,
+        "due": "2030Q3",
+        "rate": 0.01,
+        "strike": 138.75,
+        "cap": null,
+        "redeem": 1.8184
+       },
+       {
+        "n": "2.75% convertible notes September 2032",
+        "amount": 1.58125,
+        "due": "2032Q3",
+        "rate": 0.0275,
+        "strike": 138.75,
+        "cap": null,
+        "redeem": 1.8184
+       },
+       {
+        "n": "1.25% convertible notes March 2031",
+        "amount": 2.5875,
+        "due": "2031Q1",
+        "rate": 0.0125,
+        "strike": 183.22,
+        "cap": null,
+        "redeem": 3.105
+       },
+       {
+        "n": "2.625% convertible notes March 2033",
+        "amount": 1.75,
+        "due": "2033Q1",
+        "rate": 0.02625,
+        "strike": 180.31,
+        "cap": null,
+        "redeem": 2.1
+       },
+       {
+        "n": "0.50% convertible notes February 2030",
+        "amount": 3.45,
+        "due": "2030Q1",
+        "rate": 0.005,
+        "strike": 313.46,
+        "cap": null,
+        "redeem": 3.795
+       },
+       {
+        "n": "4.50% convertible notes February 2034",
+        "amount": 2.3,
+        "due": "2034Q1",
+        "rate": 0.045,
+        "strike": 324.65,
+        "cap": null,
+        "redeem": 2.875
+       }
+      ]
+     },
+     "groups": [
+      {
+       "id": "fin",
+       "name": "Finland · owned halls, 2024–25",
+       "tranches": [
+        "nbis-ramp-01",
+        "nbis-ramp-03",
+        "nbis-ramp-04"
+       ],
+       "stage": "earning",
+       "reference": "owned · no rent"
+      },
+      {
+       "id": "colo",
+       "name": "Co-location · Paris, Iceland, Kansas City, Israel, UK",
+       "tranches": [
+        "nbis-ramp-02",
+        "nbis-ramp-06"
+       ],
+       "stage": "earning",
+       "reference": "leased"
+      },
+      {
+       "id": "hyper",
+       "name": "Microsoft at Vineland and Meta at Kansas City",
+       "tranches": [
+        "nbis-ramp-05",
+        "nbis-ramp-07",
+        "nbis-ramp-08",
+        "nbis-ramp-09"
+       ],
+       "stage": "earning",
+       "reference": "leased · five-year contracts"
+      },
+      {
+       "id": "msft3",
+       "name": "Vineland third tranche · Microsoft",
+       "tranches": [
+        "nbis-ramp-10"
+       ],
+       "stage": "committed",
+       "reference": "leased"
+      },
+      {
+       "id": "colo27",
+       "name": "Co-location step-up · late 2026 and early 2027",
+       "tranches": [
+        "nbis-ramp-11",
+        "nbis-ramp-12"
+       ],
+       "stage": "committed",
+       "reference": "leased · part signed"
+      },
+      {
+       "id": "meta2",
+       "name": "Lappeenranta · Meta, Vera Rubin",
+       "tranches": [
+        "nbis-ramp-13"
+       ],
+       "stage": "committed",
+       "reference": "owned · no rent"
+      },
+      {
+       "id": "sites28",
+       "name": "Alabama, Independence, Pennsylvania and co-location · first phases",
+       "tranches": [
+        "nbis-ramp-14",
+        "nbis-ramp-15",
+        "nbis-ramp-16",
+        "nbis-ramp-17"
+       ],
+       "stage": "pipeline",
+       "reference": "675 MW owned, 150 MW leased"
+      },
+      {
+       "id": "2028",
+       "name": "Owned campuses · 2028 waves",
+       "tranches": [
+        "nbis-ramp-18",
+        "nbis-ramp-19",
+        "nbis-ramp-20",
+        "nbis-ramp-21"
+       ],
+       "stage": "pipeline",
+       "reference": "owned · no rent"
+      },
+      {
+       "id": "2029",
+       "name": "Owned campuses · 2029 waves",
+       "tranches": [
+        "nbis-ramp-22",
+        "nbis-ramp-23",
+        "nbis-ramp-24",
+        "nbis-ramp-25"
+       ],
+       "stage": "pipeline",
+       "reference": "owned · no rent"
+      },
+      {
+       "id": "2030",
+       "name": "Owned campuses · 2030 waves",
+       "tranches": [
+        "nbis-ramp-26",
+        "nbis-ramp-27",
+        "nbis-ramp-28",
+        "nbis-ramp-29"
+       ],
+       "stage": "pipeline",
+       "reference": "owned · no rent"
+      }
+     ],
+     "ladder": [
+      {
+       "id": "signed",
+       "name": "Signed and part-signed megawatts only",
+       "dropGroups": [
+        "sites28",
+        "2028",
+        "2029",
+        "2030"
+       ]
+      },
+      {
+       "id": "sites",
+       "name": "Plus the named sites of 2027–28",
+       "dropGroups": [
+        "2028",
+        "2029",
+        "2030"
+       ]
+      },
+      {
+       "id": "to2028",
+       "name": "Plus the 2028 waves",
+       "dropGroups": [
+        "2029",
+        "2030"
+       ]
+      },
+      {
+       "id": "to2029",
+       "name": "Plus the 2029 waves",
+       "dropGroups": [
+        "2030"
+       ]
+      },
+      {
+       "id": "all",
+       "name": "Whole plan to 2030",
+       "dropGroups": []
+      }
+     ],
+     "scenarios": [
+      {
+       "id": "pagecosts",
+       "theme": "Against the ledger",
+       "name": "Costs at the ledger’s flat 55% margin",
+       "note": "Every cost as one share of revenue, as the quarterly ledger carries it, in place of rent, power and site costs per kilowatt.",
+       "d": {
+        "pageMargin": true
+       }
+      },
+      {
+       "id": "policy10",
+       "theme": "Against the ledger",
+       "name": "New shares for 10% of capex",
+       "note": "The funding policy behind the base value above: new shares for a tenth of each year’s capex from 2027 at that section’s issue price, needed or not. Any shortfall is borrowed at 15%.",
+       "d": {
+        "pagePolicy": true
+       }
+      },
+      {
+       "id": "overhead24",
+       "theme": "Running costs",
+       "name": "Overhead stays at 24% of revenue, the share filed for the September 2026 quarter",
+       "note": "Overhead held at the share of revenue the AI cloud segment reported for the September 2026 quarter ($236m on $974m), however large the fleet grows. The base lets it fall to 11% as megawatts are added, the share in the CoreWeave model.",
+       "d": {
+        "opexShare": 0.24
+       }
+      },
+      {
+       "id": "new25",
+       "theme": "Prices",
+       "name": "New contracts at $25m per MW-year",
+       "note": "What Nebius says its September-quarter contracts pay, annual contract value above $25m per MW (Q3 2026 letter), in place of the house curve of $18–21m for megawatts with no contract.",
+       "d": {
+        "newRatePerMW": 25
+       }
+      },
+      {
+       "id": "new125",
+       "theme": "Prices",
+       "name": "New contracts at $12.5m per MW-year",
+       "note": "What the megawatts delivered in 2026 earn in the ledger, in place of the house curve of $18–21m.",
+       "d": {
+        "newRatePerMW": 12.5
+       }
+      },
+      {
+       "id": "cut22",
+       "theme": "Prices",
+       "name": "Every price 22% lower",
+       "note": "Signed contracts included: the debt-service stress FundaAI applies to CoreWeave.",
+       "d": {
+        "priceAll": 0.78
+       }
+      },
+      {
+       "id": "mix7030",
+       "theme": "Contract and short-term mix",
+       "name": "Unsigned capacity 70% contract, 30% short-term",
+       "note": "In place of 90% contract, with short-term megawatts at the contract price. They bring no prepayment and a 50% loan.",
+       "d": {
+        "ctrUnsigned": 0.7,
+        "spotAtContract": 1
+       }
+      },
+      {
+       "id": "mixspot",
+       "theme": "Contract and short-term mix",
+       "name": "70/30 mix, short-term 30% below contract",
+       "note": "Contract share and short-term price together.",
+       "d": {
+        "ctrUnsigned": 0.7,
+        "spotAtContract": 0.7
+       }
+      },
+      {
+       "id": "spotpar",
+       "theme": "Contract and short-term mix",
+       "name": "Short-term at the contract price",
+       "note": "From 2027 the shared curve pays about $35m per MW-year for short-term megawatts against $18–21m on contract; in the base it prices megawatts that are uncontracted or not renewed.",
+       "d": {
+        "spotAtContract": 1
+       }
+      },
+      {
+       "id": "relet75",
+       "theme": "After the first contract",
+       "name": "Re-let at 75% of the first price",
+       "note": "After each first term the megawatts earn a quarter less.",
+       "d": {
+        "reletIndex": 0.75
+       }
+      },
+      {
+       "id": "relet50",
+       "theme": "After the first contract",
+       "name": "Re-let at half the first price",
+       "note": "After each first term the megawatts earn half.",
+       "d": {
+        "reletIndex": 0.5
+       }
+      },
+      {
+       "id": "termonly",
+       "theme": "After the first contract",
+       "name": "First contract only, chips then sold at 15%",
+       "note": "No re-letting at all, and the chips sell for 15% of cost: the convention FundaAI uses for CoreWeave. Megawatts with no contract are on three-year contracts.",
+       "d": {
+        "termOnly": true,
+        "residualPct": 0.15
+       }
+      },
+      {
+       "id": "life5",
+       "theme": "After the first contract",
+       "name": "Chips last five years, not eight",
+       "note": "The life Nebius depreciates its servers over (Q3 2026 letter).",
+       "d": {
+        "lifeYears": 5
+       }
+      },
+      {
+       "id": "rentrise",
+       "theme": "Leased sites",
+       "name": "Rent rises 3% a year from today",
+       "note": "On leased megawatts only. Nebius does not disclose its rent rises; 3% is the low end of what CoreWeave’s landlords file.",
+       "d": {
+        "rentRise": 0.03,
+        "rentRiseFrom": "today"
+       }
+      },
+      {
+       "id": "idle2",
+       "theme": "Leased sites",
+       "name": "Leased halls empty two years after chips retire",
+       "note": "Rent on leased megawatts runs two more years with nothing earning.",
+       "d": {
+        "leaseTailYears": 2
+       }
+      },
+      {
+       "id": "lease12",
+       "theme": "Leased sites",
+       "name": "Rent runs to the end of a 12-year lease",
+       "note": "Leases not yet started run for up to twelve years (6-K). With eight-year chips that is four years of rent with nothing earning, on leased megawatts.",
+       "d": {
+        "leaseYears": 12
+       }
+      },
+      {
+       "id": "halls",
+       "theme": "Halls Nebius owns",
+       "name": "Owned halls keep their unused value when the chips retire",
+       "note": "A hall is written off over 25 years on the funding section’s basis and its chips over eight, so about two-thirds of its cost is unused when they retire. Counted at that straight-line value, for the owned halls paid for from Q3 2026.",
+       "d": {
+        "hallValue": 1
+       }
+      },
+      {
+       "id": "stakes0",
+       "theme": "Stakes in other businesses",
+       "name": "Stakes in other businesses left out",
+       "note": "ClickHouse, Avride, Toloka and TripleTen counted at nothing, in place of the funding section’s $5.8bn.",
+       "d": {
+        "stakesMult": 0
+       }
+      },
+      {
+       "id": "irenterms",
+       "theme": "Loan terms",
+       "name": "New loans at 10.6% over three years",
+       "note": "IREN’s filed terms for loans against customers below investment grade, in place of 7.6% over four and a quarter years.",
+       "d": {
+        "loanRate": 0.106,
+        "loanTenor": 3
+       }
+      },
+      {
+       "id": "px224",
+       "theme": "Closing a cash shortfall",
+       "name": "New shares sold at $223.60",
+       "note": "The average price of the last at-the-market share sales the funding section records.",
+       "d": {
+        "equityPrice": 223.6
+       }
+      },
+      {
+       "id": "pxpage",
+       "theme": "Closing a cash shortfall",
+       "name": "New shares sold at $134.00, the base value’s issue price",
+       "note": "The price the base value above uses for its own share sales. Where a share is worth more than that, each sale hands value to the buyers.",
+       "d": {
+        "issueAt": "page"
+       }
+      },
+      {
+       "id": "borrowgap",
+       "theme": "Closing a cash shortfall",
+       "name": "Shortfall borrowed at 15%, no new shares",
+       "note": "New corporate borrowing holds the cash floor in place of new shares.",
+       "d": {
+        "shortfall": "borrow"
+       }
+      },
+      {
+       "id": "rates2",
+       "theme": "Cost of money",
+       "name": "Every loan two points dearer",
+       "note": "The secured loan at 9% and new cohort loans at 9.6%.",
+       "d": {
+        "rateAdd": 0.02,
+        "corporateRate": 0.17
+       }
+      },
+      {
+       "id": "disc125",
+       "theme": "Cost of money",
+       "name": "Discount rate 12.5%, not 10.5%",
+       "note": "The ten-year Treasury yield is about two points above its level when the house rate was set.",
+       "d": {
+        "W": 0.125
+       }
+      },
+      {
+       "id": "noprepay",
+       "theme": "Prepayments and lending",
+       "name": "No prepayments on new cohorts",
+       "note": "Same prices; loans and new shares fill the gap. Money customers have already paid is still earned back.",
+       "d": {
+        "prepayRatio": 0
+       }
+      },
+      {
+       "id": "noprepayup",
+       "theme": "Prepayments and lending",
+       "name": "No prepayments, prices 8% higher",
+       "note": "SemiAnalysis’s trade: a customer who prepays nothing pays about 8% more than one who prepays a quarter.",
+       "d": {
+        "prepayRatio": 0,
+        "newRateMult": 1.084
+       }
+      },
+      {
+       "id": "prepayfull",
+       "theme": "Prepayments and lending",
+       "name": "Customers prepay the whole chip cost",
+       "note": "In place of 45%. Nebius says prepayments on its September-quarter contracts covered more than the whole of their capex (Q3 2026 letter). The money is earned back over the first two years of service, sooner than a loan is repaid, so more is needed from new shares.",
+       "d": {
+        "prepayRatio": 1
+       }
+      },
+      {
+       "id": "advance70",
+       "theme": "Prepayments and lending",
+       "name": "Lenders advance 70% of chip cost, not 90%",
+       "note": "Prepayments cover 45% of chip cost on contracted megawatts, so the loan is rarely near its limit.",
+       "d": {
+        "advance": 0.7
+       }
+      },
+      {
+       "id": "advance70np",
+       "theme": "Prepayments and lending",
+       "name": "70% advance and no prepayments",
+       "note": "The two funding legs weaken together.",
+       "d": {
+        "advance": 0.7,
+        "prepayRatio": 0
+       }
+      },
+      {
+       "id": "slip",
+       "theme": "Delivery and scope",
+       "name": "Deliveries from late 2027 slip two quarters",
+       "note": "Chips and halls are paid for on the original calendar; revenue and running costs start later.",
+       "d": {
+        "slipQtrs": 2,
+        "from": 8
+       }
+      },
+      {
+       "id": "no2030",
+       "theme": "Delivery and scope",
+       "name": "No 2030 waves",
+       "note": "Build stops at 3,645 MW in early 2030.",
+       "d": {
+        "dropGroups": [
+         "2030"
+        ]
+       }
+      },
+      {
+       "id": "signedbook",
+       "theme": "Delivery and scope",
+       "name": "Stop at the signed and part-signed megawatts",
+       "note": "Build stops at 820 MW in 2027; nothing beyond it is built or paid for.",
+       "d": {
+        "dropGroups": [
+         "sites28",
+         "2028",
+         "2029",
+         "2030"
+        ]
+       }
+      },
+      {
+       "id": "joint",
+       "theme": "Combined",
+       "name": "Combined downside",
+       "note": "New contracts 20% lower, re-letting at 75%, short-term 30% below the contract price, loans two points dearer, discount rate 12.5%, two-quarter slip.",
+       "d": {
+        "newRateMult": 0.8,
+        "reletIndex": 0.75,
+        "spotAtContract": 0.7,
+        "rateAdd": 0.02,
+        "corporateRate": 0.17,
+        "W": 0.125,
+        "slipQtrs": 2,
+        "from": 8
+       }
+      }
+     ],
+     "sources": [
+      {
+       "supports": "Debt by instrument with stated and effective rates and the amount each convertible series repays at maturity, the term loan and its instalments (note 12); lease cost, lease maturities and leases not yet started (note 8); segment revenue and costs (note 15); the carrying value of non-marketable stakes.",
+       "label": "Nebius 6-K, statements for the quarter ended 30 Sep 2026 (exhibit 99.2)",
+       "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm",
+       "date": "2026-11-12"
+      },
+      {
+       "supports": "Cost of revenues and what moved it, overhead by line and pay in shares, AI cloud revenue and adjusted EBITDA.",
+       "label": "Nebius 6-K, operating and financial review for the quarter ended 30 Sep 2026 (exhibit 99.1)",
+       "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d1.htm",
+       "date": "2026-11-12"
+      },
+      {
+       "supports": "Annual contract value above $25m per MW on September-quarter contracts, prepayments above the whole of their capex, the five-year life of servers.",
+       "label": "Nebius letter to shareholders, Q3 2026 (6-K exhibit 99.2)",
+       "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-2.htm",
+       "date": "2026-11-12"
+      },
+      {
+       "supports": "The opening balance sheet the funding section uses: receivables, current debt and June-quarter revenue.",
+       "label": "Nebius 6-K, statements for the quarter ended 30 Jun 2026 (exhibit 99.2)",
+       "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812xex99d2.htm",
+       "date": "2026-08-12"
+      },
+      {
+       "supports": "Loss carry-forwards by jurisdiction.",
+       "label": "Nebius 20-F, year ended 31 Dec 2025",
+       "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926052948/nbis-20251231x20f.htm",
+       "date": "2026-04-30"
+      },
+      {
+       "supports": "The cohort structure, and from its CoreWeave model the overhead share and the cost of new corporate borrowing.",
+       "label": "FundaAI, “Deep|CRWV: How GPU Rental Prices Shape Its Financial Flexibility”",
+       "date": "2026-12-02",
+       "note": "owner export"
+      },
+      {
+       "supports": "The trade between the share of a contract prepaid and its price.",
+       "label": "SemiAnalysis, “High Prepayments Are the New Normal”",
+       "date": "2026-12-03",
+       "note": "owner export"
+      },
+      {
+       "supports": "Loan terms against customers below investment grade: 10.70% effective over 30 months and 10.38% over 36 months.",
+       "label": "IREN 10-Q, quarter ended 30 Sep 2026",
+       "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm",
+       "date": "2026-11-05"
+      },
+      {
+       "supports": "Minimum payments on the two CoreWeave leases rise 3.00% a year once both buildings are let: the low end of the rent rises CoreWeave’s landlords file.",
+       "label": "Applied Digital 10-K, year ended 31 May 2025",
+       "url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487925000021/apld-20250531.htm",
+       "date": "2025-07-30"
+      }
+     ]
     }
    }
   },

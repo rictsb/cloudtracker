@@ -42,8 +42,7 @@ function assemble(c, market, scenario) {
     return Object.entries(by).map(([campus, rows]) => [campus, R.tranches.filter(t => t.campus === campus).reduce((a, t) => a + t.grossMW, 0), rows, null]); })();
   /* capex by energisation quarter: an override in page.capexQ (verified numbers), else rules per generation and build type */
   const dropped = delta.dropUnsigned ? new Set(R.tranches.filter(t => !(t.signed > 0)).map(t => t.id)) : null;   // signed-book-only scenario: no capex for tranches that contribute no capacity
-  const CAPQ = (delta.dropUnsigned && pg.capexQSigned) || pg.capexQ || (() => { const out = {}, ru = pg.capexRules; R.tranches.forEach(t => { if (dropped && dropped.has(t.id)) return; const air = /air|retrofit/i.test(t.n) || (t.air === true); const g = (ru.gpu[air ? t.gen + '-air' : t.gen] || ru.gpu[t.gen]) * (ru.inflate[t.energize.slice(0, 4)] || 1);
-    const sh = t.shellPerMW != null ? t.shellPerMW : (air ? ru.shell.air : ru.shell.liquid); const o = out[t.energize] = out[t.energize] || [0, 0]; o[0] += Math.round(g * t.itMW); o[1] += Math.round(sh * t.itMW); }); return out; })();
+  const CAPQ = (delta.dropUnsigned && pg.capexQSigned) || pg.capexQ || RC.rampCapexCalendar(pg.capexRules, R.tranches, dropped);
   const rr = L[L.length - 1][7] * 4 / 1000, year = L[L.length - 1][0].slice(0, 4);
   // Purchases remain on the committed capex calendar when delivery slips. Modeled customer
   // credits follow service and term; fixed opening-balance/disclosed credit schedules are preserved.

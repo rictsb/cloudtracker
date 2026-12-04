@@ -26,6 +26,20 @@ function rampApplySc(t,d){
     if(RAMP_QS(t.energize)>=from){o.energize=RAMP_QL(RAMP_QS(t.energize)+d.slipQtrs);o.rev=RAMP_QL(RAMP_QS(t.rev)+d.slipQtrs);}}
   return o;
 }
+/* capex by energisation quarter from a page's rules, where the page carries no dated calendar of its own (page.capexQ):
+   {quarter: [chips and ancillaries $m, shell $m]}. Chips cost a stated amount per IT MW by generation, with a stated uplift by order year;
+   the shell costs the tranche's own figure, or the rule's for the build type. dropped = tranche ids left out (a signed-book-only view). */
+function rampCapexCalendar(rules,tranches,dropped){
+  const out={};
+  tranches.forEach(t=>{
+    if(dropped&&dropped.has(t.id))return;
+    const air=/air|retrofit/i.test(t.n)||(t.air===true);
+    const g=(rules.gpu[air?t.gen+'-air':t.gen]||rules.gpu[t.gen])*(rules.inflate[t.energize.slice(0,4)]||1);
+    const sh=t.shellPerMW!=null?t.shellPerMW:(air?rules.shell.air:rules.shell.liquid);
+    const o=out[t.energize]=out[t.energize]||[0,0];o[0]+=Math.round(g*t.itMW);o[1]+=Math.round(sh*t.itMW);
+  });
+  return out;
+}
 function rampLegacyQuarters(R,sc,from,to){
   const d={...((sc&&sc.d)||{})};
   const cal=d.cal!=null?d.cal:((R.calibration&&R.calibration.rampMult)||1);
@@ -259,5 +273,5 @@ function rampTrancheAt(R,t,s,market,sc){   // {gpus,revM} of one tranche in quar
   const er=t.ctr*t.rate+(1-t.ctr)*(R.spot[String(yr)]||0)*(R.spotMult[t.gen]||1);
   return{g:t.gpus*f,r:t.gpus*f*er*2190/1e6};
 }
-  return { RAMP_QS, RAMP_QL, RAMP_START, RAMP_END, RAMP_HIST, RAMP_CONS_HARD, rampApplySc, rampMarketPrice, rampQuarters, rampBacktest, rampTrancheAt };
+  return { RAMP_QS, RAMP_QL, RAMP_START, RAMP_END, RAMP_HIST, RAMP_CONS_HARD, rampApplySc, rampCapexCalendar, rampMarketPrice, rampQuarters, rampBacktest, rampTrancheAt };
 });
