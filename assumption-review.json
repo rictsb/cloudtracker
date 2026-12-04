@@ -4273,9 +4273,9 @@
   },
   "schemaVersion": 1,
   "status": "ready",
-  "checkedAt": "2026-12-04T04:14:38.370Z",
-  "attemptedAt": "2026-12-04T04:14:38.370Z",
-  "lastSuccessAt": "2026-12-04T04:14:38.370Z",
+  "checkedAt": "2026-12-04T05:03:42.144Z",
+  "attemptedAt": "2026-12-04T05:03:42.144Z",
+  "lastSuccessAt": "2026-12-04T05:03:42.144Z",
   "sourceHash": "5f078c225a23456562ef2617ac876a68d59bb3a945fd523eed3eeef6158daa01",
   "quoteHash": "c936a5073b32cf0dcdfb6807576a3da6742b126eb214a7694ab3e582ea71f230",
   "modelHash": "bd9461079b6c5d83e06a42965eb4084a14315b5702551ae3a484faa204220035",
@@ -4309,8 +4309,8 @@
       ]
     },
     "run": {
-      "trigger": "schedule",
-      "commit": "99c2d98faf28fe5e63b715e04da577678cffc0d6"
+      "trigger": "workflow_run",
+      "commit": "c9437e68b7a77f52054f19e1821c5fa0ecdc10d3"
     }
   },
   "cadence": {
