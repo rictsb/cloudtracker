@@ -84,10 +84,10 @@
         "price": 134,
         "priceAsOf": "2026-11-10T21:00:00.000Z",
         "priceBasis": "Supplied market snapshot",
-        "assetValuePerShare": 414.0434251097662,
-        "modelSharesM": 341,
+        "assetValuePerShare": 392.01889950344344,
+        "modelSharesM": 329.6,
         "plannedRaiseM": 10000,
-        "assetFundedSharesM": 415.6268656716418,
+        "assetFundedSharesM": 404.2268656716418,
         "siteEconomicMW": 6460,
         "siteCapacityBasis": "Economic MW in the asset register, including future pipeline; not an earning-capacity denominator.",
         "horizonQuarter": "2030Q4",
@@ -96,20 +96,20 @@
         "earningITMW": 4020,
         "contractedEarningITMW": 3647.5,
         "earningGPUCount": 1100250,
-        "annualizedQuarterRevenueBn": 80.5654245402,
-        "annualizedContractRevenueBn": 67.85648316000001,
-        "revenuePerEarningITMWM": 20.041150383134326,
-        "revenuePerEnergizedITMWM": 18.33115461665529,
-        "contractRevenuePerEarningITMWM": 18.603559468128857,
-        "modeledGPUHourPrice": 8.3589786609519,
-        "valuePerShare": 220.15154226314135,
-        "dilutedSharesM": 531.200828356981,
-        "fundingEquityBn": 18.343,
-        "horizonNetDebtBn": 72.63599204651285,
-        "futureCustomerCreditsPVBn": 17.845046656588206,
-        "renewalRevenueShare": 0.06155228484553692,
+        "annualizedQuarterRevenueBn": 80.0704245402,
+        "annualizedContractRevenueBn": 67.36148316,
+        "revenuePerEarningITMWM": 19.918016054776118,
+        "revenuePerEnergizedITMWM": 18.218526630307167,
+        "contractRevenuePerEarningITMWM": 18.46785007813571,
+        "modeledGPUHourPrice": 8.30762047025427,
+        "valuePerShare": 234.01662716440106,
+        "dilutedSharesM": 521.0544296728476,
+        "fundingEquityBn": 16.98338257632613,
+        "horizonNetDebtBn": 57.12555633000309,
+        "futureCustomerCreditsPVBn": 23.31470192460907,
+        "renewalRevenueShare": 0.17320984670234846,
         "annualizedQuarterBasis": "Annualized quarter revenue = quarter revenue × 4. Earning IT MW is the model-effective billable capacity used for that quarter; it is not a separately observed December exit capacity. Ramp fractions are quarter-step approximations.",
-        "normalizedCashPerEarningITMWM": 4.359529841471865,
+        "normalizedCashPerEarningITMWM": 4.306027975800223,
         "maintenanceReservePerITMWM": 5.265000000000001
       }
     },
@@ -841,15 +841,15 @@
         "price": 23.32,
         "priceAsOf": "2026-11-10T21:00:00.000Z",
         "priceBasis": "Supplied market snapshot",
-        "assetValuePerShare": 70.93429974120984,
+        "assetValuePerShare": 68.41785678015877,
         "modelSharesM": 39.5,
-        "plannedRaiseM": 1400,
-        "assetFundedSharesM": 99.53430531732418,
-        "siteEconomicMW": 213,
+        "plannedRaiseM": 1500,
+        "assetFundedSharesM": 103.82246998284734,
+        "siteEconomicMW": 213.6,
         "siteCapacityBasis": "Economic MW in the asset register, including future pipeline; not an earning-capacity denominator.",
-        "unsignedEVShare": 0.5234005826933865,
-        "assetClaimsM": -806,
-        "assetEnterpriseValueM": 7038.884719902411
+        "unsignedEVShare": 0.4976918646530444,
+        "assetClaimsM": -510,
+        "assetEnterpriseValueM": 7382.567646498647
       }
     }
   ],
@@ -898,17 +898,17 @@
       "severity": "review",
       "title": "Post-horizon price growth lifts the terminal multiple",
       "explanation": "Forward growth after the explicit forecast is a house assumption. It needs support from generation productivity, replacement cost and realized pricing; consistent application alone does not validate it.",
-      "calculation": "6% annual market price growth for 5 years; DCF/house multiple 3.25× annualized quarter revenue.",
+      "calculation": "6% annual market price growth for 5 years; DCF/house multiple 3.23× annualized quarter revenue.",
       "evidence": [
         {
           "label": "Model terminal economics: Horizon revenue per earning IT MW and the actual modeled contract/spot revenue mix feed the shared steady-state DCF. Company running-cost margins and maintenance assumptions are retained. A 55% refresh reserve every four years plus 3% annual spares is a long-run house allowance, not compulsory retirement at a contract expiry. Post-horizon market growth of 6% for five years is a separate house assumption; new/renewed contracts reprice every three years in that terminal regime."
         }
       ],
       "impact": {
-        "base": 220.15154226314135,
-        "alternative": 120.81945275406414,
-        "delta": -99.3320895090772,
-        "pct": -45.11986992593864,
+        "base": 234.01662716440106,
+        "alternative": 133.82377491723966,
+        "delta": -100.1928522471614,
+        "pct": -42.8144159930884,
         "pctUnit": "percent",
         "label": "Flat post-horizon prices, existing refresh assumptions",
         "basis": "USD per share; canonical research funding waterfall, operating forecast unchanged."
@@ -917,16 +917,16 @@
       "scenario": {
         "kind": "waterfall",
         "options": {
-          "mult": 2.2859187395865908
+          "mult": 2.274913328959618
         },
         "label": "Flat post-horizon prices, existing refresh assumptions"
       },
       "alternativeMetrics": {
-        "debtBn": 72.63599204651285,
-        "sharesM": 498.9877202205783,
-        "equityRaisedBn": 18.343
+        "debtBn": 57.12555633000309,
+        "sharesM": 502.9636880903146,
+        "equityRaisedBn": 16.98338257632613
       },
-      "fingerprint": "b710a5602f36018ebfe17a4a2f65224ba5f67352298053b49a2f84980c4bfc51"
+      "fingerprint": "e4f0f0bf0ccb4ff9814a1a41ad9957c10865c03fc10497d95393990852b4b8d4"
     },
     {
       "id": "IREN:economics:terminal-price-growth",
@@ -1010,6 +1010,52 @@
         "newSharesM": 59.95203836930456
       },
       "fingerprint": "64c8ea7ef53fc398216be2bc2ff795e3a26da8c97a09abae6418d568c88d9a31"
+    },
+    {
+      "id": "SHAZ:economics:signed-rate-region",
+      "ticker": "SHAZ",
+      "family": "economics",
+      "severity": "review",
+      "title": "Contract-derived pricing receives another regional discount",
+      "explanation": "The company-specific signed rate agrees with its own effective contract registry, yet the engine applies a further geography factor to that signed income. If those contracts already reflect local pricing, the same regional effect may be counted twice. Registry estimates remain estimates.",
+      "calculation": "11,754m contract value / 709.3 MW-years = 16.57m/MW-year; model signed rate 16.6 × regional factor 0.7 = 11.62m/MW-year before contract-share weighting.",
+      "evidence": [
+        {
+          "label": "Model inputs: data.json → companies.SHAZ; filing verification not dated here"
+        },
+        {
+          "label": "Canonical asset engine: current site values, claims and funded share count; no new filing verification is implied."
+        },
+        {
+          "label": "Model signed-rate basis: $-weighted from the registry with the NVIDIA block at EXPECTED $6.9B (owner ruling 8/3/26 — on the filed $4.88B floor the rate is 13.7): $11,754M ÷ 709.5 MW·yr = $16.6M/MW·yr, in line with the customer prints ($15.8-19.0M)"
+        }
+      ],
+      "impact": {
+        "base": 68.41785678015877,
+        "alternative": 82.84740459001559,
+        "delta": 14.429547809856814,
+        "pct": 21.090324206182082,
+        "pctUnit": "percent",
+        "label": "Neutralize the additional regional discount on signed income only",
+        "basis": "USD per share; canonical asset engine with the stated assumption changed. Other inputs and existing provenance haircuts are retained. This is a sensitivity, not a replacement forecast."
+      },
+      "nextAction": "Confirm whether signedRate is already company-local or a US-equivalent anchor. Reconcile signed dollars before applying geography; keep any regional assumptions for unsigned business separate.",
+      "scenario": {
+        "kind": "asset",
+        "changes": {
+          "company": {
+            "signedRegionFactor": 1
+          }
+        },
+        "label": "Neutralize the additional regional discount on signed income only"
+      },
+      "alternativeMetrics": {
+        "enterpriseValueM": 9047.135751337446,
+        "claimsM": -510,
+        "fundedSharesM": 103.82246998284734,
+        "newSharesM": 64.32246998284734
+      },
+      "fingerprint": "2a011eba665e33cf5a0359ce9fc48af7f07cab0f705d2ebfef247bf39c9bb1fd"
     },
     {
       "id": "KEEL:economics:unsigned-realization",
@@ -1139,52 +1185,6 @@
         "newSharesM": 48.309178743961354
       },
       "fingerprint": "d6001d9f299f8737e9d188a42a170864f8b039e56fc7710fd3b400317956cb0d"
-    },
-    {
-      "id": "SHAZ:economics:signed-rate-region",
-      "ticker": "SHAZ",
-      "family": "economics",
-      "severity": "review",
-      "title": "Contract-derived pricing receives another regional discount",
-      "explanation": "The company-specific signed rate agrees with its own effective contract registry, yet the engine applies a further geography factor to that signed income. If those contracts already reflect local pricing, the same regional effect may be counted twice. Registry estimates remain estimates.",
-      "calculation": "10,957m contract value / 663.5 MW-years = 16.51m/MW-year; model signed rate 16.5 × regional factor 0.7 = 11.55m/MW-year before contract-share weighting.",
-      "evidence": [
-        {
-          "label": "Model inputs: data.json → companies.SHAZ; filing verification not dated here"
-        },
-        {
-          "label": "Canonical asset engine: current site values, claims and funded share count; no new filing verification is implied."
-        },
-        {
-          "label": "Model signed-rate basis: $-weighted from the registry with the NVIDIA block at EXPECTED $6.9B (owner ruling 8/3/26 — on the filed $4.88B floor the rate is 13.5): $10,957M ÷ 663.5 MW·yr = $16.5M/MW·yr, in line with the filed customer prints ($15.8-18.9M)"
-        }
-      ],
-      "impact": {
-        "base": 70.93429974120984,
-        "alternative": 84.58375269080301,
-        "delta": 13.649452949593169,
-        "pct": 19.24238767336898,
-        "pctUnit": "percent",
-        "label": "Neutralize the additional regional discount on signed income only",
-        "basis": "USD per share; canonical asset engine with the stated assumption changed. Other inputs and existing provenance haircuts are retained. This is a sensitivity, not a replacement forecast."
-      },
-      "nextAction": "Confirm whether signedRate is already company-local or a US-equivalent anchor. Reconcile signed dollars before applying geography; keep any regional assumptions for unsigned business separate.",
-      "scenario": {
-        "kind": "asset",
-        "changes": {
-          "company": {
-            "signedRegionFactor": 1
-          }
-        },
-        "label": "Neutralize the additional regional discount on signed income only"
-      },
-      "alternativeMetrics": {
-        "enterpriseValueM": 8548.427850234919,
-        "claimsM": -806,
-        "fundedSharesM": 99.53430531732418,
-        "newSharesM": 60.03430531732418
-      },
-      "fingerprint": "e7519c2fadbf8eb107e39a905825d0852194432d36b7f50a30f495a00fc9dda0"
     },
     {
       "id": "HIVE:economics:unsigned-realization",
@@ -1719,6 +1719,50 @@
       "fingerprint": "b734ebc9d4dd6e5e0078a07a6cbc92261e5d50a620a1a6e4b012700e0cb9aee3"
     },
     {
+      "id": "SHAZ:funding:issuance-price",
+      "ticker": "SHAZ",
+      "family": "funding",
+      "severity": "review",
+      "title": "Planned issuance is large relative to existing shares",
+      "explanation": "The asset model issues the entire planned equity raise at the reference share price. A large raise makes the execution price and financing sequence material. This is an issuance-price sensitivity; it does not claim that the share price will fall.",
+      "calculation": "1,500m planned raise / $23.32 = 64.32m new shares, 162.84% of 39.5m existing shares; funded denominator 103.82m.",
+      "evidence": [
+        {
+          "label": "Model inputs: data.json → companies.SHAZ; filing verification not dated here"
+        },
+        {
+          "label": "Canonical asset engine: current site values, claims and funded share count; no new filing verification is implied."
+        },
+        {
+          "label": "Model funding basis: $1.5B: the research waterfall’s equity need through 2028 (10% policy slice plus the residual) to fund ~$10.6B of hardware still to pay on 212 MW at the filed ~$53M per MW after 80% lender cover and customer prepayments on signed capacity only"
+        }
+      ],
+      "impact": {
+        "base": 68.41785678015877,
+        "alternative": 59.24210152736044,
+        "delta": -9.175755252798332,
+        "pct": -13.411345640776206,
+        "pctUnit": "percent",
+        "label": "Same planned equity dollars issued at a 20% lower price",
+        "basis": "USD per share; canonical asset engine with the stated assumption changed. Other inputs and existing provenance haircuts are retained. This is a sensitivity, not a replacement forecast."
+      },
+      "nextAction": "Reconcile committed versus assumed funding, issue prices, staged draws and potential convertible dilution; test whether funding access persists at lower share prices.",
+      "scenario": {
+        "kind": "asset",
+        "changes": {
+          "price": 18.656000000000002
+        },
+        "label": "Same planned equity dollars issued at a 20% lower price"
+      },
+      "alternativeMetrics": {
+        "enterpriseValueM": 7382.567646498647,
+        "claimsM": -510,
+        "fundedSharesM": 119.90308747855917,
+        "newSharesM": 80.40308747855917
+      },
+      "fingerprint": "7fe49f65f011a34f1f96fb3a1bcee6eb132dd9d2ca64212f1f9dfacfbe6a73f4"
+    },
+    {
       "id": "WULF:economics:lease-capitalization",
       "ticker": "WULF",
       "family": "economics",
@@ -1763,50 +1807,6 @@
         "newSharesM": 47.77070063694267
       },
       "fingerprint": "2907e73dc9a8df2f2f2cca4b1c07a7321cb5dc023f1939631f0234c47586d089"
-    },
-    {
-      "id": "SHAZ:funding:issuance-price",
-      "ticker": "SHAZ",
-      "family": "funding",
-      "severity": "review",
-      "title": "Planned issuance is large relative to existing shares",
-      "explanation": "The asset model issues the entire planned equity raise at the reference share price. A large raise makes the execution price and financing sequence material. This is an issuance-price sensitivity; it does not claim that the share price will fall.",
-      "calculation": "1,400m planned raise / $23.32 = 60.03m new shares, 151.99% of 39.5m existing shares; funded denominator 99.53m.",
-      "evidence": [
-        {
-          "label": "Model inputs: data.json → companies.SHAZ; filing verification not dated here"
-        },
-        {
-          "label": "Canonical asset engine: current site values, claims and funded share count; no new filing verification is implied."
-        },
-        {
-          "label": "Model funding basis: $1.4B: the research waterfall’s equity need through 2028 (10% policy slice plus the residual) to fund ~$10.7B of hardware on 212 MW at the filed ~$53M per MW after 80% lender cover and customer prepayments on signed capacity only; the earlier $500M rested on a $39M per MW guide the filed commitments ($6.1B on ~115 MW) have overtaken"
-        }
-      ],
-      "impact": {
-        "base": 70.93429974120984,
-        "alternative": 61.63976448307158,
-        "delta": -9.29453525813826,
-        "pct": -13.10301968447928,
-        "pctUnit": "percent",
-        "label": "Same planned equity dollars issued at a 20% lower price",
-        "basis": "USD per share; canonical asset engine with the stated assumption changed. Other inputs and existing provenance haircuts are retained. This is a sensitivity, not a replacement forecast."
-      },
-      "nextAction": "Reconcile committed versus assumed funding, issue prices, staged draws and potential convertible dilution; test whether funding access persists at lower share prices.",
-      "scenario": {
-        "kind": "asset",
-        "changes": {
-          "price": 18.656000000000002
-        },
-        "label": "Same planned equity dollars issued at a 20% lower price"
-      },
-      "alternativeMetrics": {
-        "enterpriseValueM": 7038.884719902411,
-        "claimsM": -806,
-        "fundedSharesM": 114.54288164665522,
-        "newSharesM": 75.04288164665522
-      },
-      "fingerprint": "5c1249e93155383e78ac93aa483e8cdd4b368491c4146bb80a426d68d16961f6"
     },
     {
       "id": "GLXY:economics:lease-capitalization",
@@ -1899,43 +1899,6 @@
       "fingerprint": "ebd17d975e5998e22b17d471d8ce3a9bf43f8dfb767109d6154e6318fd372f16"
     },
     {
-      "id": "NBIS:economics:spot-price-step",
-      "ticker": "NBIS",
-      "family": "economics",
-      "severity": "review",
-      "title": "The shared spot curve contains a large price step",
-      "explanation": "A greater-than-50% adjacent-year change in the same quoted spot unit needs a hardware, product-mix or market-pricing explanation. Generation multipliers do not independently substantiate the base step.",
-      "calculation": "2026 $2.4 → 2027 $11.7 (387.5%); basis per-gpu-hour",
-      "evidence": [
-        {
-          "label": "Model spot assumption: Shared realized spot assumptions inherited from the CoreWeave/Nebius model, not executable rate cards. Physical GPU density remains tranche-specific."
-        }
-      ],
-      "impact": {
-        "base": 220.15154226314135,
-        "alternative": 202.40355954619994,
-        "delta": -17.747982716941408,
-        "pct": -8.061711734786629,
-        "pctUnit": "percent",
-        "label": "20% lower spot pricing",
-        "basis": "USD per share; canonical research ramp, funding waterfall and steady-state DCF recalculated."
-      },
-      "nextAction": "Source realized forward spot prices by generation and clarify ancillary-services comparability; review the 20% spot-price sensitivity.",
-      "scenario": {
-        "kind": "ramp",
-        "delta": {
-          "spotMult": 0.8
-        },
-        "label": "20% lower spot pricing"
-      },
-      "alternativeMetrics": {
-        "annualizedRevenueBn": 78.0236,
-        "debtBn": 74.02936176968277,
-        "sharesM": 514.7767894963845
-      },
-      "fingerprint": "143afe23d37171ec5eb12d57e6395fcf845b12b37951a5b4c29ec7c0e1190774"
-    },
-    {
       "id": "MARA:funding:issuance-price",
       "ticker": "MARA",
       "family": "funding",
@@ -2024,6 +1987,43 @@
         "newSharesM": 16.286644951140065
       },
       "fingerprint": "e78a4caba57ad7aa580ab1582bdd8d223953ce5fab97c8d5acf20369cf0e27c7"
+    },
+    {
+      "id": "NBIS:economics:spot-price-step",
+      "ticker": "NBIS",
+      "family": "economics",
+      "severity": "review",
+      "title": "The shared spot curve contains a large price step",
+      "explanation": "A greater-than-50% adjacent-year change in the same quoted spot unit needs a hardware, product-mix or market-pricing explanation. Generation multipliers do not independently substantiate the base step.",
+      "calculation": "2026 $2.4 → 2027 $11.7 (387.5%); basis per-gpu-hour",
+      "evidence": [
+        {
+          "label": "Model spot assumption: Shared realized spot assumptions inherited from the CoreWeave/Nebius model, not executable rate cards. Physical GPU density remains tranche-specific."
+        }
+      ],
+      "impact": {
+        "base": 234.01662716440106,
+        "alternative": 216.32965526032666,
+        "delta": -17.686971904074397,
+        "pct": -7.5579979586873405,
+        "pctUnit": "percent",
+        "label": "20% lower spot pricing",
+        "basis": "USD per share; canonical research ramp, funding waterfall and steady-state DCF recalculated."
+      },
+      "nextAction": "Source realized forward spot prices by generation and clarify ancillary-services comparability; review the 20% spot-price sensitivity.",
+      "scenario": {
+        "kind": "ramp",
+        "delta": {
+          "spotMult": 0.8
+        },
+        "label": "20% lower spot pricing"
+      },
+      "alternativeMetrics": {
+        "annualizedRevenueBn": 77.5288,
+        "debtBn": 58.49692265631227,
+        "sharesM": 521.7843225970878
+      },
+      "fingerprint": "c42bdf13d2d5a15895aea1b39bd4d12dc3a9393a36eb722b210cb4aa8fb785eb"
     },
     {
       "id": "BTDR:funding:issuance-price",
@@ -2604,97 +2604,6 @@
       "fingerprint": "4ef7f27d18a493afa80299e2042b354b23b8c263a1ea86f01bf8fcc615433031"
     },
     {
-      "id": "NBIS:economics:renewal-spot-substitution",
-      "ticker": "NBIS",
-      "family": "economics",
-      "severity": "review",
-      "title": "Losing renewals increases modeled value through spot resale",
-      "explanation": "The canonical model moves non-renewed capacity into spot with the contracted ramp fraction. High assumed spot rates and the resulting revenue mix can offset lost renewals. This is a commercial re-leasing assumption, not a guaranteed downside cushion.",
-      "calculation": "80% retention and 20% lower renewed prices move value from $220.15 to $225.61 per share (2.48%). Retention is never increased for any modeled cohort.",
-      "evidence": [
-        {
-          "label": "Shared spot assumption: Shared realized spot assumptions inherited from the CoreWeave/Nebius model, not executable rate cards. Physical GPU density remains tranche-specific."
-        },
-        {
-          "label": "Canonical ramp rule: displaced renewal share enters spot at contracted ramp fraction"
-        }
-      ],
-      "impact": {
-        "base": 220.15154226314135,
-        "alternative": 225.60606901814785,
-        "delta": 5.454526755006498,
-        "pct": 2.477623685455197,
-        "pctUnit": "percent",
-        "label": "Renewal retention capped at 80%; renewed prices 20% lower",
-        "basis": "USD per share; canonical research ramp, funding waterfall and steady-state DCF recalculated."
-      },
-      "nextAction": "Source achievable spot rates on the same aging equipment and model vacancy/re-leasing delay before crediting instant spot resale.",
-      "scenario": {
-        "kind": "ramp",
-        "delta": {
-          "renewalRetention": 0.8,
-          "renewalRateMult": 0.8
-        },
-        "label": "Renewal retention capped at 80%; renewed prices 20% lower"
-      },
-      "alternativeMetrics": {
-        "annualizedRevenueBn": 81.5708,
-        "debtBn": 72.52173173348976,
-        "sharesM": 531.200828356981
-      },
-      "fingerprint": "3ffdca324796ba7af78a9112c826ae383234611d992993b94f17c5e2c8f2c705"
-    },
-    {
-      "id": "NBIS:economics:same-hardware-renewal",
-      "ticker": "NBIS",
-      "family": "economics",
-      "severity": "review",
-      "title": "Same-hardware renewals materially support future revenue",
-      "explanation": "The model allows renewal without purchasing a replacement fleet at each expiry. The common policy assumes full retention and original rates when both multipliers are 1; company or contract overrides must also be examined. The terminal refresh reserve is a separate assumption.",
-      "calculation": "2030Q4 annualized renewal revenue $4.96bn (6.16% of total); common retention 100%, rate multiplier 1.",
-      "evidence": [
-        {
-          "label": "Model renewal policy: Base assumes the same hardware keeps earning at the original all-in rate and 100% contracted capacity renews. These are house assumptions, not commitments. Price and retention downside cases are shown."
-        },
-        {
-          "label": "Nebius Q2 letter: New annual contract values above $20m/MW; term mix and improved older-generation pricing. MW definition and exact future prices are not established by this source.",
-          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926094568/tm2622968d1_ex99-2.htm"
-        },
-        {
-          "label": "CoreWeave Q2 call: Improved new pricing and contribution margins; renewal examples, not a fleet expiry ladder.",
-          "url": "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q2/CRWV-US-CORRECTED-TRANSCRIPT-CoreWeave-Q2-2026-Earnings-Call-11August2026.pdf"
-        },
-        {
-          "label": "IREN FY26 results: Stronger recent three-year contract pricing and financing; not a future common-price guarantee.",
-          "url": "https://iren.gcs-web.com/news-releases/news-release-details/iren-reports-fy26-results"
-        }
-      ],
-      "impact": {
-        "base": 220.15154226314135,
-        "alternative": 225.60606901814785,
-        "delta": 5.454526755006498,
-        "pct": 2.477623685455197,
-        "pctUnit": "percent",
-        "label": "Renewal retention capped at 80%; renewed prices 20% lower",
-        "basis": "USD per share; canonical research ramp, funding waterfall and steady-state DCF recalculated."
-      },
-      "nextAction": "Review customer retention, equipment-age pricing and maintenance cost together. The stress sets retention to 80% of the lowest effective cohort assumption (100% → 80%) and reduces renewed prices by 20%.",
-      "scenario": {
-        "kind": "ramp",
-        "delta": {
-          "renewalRetention": 0.8,
-          "renewalRateMult": 0.8
-        },
-        "label": "Renewal retention capped at 80%; renewed prices 20% lower"
-      },
-      "alternativeMetrics": {
-        "annualizedRevenueBn": 81.5708,
-        "debtBn": 72.52173173348976,
-        "sharesM": 531.200828356981
-      },
-      "fingerprint": "b96771947a4379e1fd7bb45f039be8715ea4dcb4b9eb1e0df0a3640071ab8377"
-    },
-    {
       "id": "CRWV:economics:spot-price-step",
       "ticker": "CRWV",
       "family": "economics",
@@ -2732,6 +2641,97 @@
       "fingerprint": "04303e3529e9192e6e8de75de2c69a6612b3d8c9ab035a3c1b0ce6e47659e014"
     },
     {
+      "id": "NBIS:economics:renewal-spot-substitution",
+      "ticker": "NBIS",
+      "family": "economics",
+      "severity": "review",
+      "title": "Losing renewals increases modeled value through spot resale",
+      "explanation": "The canonical model moves non-renewed capacity into spot with the contracted ramp fraction. High assumed spot rates and the resulting revenue mix can offset lost renewals. This is a commercial re-leasing assumption, not a guaranteed downside cushion.",
+      "calculation": "80% retention and 20% lower renewed prices move value from $234.02 to $239.08 per share (2.16%). Retention is never increased for any modeled cohort.",
+      "evidence": [
+        {
+          "label": "Shared spot assumption: Shared realized spot assumptions inherited from the CoreWeave/Nebius model, not executable rate cards. Physical GPU density remains tranche-specific."
+        },
+        {
+          "label": "Canonical ramp rule: displaced renewal share enters spot at contracted ramp fraction"
+        }
+      ],
+      "impact": {
+        "base": 234.01662716440106,
+        "alternative": 239.07736560290513,
+        "delta": 5.060738438504075,
+        "pct": 2.1625550713320942,
+        "pctUnit": "percent",
+        "label": "Renewal retention capped at 80%; renewed prices 20% lower",
+        "basis": "USD per share; canonical research ramp, funding waterfall and steady-state DCF recalculated."
+      },
+      "nextAction": "Source achievable spot rates on the same aging equipment and model vacancy/re-leasing delay before crediting instant spot resale.",
+      "scenario": {
+        "kind": "ramp",
+        "delta": {
+          "renewalRetention": 0.8,
+          "renewalRateMult": 0.8
+        },
+        "label": "Renewal retention capped at 80%; renewed prices 20% lower"
+      },
+      "alternativeMetrics": {
+        "annualizedRevenueBn": 81.33319999999999,
+        "debtBn": 57.66389616602783,
+        "sharesM": 520.7742662265385
+      },
+      "fingerprint": "2acd4aedb9cc4336feb1e3d6ab967d4d476a2045b0a3407d8b4712d0afdcc126"
+    },
+    {
+      "id": "NBIS:economics:same-hardware-renewal",
+      "ticker": "NBIS",
+      "family": "economics",
+      "severity": "review",
+      "title": "Same-hardware renewals materially support future revenue",
+      "explanation": "The model allows renewal without purchasing a replacement fleet at each expiry. The common policy assumes full retention and original rates when both multipliers are 1; company or contract overrides must also be examined. The terminal refresh reserve is a separate assumption.",
+      "calculation": "2030Q4 annualized renewal revenue $13.87bn (17.32% of total); common retention 100%, rate multiplier 1.",
+      "evidence": [
+        {
+          "label": "Model renewal policy: Base assumes the same hardware keeps earning at the original all-in rate and 100% contracted capacity renews. These are house assumptions, not commitments. Price and retention downside cases are shown."
+        },
+        {
+          "label": "Nebius Q2 letter: New annual contract values above $20m/MW; term mix and improved older-generation pricing. MW definition and exact future prices are not established by this source.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926094568/tm2622968d1_ex99-2.htm"
+        },
+        {
+          "label": "CoreWeave Q2 call: Improved new pricing and contribution margins; renewal examples, not a fleet expiry ladder.",
+          "url": "https://s205.q4cdn.com/133937190/files/doc_financials/2026/q2/CRWV-US-CORRECTED-TRANSCRIPT-CoreWeave-Q2-2026-Earnings-Call-11August2026.pdf"
+        },
+        {
+          "label": "IREN FY26 results: Stronger recent three-year contract pricing and financing; not a future common-price guarantee.",
+          "url": "https://iren.gcs-web.com/news-releases/news-release-details/iren-reports-fy26-results"
+        }
+      ],
+      "impact": {
+        "base": 234.01662716440106,
+        "alternative": 239.07736560290513,
+        "delta": 5.060738438504075,
+        "pct": 2.1625550713320942,
+        "pctUnit": "percent",
+        "label": "Renewal retention capped at 80%; renewed prices 20% lower",
+        "basis": "USD per share; canonical research ramp, funding waterfall and steady-state DCF recalculated."
+      },
+      "nextAction": "Review customer retention, equipment-age pricing and maintenance cost together. The stress sets retention to 80% of the lowest effective cohort assumption (100% → 80%) and reduces renewed prices by 20%.",
+      "scenario": {
+        "kind": "ramp",
+        "delta": {
+          "renewalRetention": 0.8,
+          "renewalRateMult": 0.8
+        },
+        "label": "Renewal retention capped at 80%; renewed prices 20% lower"
+      },
+      "alternativeMetrics": {
+        "annualizedRevenueBn": 81.33319999999999,
+        "debtBn": 57.66389616602783,
+        "sharesM": 520.7742662265385
+      },
+      "fingerprint": "7c2ff975b6d187b55cab9556f8a1050e100f7c08e83e0d2cb0bd21069aa3f51f"
+    },
+    {
       "id": "IREN:funding:restricted-cash",
       "ticker": "IREN",
       "family": "funding",
@@ -2741,7 +2741,7 @@
       "calculation": "$2.26bn restricted cash included with $4.54bn opening unrestricted cash.",
       "evidence": [
         {
-          "label": "Model opening cash: debt 7% (converts 0.9% cash coupon; Microsoft-backed GPU debt SOFR+2.25% and 5.96% notes; the two GPU financings for other customers are 9.0% and 9.51% fixed — two-thirds of backlog is investment-grade, so the blend holds at ~7%), 16%/yr pool amortisation, $3bn cash floor, 10% of capex from 2027 as policy equity at $19.73 (the 10 Nov 2026 mark; October ATM sales averaged ~$36) plus the residual; lenders advance 90% of GPUs and 65% of shell on contracted capacity, 50% on spot; converts (six series, $6.746bn, capped calls, 10-Q) convert only where the model 2030 price clears the strike; balance sheet at 30 Sep 2026 pro forma for the $388m term-loan draw on 1 Oct and ~$630m of October share sales: debt $10.43bn, cash $4.54bn, restricted cash $2.256bn counted; share count 456.1m = 424.36m on the 30 Oct cover + 31.7m restricted stock units (NVIDIA investment rights 30.0m and options 5.1m excluded as out of the money); prepaid forwards 14.5m shares returned Dec-29/Jun-30; discounted 4.14 years from 10 Nov 2026 to end-2030"
+          "label": "Model opening cash: debt 7% (converts 0.9% cash coupon; Microsoft-backed GPU debt SOFR+2.25% and 5.96% notes; the two GPU financings for other customers are 9.0% and 9.51% fixed — two-thirds of backlog is investment-grade, so the blend holds at ~7%), 16%/yr pool amortisation, $3bn cash floor, 10% of capex from 2027 as policy equity at $19.73 (the 10 Nov 2026 mark; October ATM sales averaged ~$36) plus the residual; lenders advance 90% of GPUs and 65% of shell on contracted capacity, 50% on spot; converts (six series, $6.746bn, capped calls, 10-Q) convert only where the model 2030 price clears the strike; balance sheet at 30 Sep 2026 pro forma for the $388m term-loan draw on 1 Oct and ~$630m of October share sales: debt $10.43bn, cash $4.54bn, restricted cash $2.256bn counted; share count 456.1m = 424.36m on the 30 Oct cover + 31.7m restricted stock units (NVIDIA investment rights 30.0m and options 5.1m excluded as out of the money); prepaid forwards 14.5m shares returned Dec-29/Jun-30; no money is counted as paid ahead: the calendar charges $9.5bn for the megawatts energised to September 2026 and IREN paid $9.2bn for equipment and buildings in the fifteen months to that date (10-K and 10-Q cash flows), with $4.6bn of equipment and halls not yet in service against $2.5bn of equipment received and not yet paid for — what it has paid ahead and what it still owes roughly cancel; discounted 4.14 years from 10 Nov 2026 to end-2030"
         }
       ],
       "impact": {
@@ -2766,7 +2766,7 @@
         "sharesM": 1280.1972152113062,
         "equityRaisedBn": 14.570199999999998
       },
-      "fingerprint": "1405df9956e91d63ef4ed7cd9c62313185b7fe10e395b0cc847dcf5e42877f09"
+      "fingerprint": "ad72050274086d67cd4bd144d38a0d714a2220f45883dd3d6f36b8a7a938a578"
     },
     {
       "id": "CRWV:funding:restricted-cash",
@@ -2815,14 +2815,14 @@
       "calculation": "$1.22bn restricted cash included with $7.43bn opening unrestricted cash.",
       "evidence": [
         {
-          "label": "Model opening cash: debt 7% (first secured facility, $752m outstanding, at SOFR+250; converts 0.5-4.5% cash coupons with accreting principal), 16%/yr pool amortisation, $3bn cash floor; lenders advance 90% of GPUs and 65% of owned shell on contracted capacity, 50% on spot; 10% of capex from 2027 as policy equity at $134.00 (the 10 Nov 2026 mark; the last disclosed ATM sales averaged $223.60) plus the residual; eight convertible series at original principal $13.4bn, accreting to $15.7bn at maturity (post-Aug-26 exchange: 2029/2031 $0.175bn at $51.45; Sep-30/Sep-32 $3.16bn at $138.75; Mar-31/Mar-33 $4.34bn at $183.22/$180.31; Feb-30/Feb-34 $5.75bn at $313.46/$324.65; no capped calls) convert at the model 2030 price; restricted cash $1.2bn counted; fully diluted before converts 326.2m = 292.9m Class A and B shares outstanding at 30 Sep 2026 (after the August exchange and about $1.0bn of at-the-market sales in the quarter) + 21.1m NVIDIA pre-funded warrant + 5.5m RSUs + 6.7m options; non-core stakes (ClickHouse ~28%, Avride, Toloka, TripleTen) at the tracker mark of $5.8bn added to equity; opening cash $7.43bn and restricted cash $1.22bn at 30 Sep 2026 (Q3-26 6-K; $852m current and $364m non-current); debt $14.18bn is the eight series at the $13.43bn they raised and $752m left on the term loan; receivables of $4.04bn include $3.43bn of customer prepayments billed and not yet collected, taken in as cash in 2026Q4; assets not yet in use were $12.5bn (equipment paid for ahead of service) — the capex calendar charges each megawatt in full at energisation and takes no credit for it; a $3.5bn Citi senior secured bridge (Term SOFR + 2.75% stepping to 3.50%, due 16 Oct 2027) was signed on 17 Oct 2026 — the amount drawn is undisclosed and a draw raises cash and debt equally, so it is not in the opening balances; discounted 4.14 years from 10 Nov 2026 to end-2030"
+          "label": "Model opening cash: debt 7% (first secured facility, $752m outstanding, at SOFR+250; converts 0.5-4.5% cash coupons with accreting principal), 16%/yr pool amortisation, $3bn cash floor; lenders advance 90% of GPUs and 65% of owned shell on contracted capacity, 50% on spot; 10% of capex from 2027 as policy equity at $134.00 (the 10 Nov 2026 mark; at-the-market sales in the September quarter averaged $229.14) plus the residual; eight convertible series at original principal $13.4bn, accreting to $15.7bn at maturity (post-Aug-26 exchange: 2029/2031 $0.175bn at $51.45; Sep-30/Sep-32 $3.16bn at $138.75; Mar-31/Mar-33 $4.34bn at $183.22/$180.31; Feb-30/Feb-34 $5.75bn at $313.46/$324.65; no capped calls) convert at the model 2030 price; restricted cash $1.2bn counted; fully diluted before converts 326.2m = 292.9m Class A and B shares outstanding at 30 Sep 2026 (after the August exchange and about $1.0bn of at-the-market sales in the quarter) + 21.1m NVIDIA pre-funded warrant + 5.5m RSUs + 6.7m options; non-core stakes (ClickHouse ~28%, Avride, Toloka, TripleTen) at the tracker mark of $5.8bn added to equity; opening cash $7.43bn and restricted cash $1.22bn at 30 Sep 2026 (Q3-26 6-K; $852m current and $364m non-current); debt $14.18bn is the eight series at the $13.43bn they raised and $752m left on the term loan; receivables of $4.04bn include $3.43bn of customer prepayments billed and not yet collected, taken in as cash in 2026Q4; assets not yet in use were $12.5bn (equipment paid for ahead of service): $8.0bn of it is money already paid toward megawatts the calendar still has to energise, and it comes off the calendar in delivery order (page.capexCash), so no megawatt is paid for twice; a $3.5bn Citi senior secured bridge (Term SOFR + 2.75% stepping to 3.50%, due 16 Oct 2027) was signed on 17 Oct 2026 — the amount drawn is undisclosed and a draw raises cash and debt equally, so it is not in the opening balances; discounted 4.14 years from 10 Nov 2026 to end-2030"
         }
       ],
       "impact": {
-        "base": 220.15154226314135,
-        "alternative": 218.19258409521376,
-        "delta": -1.958958167927591,
-        "pct": -0.8898225957400289,
+        "base": 234.01662716440106,
+        "alternative": 231.95331046753202,
+        "delta": -2.0633166968690375,
+        "pct": -0.8816966221034879,
         "pctUnit": "percent",
         "label": "Restricted cash excluded from funding",
         "basis": "USD per share; canonical research funding waterfall, operating forecast unchanged."
@@ -2836,11 +2836,11 @@
         "label": "Restricted cash excluded from funding"
       },
       "alternativeMetrics": {
-        "debtBn": 74.04882416663892,
-        "sharesM": 531.6871815353616,
-        "equityRaisedBn": 18.40817132590299
+        "debtBn": 58.56111108789211,
+        "sharesM": 521.5958724923662,
+        "equityRaisedBn": 17.055935914141614
       },
-      "fingerprint": "91864d790ae64cc0f4567fd0a4f841cf7a66f11e99ea071e4a9ef6f0986cd639"
+      "fingerprint": "2d7000400e0d8f0af1f3b4089de6de93976e3e872fde26d635555381b09da0ac"
     },
     {
       "id": "IREN:economics:renewal-spot-substitution",
@@ -3015,12 +3015,12 @@
       "calculation": "Numeric series principal $13.43bn; dated accretion and settlement schedule unavailable.",
       "evidence": [
         {
-          "label": "debt 7% (first secured facility, $752m outstanding, at SOFR+250; converts 0.5-4.5% cash coupons with accreting principal), 16%/yr pool amortisation, $3bn cash floor; lenders advance 90% of GPUs and 65% of owned shell on contracted capacity, 50% on spot; 10% of capex from 2027 as policy equity at $134.00 (the 10 Nov 2026 mark; the last disclosed ATM sales averaged $223.60) plus the residual; eight convertible series at original principal $13.4bn, accreting to $15.7bn at maturity (post-Aug-26 exchange: 2029/2031 $0.175bn at $51.45; Sep-30/Sep-32 $3.16bn at $138.75; Mar-31/Mar-33 $4.34bn at $183.22/$180.31; Feb-30/Feb-34 $5.75bn at $313.46/$324.65; no capped calls) convert at the model 2030 price; restricted cash $1.2bn counted; fully diluted before converts 326.2m = 292.9m Class A and B shares outstanding at 30 Sep 2026 (after the August exchange and about $1.0bn of at-the-market sales in the quarter) + 21.1m NVIDIA pre-funded warrant + 5.5m RSUs + 6.7m options; non-core stakes (ClickHouse ~28%, Avride, Toloka, TripleTen) at the tracker mark of $5.8bn added to equity; opening cash $7.43bn and restricted cash $1.22bn at 30 Sep 2026 (Q3-26 6-K; $852m current and $364m non-current); debt $14.18bn is the eight series at the $13.43bn they raised and $752m left on the term loan; receivables of $4.04bn include $3.43bn of customer prepayments billed and not yet collected, taken in as cash in 2026Q4; assets not yet in use were $12.5bn (equipment paid for ahead of service) — the capex calendar charges each megawatt in full at energisation and takes no credit for it; a $3.5bn Citi senior secured bridge (Term SOFR + 2.75% stepping to 3.50%, due 16 Oct 2027) was signed on 17 Oct 2026 — the amount drawn is undisclosed and a draw raises cash and debt equally, so it is not in the opening balances; discounted 4.14 years from 10 Nov 2026 to end-2030"
+          "label": "debt 7% (first secured facility, $752m outstanding, at SOFR+250; converts 0.5-4.5% cash coupons with accreting principal), 16%/yr pool amortisation, $3bn cash floor; lenders advance 90% of GPUs and 65% of owned shell on contracted capacity, 50% on spot; 10% of capex from 2027 as policy equity at $134.00 (the 10 Nov 2026 mark; at-the-market sales in the September quarter averaged $229.14) plus the residual; eight convertible series at original principal $13.4bn, accreting to $15.7bn at maturity (post-Aug-26 exchange: 2029/2031 $0.175bn at $51.45; Sep-30/Sep-32 $3.16bn at $138.75; Mar-31/Mar-33 $4.34bn at $183.22/$180.31; Feb-30/Feb-34 $5.75bn at $313.46/$324.65; no capped calls) convert at the model 2030 price; restricted cash $1.2bn counted; fully diluted before converts 326.2m = 292.9m Class A and B shares outstanding at 30 Sep 2026 (after the August exchange and about $1.0bn of at-the-market sales in the quarter) + 21.1m NVIDIA pre-funded warrant + 5.5m RSUs + 6.7m options; non-core stakes (ClickHouse ~28%, Avride, Toloka, TripleTen) at the tracker mark of $5.8bn added to equity; opening cash $7.43bn and restricted cash $1.22bn at 30 Sep 2026 (Q3-26 6-K; $852m current and $364m non-current); debt $14.18bn is the eight series at the $13.43bn they raised and $752m left on the term loan; receivables of $4.04bn include $3.43bn of customer prepayments billed and not yet collected, taken in as cash in 2026Q4; assets not yet in use were $12.5bn (equipment paid for ahead of service): $8.0bn of it is money already paid toward megawatts the calendar still has to energise, and it comes off the calendar in delivery order (page.capexCash), so no megawatt is paid for twice; a $3.5bn Citi senior secured bridge (Term SOFR + 2.75% stepping to 3.50%, due 16 Oct 2027) was signed on 17 Oct 2026 — the amount drawn is undisclosed and a draw raises cash and debt equally, so it is not in the opening balances; discounted 4.14 years from 10 Nov 2026 to end-2030"
         }
       ],
       "impact": null,
       "nextAction": "Map accreted redemption/conversion amounts and maturities series by series; propose a change only after sourcing the terms.",
-      "fingerprint": "0fc27c0ac28b249603ec590b891da8e6ee3ba9680555bdfcfcb2df33cf46709c"
+      "fingerprint": "d529010f5b8a8e4d609ffe80726fdefd07093568607a4d19edfebdd04674f3bd"
     },
     {
       "id": "ABTC:funding:funding-bridge-missing",
@@ -3696,7 +3696,7 @@
       "calculation": "Forecast gross draws $62.85bn + customer cash receipts $48.35bn + equity $14.57bn; diluted shares 1,280.64m; ending net debt $42.21bn.",
       "evidence": [
         {
-          "label": "Model funding: debt 7% (converts 0.9% cash coupon; Microsoft-backed GPU debt SOFR+2.25% and 5.96% notes; the two GPU financings for other customers are 9.0% and 9.51% fixed — two-thirds of backlog is investment-grade, so the blend holds at ~7%), 16%/yr pool amortisation, $3bn cash floor, 10% of capex from 2027 as policy equity at $19.73 (the 10 Nov 2026 mark; October ATM sales averaged ~$36) plus the residual; lenders advance 90% of GPUs and 65% of shell on contracted capacity, 50% on spot; converts (six series, $6.746bn, capped calls, 10-Q) convert only where the model 2030 price clears the strike; balance sheet at 30 Sep 2026 pro forma for the $388m term-loan draw on 1 Oct and ~$630m of October share sales: debt $10.43bn, cash $4.54bn, restricted cash $2.256bn counted; share count 456.1m = 424.36m on the 30 Oct cover + 31.7m restricted stock units (NVIDIA investment rights 30.0m and options 5.1m excluded as out of the money); prepaid forwards 14.5m shares returned Dec-29/Jun-30; discounted 4.14 years from 10 Nov 2026 to end-2030"
+          "label": "Model funding: debt 7% (converts 0.9% cash coupon; Microsoft-backed GPU debt SOFR+2.25% and 5.96% notes; the two GPU financings for other customers are 9.0% and 9.51% fixed — two-thirds of backlog is investment-grade, so the blend holds at ~7%), 16%/yr pool amortisation, $3bn cash floor, 10% of capex from 2027 as policy equity at $19.73 (the 10 Nov 2026 mark; October ATM sales averaged ~$36) plus the residual; lenders advance 90% of GPUs and 65% of shell on contracted capacity, 50% on spot; converts (six series, $6.746bn, capped calls, 10-Q) convert only where the model 2030 price clears the strike; balance sheet at 30 Sep 2026 pro forma for the $388m term-loan draw on 1 Oct and ~$630m of October share sales: debt $10.43bn, cash $4.54bn, restricted cash $2.256bn counted; share count 456.1m = 424.36m on the 30 Oct cover + 31.7m restricted stock units (NVIDIA investment rights 30.0m and options 5.1m excluded as out of the money); prepaid forwards 14.5m shares returned Dec-29/Jun-30; no money is counted as paid ahead: the calendar charges $9.5bn for the megawatts energised to September 2026 and IREN paid $9.2bn for equipment and buildings in the fifteen months to that date (10-K and 10-Q cash flows), with $4.6bn of equipment and halls not yet in service against $2.5bn of equipment received and not yet paid for — what it has paid ahead and what it still owes roughly cancel; discounted 4.14 years from 10 Nov 2026 to end-2030"
         },
         {
           "label": "Customer credits: 50% of GPU capex on contracted capacity (FY26 release fn.4: 45-55%), credited back after month 24 to the end of term (Microsoft SOW EX-10.3 s3.2.a.iii mechanism); Microsoft $1.933bn = $483m per Horizon: three received by 30 Sep 2026 (deferred lease revenue rose $473m in the September quarter), the fourth carried on Horizon 4 delivery in 2027Q1 because fees, credits and reimbursements are under discussion (10-Q); deferred revenue $2.544bn at 30 Sep 2026 ($2,096m leases + $448m services) is the opening balance, of which ~$1.06bn is other customers; Microsoft credits run over months 25-60 from each Horizon's start (Horizon 1 from 2028Q3, Horizons 2-4 from 2029Q1); the latest five-year contract carries a 90% prepayment but the base stays at 50% Modeled future receipts retain the capex-based funding assumption; they are not secured financing. Inferred credits use modeled service start and contract expiry: after eight service quarters through expiry. Explicit opening-balance credits and special receipts retain their own dated schedules. Mixed future tranches allocate inferred credits by contractual IT MW; purchase capex remains scheduled if delivery slips."
@@ -3704,7 +3704,7 @@
       ],
       "impact": null,
       "nextAction": "Map draws to facility commitments and maturity schedules; identify residual financing that is still assumed.",
-      "fingerprint": "71c4c684bf47e00c2df130710dc91c00d7f0ce9edd3cdc5c5bf15f33bee49970"
+      "fingerprint": "d05d99cddf81c2eb428256797ae2fc5167b3c32214e49d1f575334708cb2d857"
     },
     {
       "id": "IREN:funding:reference-price-evidence",
@@ -3849,7 +3849,7 @@
       ],
       "impact": null,
       "nextAction": "Source a contract-to-tranche schedule and keep inferred customer coverage explicitly labeled.",
-      "fingerprint": "e6c65b1142ce5be2a16ff98af10468f2fdaf1cc120e4f27411513717c555893c"
+      "fingerprint": "6fe51e9aa3087a22c2b008bb0dc14260f1248332a7055c8c905c9fc3710bb177"
     },
     {
       "id": "NBIS:economics:independent-gpu-evidence",
@@ -3858,7 +3858,7 @@
       "severity": "gap",
       "title": "MW pricing is not an independent GPU-hour validation",
       "explanation": "Future contract GPU-hour rates are algebraically derived from the shared MW curve. Multiplying them back by the same fleet quantity is an identity, not corroboration. Fleet power, billable hours, ancillary revenue and realized prices need separately sourced evidence.",
-      "calculation": "2030Q4: 1,100,250 modeled earning GPUs × 2,190 hours × $8.359/hour = $20,141.36m quarter revenue. Tranche densities span 200–700 GPUs/IT MW.",
+      "calculation": "2030Q4: 1,100,250 modeled earning GPUs × 2,190 hours × $8.3076/hour = $20,017.61m quarter revenue. Tranche densities span 200–700 GPUs/IT MW.",
       "evidence": [
         {
           "label": "Model assumptions: ramp tranches; shared researchPricing curve and generation factors"
@@ -3887,18 +3887,18 @@
       "severity": "gap",
       "title": "An automatically funded forecast does not establish financing availability",
       "explanation": "The waterfall fills residual funding needs with assumed borrowing and equity. Aggregate advance rates and prepayment ratios do not verify committed facilities, collateral eligibility, maturity dates, covenants or project cash restrictions.",
-      "calculation": "Forecast gross draws $99.54bn + customer cash receipts $63.83bn + equity $18.34bn; diluted shares 531.2m; ending net debt $72.64bn.",
+      "calculation": "Forecast gross draws $79.58bn + customer cash receipts $76.97bn + equity $16.98bn; diluted shares 521.05m; ending net debt $57.13bn.",
       "evidence": [
         {
-          "label": "Model funding: debt 7% (first secured facility, $752m outstanding, at SOFR+250; converts 0.5-4.5% cash coupons with accreting principal), 16%/yr pool amortisation, $3bn cash floor; lenders advance 90% of GPUs and 65% of owned shell on contracted capacity, 50% on spot; 10% of capex from 2027 as policy equity at $134.00 (the 10 Nov 2026 mark; the last disclosed ATM sales averaged $223.60) plus the residual; eight convertible series at original principal $13.4bn, accreting to $15.7bn at maturity (post-Aug-26 exchange: 2029/2031 $0.175bn at $51.45; Sep-30/Sep-32 $3.16bn at $138.75; Mar-31/Mar-33 $4.34bn at $183.22/$180.31; Feb-30/Feb-34 $5.75bn at $313.46/$324.65; no capped calls) convert at the model 2030 price; restricted cash $1.2bn counted; fully diluted before converts 326.2m = 292.9m Class A and B shares outstanding at 30 Sep 2026 (after the August exchange and about $1.0bn of at-the-market sales in the quarter) + 21.1m NVIDIA pre-funded warrant + 5.5m RSUs + 6.7m options; non-core stakes (ClickHouse ~28%, Avride, Toloka, TripleTen) at the tracker mark of $5.8bn added to equity; opening cash $7.43bn and restricted cash $1.22bn at 30 Sep 2026 (Q3-26 6-K; $852m current and $364m non-current); debt $14.18bn is the eight series at the $13.43bn they raised and $752m left on the term loan; receivables of $4.04bn include $3.43bn of customer prepayments billed and not yet collected, taken in as cash in 2026Q4; assets not yet in use were $12.5bn (equipment paid for ahead of service) — the capex calendar charges each megawatt in full at energisation and takes no credit for it; a $3.5bn Citi senior secured bridge (Term SOFR + 2.75% stepping to 3.50%, due 16 Oct 2027) was signed on 17 Oct 2026 — the amount drawn is undisclosed and a draw raises cash and debt equally, so it is not in the opening balances; discounted 4.14 years from 10 Nov 2026 to end-2030"
+          "label": "Model funding: debt 7% (first secured facility, $752m outstanding, at SOFR+250; converts 0.5-4.5% cash coupons with accreting principal), 16%/yr pool amortisation, $3bn cash floor; lenders advance 90% of GPUs and 65% of owned shell on contracted capacity, 50% on spot; 10% of capex from 2027 as policy equity at $134.00 (the 10 Nov 2026 mark; at-the-market sales in the September quarter averaged $229.14) plus the residual; eight convertible series at original principal $13.4bn, accreting to $15.7bn at maturity (post-Aug-26 exchange: 2029/2031 $0.175bn at $51.45; Sep-30/Sep-32 $3.16bn at $138.75; Mar-31/Mar-33 $4.34bn at $183.22/$180.31; Feb-30/Feb-34 $5.75bn at $313.46/$324.65; no capped calls) convert at the model 2030 price; restricted cash $1.2bn counted; fully diluted before converts 326.2m = 292.9m Class A and B shares outstanding at 30 Sep 2026 (after the August exchange and about $1.0bn of at-the-market sales in the quarter) + 21.1m NVIDIA pre-funded warrant + 5.5m RSUs + 6.7m options; non-core stakes (ClickHouse ~28%, Avride, Toloka, TripleTen) at the tracker mark of $5.8bn added to equity; opening cash $7.43bn and restricted cash $1.22bn at 30 Sep 2026 (Q3-26 6-K; $852m current and $364m non-current); debt $14.18bn is the eight series at the $13.43bn they raised and $752m left on the term loan; receivables of $4.04bn include $3.43bn of customer prepayments billed and not yet collected, taken in as cash in 2026Q4; assets not yet in use were $12.5bn (equipment paid for ahead of service): $8.0bn of it is money already paid toward megawatts the calendar still has to energise, and it comes off the calendar in delivery order (page.capexCash), so no megawatt is paid for twice; a $3.5bn Citi senior secured bridge (Term SOFR + 2.75% stepping to 3.50%, due 16 Oct 2027) was signed on 17 Oct 2026 — the amount drawn is undisclosed and a draw raises cash and debt equally, so it is not in the opening balances; discounted 4.14 years from 10 Nov 2026 to end-2030"
         },
         {
-          "label": "Customer credits: prepayments on Q3-26 agreements covered more than 100% of the associated capex, against 50-60% on ~70% of Q2-26 deals (shareholder letters); the company expects about $10bn of committed prepayments in 2026 and $17-20bn in 2027 on $40-45bn of capex → 45% of GPU cost on contracted capacity is kept; Microsoft prepaid $6.96bn of $17.39bn (40% of TCV, 20-F), credited through reduced monthly instalments from the start of each tranche → credited pro rata from month 1 over 2 years on mid-term deals (termQ 8, startQ 0); deferred revenue $9.41bn at 30-Sep-26 is the opening balance, credited over 20 quarters (Microsoft-weighted); $3.43bn of it was billed in the September quarter and not collected by 30 September (receivables rose to $4.04bn, 85% of them two customers, while deferred revenue rose by the same $3.43bn), so $5.98bn opens as received and $3.43bn arrives in 2026Q4 (special.upfront) — an inference from the statements, the company does not say when it is paid Modeled future receipts retain the capex-based funding assumption; they are not secured financing. Inferred credits use modeled service start and contract expiry: first eight service quarters. Explicit opening-balance credits and special receipts retain their own dated schedules. Mixed future tranches allocate inferred credits by contractual IT MW; purchase capex remains scheduled if delivery slips."
+          "label": "Customer credits: prepayments on Q3-26 agreements covered more than 100% of the associated capex, against 50-60% on ~70% of Q2-26 deals (shareholder letters); the company expects about $10bn of committed prepayments in 2026 and $17-20bn in 2027, against about $27bn and $40-45bn of capex → 60% of GPU cost on contracted capacity, which on the cash calendar gives $10.2bn billed in 2026 and $18.6bn in 2027, and is held after 2027 (owner ruling 2026-12-04: follow the company’s guide; 45% is a named run-off scenario); Microsoft prepaid $6.96bn of $17.39bn (40% of TCV, 20-F), credited through reduced monthly instalments from the start of each tranche → credited pro rata from month 1 over 2 years on mid-term deals (termQ 8, startQ 0); deferred revenue $9.41bn at 30-Sep-26 is the opening balance, credited over 20 quarters (Microsoft-weighted); $3.43bn of it was billed in the September quarter and not collected by 30 September (receivables rose to $4.04bn while deferred revenue rose by the same $3.43bn; one customer is 75% of receivables, about $3.0bn, and a second is 10%, about $0.4bn, which may be the strategic partner’s unpaid one-off revenue and not a prepayment — the cash arrives either way), so $5.98bn opens as received and $3.43bn arrives in 2026Q4 (special.upfront) — an inference from the statements, the company does not say when it is paid; that $3.43bn is the prepayment on chips paid for in the December quarter ($5.72bn of them at 60%), so those chips draw no further prepayment (special.replaceG) and the money is counted once. Modeled future receipts retain the capex-based funding assumption; they are not secured financing. Inferred credits use modeled service start and contract expiry: first eight service quarters. Explicit opening-balance credits and special receipts retain their own dated schedules. Mixed future tranches allocate inferred credits by contractual IT MW; purchase capex remains scheduled if delivery slips."
         }
       ],
       "impact": null,
       "nextAction": "Map draws to facility commitments and maturity schedules; identify residual financing that is still assumed.",
-      "fingerprint": "f9eed85b6a531985a1fa8b43d27f2a6793cbef30521e5d56eccd59509f97c39c"
+      "fingerprint": "ba042bbdb506ecf57ad460c18113d635a588c0cb0237f4d3560acb822c7d08e9"
     },
     {
       "id": "NBIS:funding:reference-price-evidence",
@@ -4032,7 +4032,7 @@
       "severity": "gap",
       "title": "Energized-to-earning capacity is not modeled quarterly",
       "explanation": "The site register records credited economic MW and commissioning dates, but has no separate installed, accepted and billable-capacity ledger. This cannot pass the revenue-per-earning-MW test.",
-      "calculation": "213 economic MW across 10 site blocks; earning IT MW unavailable.",
+      "calculation": "213.6 economic MW across 11 site blocks; earning IT MW unavailable.",
       "evidence": [
         {
           "label": "Model inputs: data.json → companies.SHAZ; filing verification not dated here"
@@ -4040,7 +4040,7 @@
       ],
       "impact": null,
       "nextAction": "Map site stages and customer acceptance to a quarterly capacity and revenue schedule.",
-      "fingerprint": "9f4daa9627b85674571dc5b74a8752826a666742bf04b701c11dde6972cae958"
+      "fingerprint": "213b8f99082c8929c869120a36a949105bdc85e15859f5c3aa896342f518d8d1"
     },
     {
       "id": "SHAZ:economics:gpu-evidence-coverage",
@@ -4049,7 +4049,7 @@
       "severity": "gap",
       "title": "GPU-hour economics cannot be independently reproduced",
       "explanation": "The asset model capitalizes a company-level revenue-per-MW assumption without a complete fleet-generation, realized-price and billable-hours ledger.",
-      "calculation": "Signed revenue anchor 16.5m/MW-year; company contracted share 57%.",
+      "calculation": "Signed revenue anchor 16.6m/MW-year; company contracted share 61%.",
       "evidence": [
         {
           "label": "Model inputs: data.json → companies.SHAZ; filing verification not dated here"
@@ -4057,7 +4057,7 @@
       ],
       "impact": null,
       "nextAction": "Source fleet counts and power density, realized all-in pricing and utilization before validating GPU economics.",
-      "fingerprint": "130cc2ae1403ace2383fdc21c5b738caa2ab2d6972926f5c0e50ae6d2ae33fb8"
+      "fingerprint": "0d133d00b00cb47a7b766b578016dfb41fb0727bb630da422c050fac21fc7696"
     },
     {
       "id": "SHAZ:funding:funding-bridge-missing",
@@ -4066,7 +4066,7 @@
       "severity": "gap",
       "title": "Funding and dilution have only static coverage",
       "explanation": "The asset model subtracts current claims and divides by shares including planned issuance. It does not prove that construction, maturities, covenants, restricted cash and partner interests can be financed through time.",
-      "calculation": "39.5m existing shares + 60.03m modeled issuance; net debt -806m, committed debt 0m, remaining build cost 0m, senior claims 0m.",
+      "calculation": "39.5m existing shares + 64.32m modeled issuance; net debt -510m, committed debt 0m, remaining build cost 0m, senior claims 0m.",
       "evidence": [
         {
           "label": "Model inputs: data.json → companies.SHAZ; filing verification not dated here"
@@ -4074,7 +4074,7 @@
       ],
       "impact": null,
       "nextAction": "Reconcile the capital table and a dated sources-and-uses bridge, including convertible settlement and minority ownership.",
-      "fingerprint": "e4ddf57e28069ace6843e43ae9ba3bda715656a040034e5b2d406efd9bfe6ecd"
+      "fingerprint": "fcd900c6d06e2c45a7e08164eff3e03dd54ead2356a3a83b3e989a23382b83a1"
     },
     {
       "id": "SLNH:capacity:quarterly-bridge-missing",
@@ -4273,16 +4273,16 @@
   },
   "schemaVersion": 1,
   "status": "ready",
-  "checkedAt": "2026-12-04T13:56:09.241Z",
-  "attemptedAt": "2026-12-04T13:56:09.241Z",
-  "lastSuccessAt": "2026-12-04T13:56:09.241Z",
-  "sourceHash": "cbfcd199cba71bd99a75bfb4015d27229773e6b9acaf2828bfcb0c8e6fb9007a",
+  "checkedAt": "2026-12-04T17:38:07.729Z",
+  "attemptedAt": "2026-12-04T17:38:07.729Z",
+  "lastSuccessAt": "2026-12-04T17:38:07.729Z",
+  "sourceHash": "989f2bdd6b92418efdf82b61acd5177dd25df9acd515ffe1b6608c4bde2d6e6a",
   "quoteHash": "c936a5073b32cf0dcdfb6807576a3da6742b126eb214a7694ab3e582ea71f230",
-  "modelHash": "bd9461079b6c5d83e06a42965eb4084a14315b5702551ae3a484faa204220035",
+  "modelHash": "3db75a4d895120b7b0624f7eb18970c3cb13c925a00e45c095c3d50c2f52da5c",
   "provenance": {
     "data": {
       "file": "data.json",
-      "hash": "cbfcd199cba71bd99a75bfb4015d27229773e6b9acaf2828bfcb0c8e6fb9007a",
+      "hash": "989f2bdd6b92418efdf82b61acd5177dd25df9acd515ffe1b6608c4bde2d6e6a",
       "asOf": null
     },
     "quotes": {
@@ -4295,7 +4295,7 @@
       "priceCount": 22
     },
     "model": {
-      "hash": "bd9461079b6c5d83e06a42965eb4084a14315b5702551ae3a484faa204220035",
+      "hash": "3db75a4d895120b7b0624f7eb18970c3cb13c925a00e45c095c3d50c2f52da5c",
       "files": [
         "assumption-core.cjs",
         "assumption-proposals.cjs",
@@ -4310,7 +4310,7 @@
     },
     "run": {
       "trigger": "push",
-      "commit": "a3b4820b5da65dfca6280b22ca7c131ae8785428"
+      "commit": "1f4368c1add1b4af6ecc9514ce1f099ccec0848f"
     }
   },
   "cadence": {
