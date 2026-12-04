@@ -1,6 +1,6 @@
 {
   "ruleVersion": "1.1.1",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-04",
   "summary": {
     "companies": 22,
     "findings": 117,
@@ -4273,16 +4273,16 @@
   },
   "schemaVersion": 1,
   "status": "ready",
-  "checkedAt": "2026-12-03T21:43:54.562Z",
-  "attemptedAt": "2026-12-03T21:43:54.562Z",
-  "lastSuccessAt": "2026-12-03T21:43:54.562Z",
-  "sourceHash": "4d16600150495ae981ed26a5d81ee50469f1c81bf7c4f099891f4970edb59a4f",
+  "checkedAt": "2026-12-04T00:07:29.814Z",
+  "attemptedAt": "2026-12-04T00:07:29.814Z",
+  "lastSuccessAt": "2026-12-04T00:07:29.814Z",
+  "sourceHash": "b8b0b8f3365d9f53114d99cb46c5ea51c7ab7f7409edb700928260eb86a9befa",
   "quoteHash": "c936a5073b32cf0dcdfb6807576a3da6742b126eb214a7694ab3e582ea71f230",
   "modelHash": "af2a0d35af163d428877429cfd0c48871fdb2132d7fa831afa4db75467fabe1e",
   "provenance": {
     "data": {
       "file": "data.json",
-      "hash": "4d16600150495ae981ed26a5d81ee50469f1c81bf7c4f099891f4970edb59a4f",
+      "hash": "b8b0b8f3365d9f53114d99cb46c5ea51c7ab7f7409edb700928260eb86a9befa",
       "asOf": null
     },
     "quotes": {
@@ -4309,8 +4309,8 @@
       ]
     },
     "run": {
-      "trigger": "workflow_run",
-      "commit": "0d0b8fad1087ac939ff55328ca14daacb5779938"
+      "trigger": "push",
+      "commit": "768865c84622447048ca0694d6cfa609c9b18a91"
     }
   },
   "cadence": {
