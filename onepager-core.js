@@ -49,7 +49,8 @@
         for(const part of parts)for(let k=0;k<part.termQ;k++)CR[i+part.startQ+k]+=preOth*part.weight/part.termQ;
       }
       const pre = preOth + (sp.upfront || 0) - (already[c.q] || 0), cred = o.noCredit ? 0 : CR[i];
-      rd.gpu += G; rd.shell += S;
+      const dep = F.depQ ? (F.depQ[c.q] || [0, 0]) : [c.capG, c.capS];   // where the record dates the megawatts apart from the cash (a cash plan), depreciation follows the megawatts
+      rd.gpu += dep[0] / 1000; rd.shell += dep[1] / 1000;
       const da = rd.gpu / (F.GPU_LIFE || 5) / 4 + rd.shell / (F.SHELL_LIFE || 25) / 4, intr = rd.debt * RATE / 4 + CONV * CONV_RATE / 4,
         tax = Math.max(0, eb - da - intr) * TAX, op = eb - intr - tax - cred, amort = rd.debt * AM;
       const need = capex + amort - op - pre - eqPol - (rd.cash - MINCASH),

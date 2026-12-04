@@ -29,16 +29,57 @@ function rampApplySc(t,d){
 /* capex by energisation quarter from a page's rules, where the page carries no dated calendar of its own (page.capexQ):
    {quarter: [chips and ancillaries $m, shell $m]}. Chips cost a stated amount per IT MW by generation, with a stated uplift by order year;
    the shell costs the tranche's own figure, or the rule's for the build type. dropped = tranche ids left out (a signed-book-only view). */
+function rampTrancheCapex(rules,t){   // [chips and ancillaries $m, shell $m] for one tranche
+  const air=/air|retrofit/i.test(t.n)||(t.air===true);
+  const g=(rules.gpu[air?t.gen+'-air':t.gen]||rules.gpu[t.gen])*(rules.inflate[t.energize.slice(0,4)]||1);
+  const sh=t.shellPerMW!=null?t.shellPerMW:(air?rules.shell.air:rules.shell.liquid);
+  return [Math.round(g*t.itMW),Math.round(sh*t.itMW)];
+}
 function rampCapexCalendar(rules,tranches,dropped){
   const out={};
   tranches.forEach(t=>{
     if(dropped&&dropped.has(t.id))return;
-    const air=/air|retrofit/i.test(t.n)||(t.air===true);
-    const g=(rules.gpu[air?t.gen+'-air':t.gen]||rules.gpu[t.gen])*(rules.inflate[t.energize.slice(0,4)]||1);
-    const sh=t.shellPerMW!=null?t.shellPerMW:(air?rules.shell.air:rules.shell.liquid);
-    const o=out[t.energize]=out[t.energize]||[0,0];o[0]+=Math.round(g*t.itMW);o[1]+=Math.round(sh*t.itMW);
+    const c=rampTrancheCapex(rules,t),o=out[t.energize]=out[t.energize]||[0,0];o[0]+=c[0];o[1]+=c[1];
   });
   return out;
+}
+/* cash calendar (page.capexCash): the megawatt calendar restated to the quarter the money is paid. The megawatt calendar charges a
+   tranche in full the quarter it energises; a company that pays for equipment ahead of service has already spent part of that at the
+   model date, and guides to spending more ahead of the megawatts after it.
+     plan.paidAhead.bn  money already paid at the model date toward megawatts that energise from it on ($bn)
+     plan.cash          {quarter: $m of capital spending} — reported for quarters before the model date (shown, never modelled),
+                        the company's guide from it on
+   Money goes to megawatts in delivery order (the tranche list's order inside a quarter), chips and shell of a tranche pro rata: first
+   the money paid ahead, then each quarter's cash. A guided quarter pays the guided amount — more if megawatts energising by then would
+   otherwise be unpaid, never more than is left to pay. Any other quarter pays for the megawatts energising in it, less what is already
+   paid. Every megawatt is therefore paid for exactly once, by its energisation quarter at the latest.
+   Returns {calendar:{quarter:[chips $m, shell $m]}, byTranche:{id:{serial: $m}}, chipShare:{id: the chips' share of the tranche's cost},
+   covered:{id: $m paid before the model date}, ahead:{quarter: $m paid toward megawatts not yet energised at the quarter's end},
+   charge:{id: the tranche's megawatt charge $m}, unused: $m of paidAhead no megawatt took}. */
+function rampCashCalendar(rules,tranches,dropped,plan,T0){
+  const mw=rampCapexCalendar(rules,tranches,dropped),calendar={},byTranche={},covered={},ahead={};
+  const cash=plan.cash||{},pastG=Object.keys(mw).filter(q=>RAMP_QS(q)<T0).reduce((a,q)=>a+mw[q][0],0),pastS=Object.keys(mw).filter(q=>RAMP_QS(q)<T0).reduce((a,q)=>a+mw[q][1],0);
+  const share=pastG+pastS>0?pastG/(pastG+pastS):1;
+  /* before the model date: the megawatt charge, or the reported cash split as the megawatts energised to date were */
+  Object.keys(mw).filter(q=>RAMP_QS(q)<T0).forEach(q=>{calendar[q]=mw[q].slice();});
+  Object.keys(cash).filter(q=>RAMP_QS(q)<T0).forEach(q=>{calendar[q]=[cash[q]*share,cash[q]*(1-share)];});
+  const queue=tranches.filter(t=>!(dropped&&dropped.has(t.id))&&RAMP_QS(t.energize)>=T0).map((t,i)=>{const c=rampTrancheCapex(rules,t);return{id:t.id,s:RAMP_QS(t.energize),i,g:c[0],sh:c[1],left:c[0]+c[1]};})
+    .sort((a,b)=>a.s-b.s||a.i-b.i);
+  const chipShare={},charge={};queue.forEach(x=>{byTranche[x.id]={};chipShare[x.id]=x.g+x.sh>0?x.g/(x.g+x.sh):1;charge[x.id]=x.g+x.sh;});
+  let head=0;
+  const pay=(amount,record)=>{let g=0,sh=0;
+    while(amount>1e-9&&head<queue.length){const x=queue[head],take=Math.min(amount,x.left),tot=x.g+x.sh,gp=tot>0?take*x.g/tot:0;
+      if(take>1e-9)record(x,take);g+=gp;sh+=take-gp;x.left-=take;amount-=take;if(x.left<=1e-9){x.left=0;head++;}}
+    return{g,sh,unused:amount>1e-9?amount:0};};
+  const unused=pay(((plan.paidAhead&&plan.paidAhead.bn)||0)*1000,(x,take)=>{covered[x.id]=(covered[x.id]||0)+take;}).unused;
+  const lastS=Math.max(T0,...queue.map(x=>x.s),...Object.keys(cash).map(RAMP_QS));
+  for(let s=T0;s<=lastS;s++){
+    const q=RAMP_QL(s),due=queue.reduce((a,x)=>a+(x.s<=s?x.left:0),0),left=queue.reduce((a,x)=>a+x.left,0);
+    const amount=cash[q]!=null?Math.min(Math.max(cash[q],due),left):due;
+    if(amount>1e-9){const p=pay(amount,(x,take)=>{byTranche[x.id][s]=(byTranche[x.id][s]||0)+take;});calendar[q]=[p.g,p.sh];}
+    const early=queue.reduce((a,x)=>a+(x.s>s?x.g+x.sh-x.left:0),0);if(early>1e-9)ahead[q]=early;
+  }
+  return{calendar,byTranche,chipShare,covered,ahead,charge,unused};
 }
 function rampLegacyQuarters(R,sc,from,to){
   const d={...((sc&&sc.d)||{})};
@@ -273,5 +314,5 @@ function rampTrancheAt(R,t,s,market,sc){   // {gpus,revM} of one tranche in quar
   const er=t.ctr*t.rate+(1-t.ctr)*(R.spot[String(yr)]||0)*(R.spotMult[t.gen]||1);
   return{g:t.gpus*f,r:t.gpus*f*er*2190/1e6};
 }
-  return { RAMP_QS, RAMP_QL, RAMP_START, RAMP_END, RAMP_HIST, RAMP_CONS_HARD, rampApplySc, rampCapexCalendar, rampMarketPrice, rampQuarters, rampBacktest, rampTrancheAt };
+  return { RAMP_QS, RAMP_QL, RAMP_START, RAMP_END, RAMP_HIST, RAMP_CONS_HARD, rampApplySc, rampCapexCalendar, rampCashCalendar, rampTrancheCapex, rampMarketPrice, rampQuarters, rampBacktest, rampTrancheAt };
 });

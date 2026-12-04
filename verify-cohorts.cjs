@@ -97,7 +97,10 @@ for(const c of names){
   eq(M.cash.opening,F.CASH0+(F.CASH_R||0),tk+' opening cash',1e-12);
   eq(sum(M.deferred),sum((F.prepay.credits||[]).map(x=>x.amt)),tk+' opening prepayments earned back',1e-9);
   // funding never exceeds cost; every loan is repaid; the run-off ends with no debt
-  for(const x of M.cohorts){const pre=sum(x.prepay.flatMap(p=>p.received)),loan=x.loan?sum(x.loan.draw):0;assert.ok(pre+loan+sum(x.equityIn)<=x.meta.capexBn+1e-9,tk+' '+x.id+' is funded beyond its cost');}
+  for(const x of M.cohorts){const pre=sum(x.prepay.flatMap(p=>p.received)),loan=x.loan?sum(x.loan.draw):0;assert.ok(pre+loan+sum(x.equityIn)<=x.meta.capexBn+1e-9,tk+' '+x.id+' is funded beyond its cost');
+    x.capex.forEach((v,p)=>assert.ok(x.funded[p]+x.dated[p]+(x.loan?x.loan.draw[p]:0)+x.equityIn[p]<=v+1e-9,tk+' '+x.id+' is funded beyond what is paid for it in a quarter'));}
+  assert.ok(!(c.page.capexCash&&c.page.capexQ),tk+' carries both a dated calendar and a cash plan');
+  assert.ok(a.W.scheduledOwed<=a.W.last.owed+1e-9,tk+' the report credits customers more after the horizon than they are owed');checks+=2;
   // new shares follow the page's own policy: the same share of capex, from the same year, at the same price
   // new shares: sold only to hold the cash floor (the run-off's rule), or on the funding section's fixed policy when a scenario asks for it
   const policy=sum(r.grid.map((g,p)=>+g.label.slice(0,4)>=(F.EQ_FROM||2027)?(F.EQ_SHARE||0)*r.T.capex[p]:0)),pol=C.run(C.fromTranches(c,data.researchPricing,{pagePolicy:true}));
@@ -174,15 +177,57 @@ for(const c of names){
   near(ps({pageMargin:true,rentRise:.03}),ps({pageMargin:true}),1e-12,tk+' the flat-margin basis moved with a rent dial');checks+=6;
   // funding as the report funds it: the share count nets shares already paid for; prepayments follow the funding section's base and dated schedule
   {const PP=F.prepay||{},SP=PP.special||{},AL=PP.alreadyReceived||{},fin=K.finance,onGpu=fin.prepayOn==='gpu',TR=c.ramp.tranches;
+   // a cash plan: every megawatt is paid for once and no later than it energises; a guided quarter pays the guide; reported quarters show the reported cash
+   const plan=c.page.capexCash&&!c.page.capexQ?RC.rampCashCalendar(c.page.capexRules,TR,null,c.page.capexCash,T0):null;
+   if(plan){const CC=c.page.capexCash,mwCal=RC.rampCapexCalendar(c.page.capexRules,TR),fwd=sum(Object.keys(mwCal).filter(q=>RC.RAMP_QS(q)>=T0).map(q=>sum(mwCal[q])));
+     assert.ok(CC.paidAhead&&CC.paidAhead.bn>=0&&CC.paidAhead.basis&&CC.paidAhead.source?.length&&CC.basis&&CC.source?.length,tk+' cash plan carries no basis or source');
+     near(plan.unused,0,1e-9,tk+' money paid ahead exceeds the megawatts still to energise');
+     assert.deepStrictEqual(a.CAPQ,plan.calendar,tk+' the report’s calendar is not the cash plan');
+     near(sum(Object.keys(plan.calendar).filter(q=>RC.RAMP_QS(q)>=T0).map(q=>sum(plan.calendar[q]))),fwd-CC.paidAhead.bn*1000,1e-6,tk+' forward cash is not the megawatts still to energise less the money paid ahead');
+     TR.filter(t=>RC.RAMP_QS(t.energize)>=T0).forEach(t=>{const by=plan.byTranche[t.id]||{};
+       near((plan.covered[t.id]||0)+sum(Object.values(by)),plan.charge[t.id],1e-6,tk+' '+t.id+' is not paid for exactly once');
+       assert.ok(Object.keys(by).every(s=>+s<=RC.RAMP_QS(t.energize)),tk+' '+t.id+' is paid for after it energises');});
+     let left=fwd-CC.paidAhead.bn*1000;
+     Object.keys(CC.cash).sort((x,y)=>RC.RAMP_QS(x)-RC.RAMP_QS(y)).forEach(q=>{const got=sum(plan.calendar[q]||[0,0]);
+       if(RC.RAMP_QS(q)<T0)near(got,CC.cash[q],1e-6,tk+' reported spending in '+q);
+       else assert.ok(got>=Math.min(CC.cash[q],left)-1e-6,tk+' guided spending in '+q+' is not paid');});
+     Object.keys(plan.calendar).filter(q=>RC.RAMP_QS(q)>=T0).sort((x,y)=>RC.RAMP_QS(x)-RC.RAMP_QS(y)).forEach(q=>{left-=sum(plan.calendar[q]);});
+     near(left,0,1e-6,tk+' cash plan leaves megawatts unpaid');
+     // each forward quarter recomputed on its own: a guided quarter pays the guide, or what falls due if that is more, and never more than is left; any other quarter pays exactly what falls due
+     {const fw=TR.filter(t=>RC.RAMP_QS(t.energize)>=T0),paidTo={};fw.forEach(t=>{paidTo[t.id]=plan.covered[t.id]||0;});
+      const last=Math.max(T0,...fw.map(t=>RC.RAMP_QS(t.energize)),...Object.keys(CC.cash).map(RC.RAMP_QS));
+      for(let s=T0;s<=last;s++){const q=RC.RAMP_QL(s),due=sum(fw.filter(t=>RC.RAMP_QS(t.energize)<=s).map(t=>plan.charge[t.id]-paidTo[t.id])),open=sum(fw.map(t=>plan.charge[t.id]-paidTo[t.id]));
+        near(sum(plan.calendar[q]||[0,0]),CC.cash[q]!=null?Math.min(Math.max(CC.cash[q],due),open):due,1e-6,tk+' cash paid in '+q+' is not the plan\u2019s rule');
+        fw.forEach(t=>{paidTo[t.id]+=(plan.byTranche[t.id]||{})[s]||0;});}}
+     // the money paid ahead is the stated cash paid on the build less the megawatt charge for megawatts energised before the model date
+     assert.ok(CC.paidAhead.paid>0,tk+' cash plan does not state the cash paid on the build');
+     near(CC.paidAhead.paid*1000-sum(Object.keys(mwCal).filter(q=>RC.RAMP_QS(q)<T0).map(q=>sum(mwCal[q]))),CC.paidAhead.bn*1000,0.05,tk+' money paid ahead is not the cash paid less the megawatts already charged');
+     // tax relief follows the megawatts: the report depreciates each megawatt from the quarter it energises and the run-off's loss pool carries the money paid ahead
+     assert.deepStrictEqual(a.F.depQ,Object.fromEntries(Object.keys(mwCal).filter(q=>RC.RAMP_QS(q)>=T0).map(q=>[q,mwCal[q]])),tk+' depreciation does not follow the megawatts');
+     near(M.tax.nol0,K.tax.nol0+CC.paidAhead.bn,1e-12,tk+' the run-off\u2019s loss pool leaves out the money paid ahead');checks+=4;
+     near(sum(M.cohorts.map(x=>sum(x.capex))),(fwd-CC.paidAhead.bn*1000)/1000,1e-9,tk+' run-off capex is not the cash plan');checks+=8;}
+   else{assert.ok(a.F.depQ===undefined,tk+' depreciation calendar without a cash plan');near(M.tax.nol0,K.tax.nol0,1e-12,tk+' opening loss pool');checks++;}
    eq(M.equity.shares,F.SH0-(F.FWD||0),tk+' opening share count',1e-12);
    let credited=0,got=0;
    r.grid.forEach((g,p)=>{const q=a.CAPQ[g.label]||[0,0],base=(onGpu?q[0]:q[0]+q[1])/1000,fresh=SP[g.label]&&SP[g.label].replaceG&&base>0?Math.max(0,1-SP[g.label].replaceG/base):1;
      const members=TR.filter(t=>RC.RAMP_QS(t.energize)===T0+p),mw=sum(members.map(t=>t.itMW)),pooled=(K.capexPools||[]).some(x=>T0+p>=RC.RAMP_QS(x.from)&&T0+p<=RC.RAMP_QS(x.to));
      const cash=sum(M.cohorts.flatMap(x=>x.prepay.map(y=>y.received[p]||0)));got+=cash;
-     if(!pooled){const formula=mw>0?sum(members.map(t=>t.ctr*fin.prepayRatio*base*fresh*t.itMW/mw)):0;near(cash,Math.max(0,formula-(AL[g.label]||0)),1e-9,tk+' prepayments received in '+g.label+' are not the funding section\u2019s schedule');}
-     near(M.received[p],(SP[g.label]&&SP[g.label].upfront)||0,1e-12,tk+' dated customer receipt in '+g.label);});
+     if(!pooled){const formula=plan?sum(TR.map(t=>t.ctr*fin.prepayRatio*fresh*((plan.byTranche[t.id]||{})[T0+p]||0)/1000*(onGpu&&plan.chipShare[t.id]!=null?plan.chipShare[t.id]:1))):mw>0?sum(members.map(t=>t.ctr*fin.prepayRatio*base*fresh*t.itMW/mw)):0;near(cash,Math.max(0,formula-(AL[g.label]||0)),1e-9,tk+' prepayments received in '+g.label+' are not the funding section\u2019s schedule');}
+     near(M.received[p],(SP[g.label]&&SP[g.label].upfront)||0,1e-12,tk+' dated customer receipt in '+g.label);
+     // a dated receipt that prepays chips paid for in its quarter funds them: no more than the receipt, and no cohort borrows what it covers
+     const funds=sum(M.cohorts.map(x=>x.dated[p])),sp=SP[g.label]||{};
+     if(sp.upfront&&sp.replaceG){assert.ok(funds>0&&funds<=sp.upfront+1e-9,tk+' dated receipt in '+g.label+' does not fund the chips it prepays');
+       M.cohorts.forEach(x=>{if(x.loan)assert.ok(x.loan.draw[p]<=x.capex[p]-x.dated[p]+1e-9,tk+' '+x.id+' borrows against chips a dated receipt has paid for in '+g.label);});
+       // each cohort's share is the receipt split by contracted spend on the chips it replaces, never more than is paid for the cohort
+       const wOf=x=>x.meta.ctr*(onGpu?x.capex[p]*(plan&&plan.chipShare[x.id]!=null?plan.chipShare[x.id]:q[1]>0?q[0]/(q[0]+q[1]):1):x.capex[p])*(1-fresh),W=sum(M.cohorts.map(wOf));
+       M.cohorts.forEach(x=>near(x.dated[p],W>0?Math.min(x.capex[p],sp.upfront*wOf(x)/W):0,1e-9,tk+' '+x.id+' share of the dated receipt in '+g.label));}
+     else near(funds,0,1e-12,tk+' a receipt funds chips in '+g.label+' with no dated receipt');
+     // customer cash arrives once: what the cohorts receive on the formula plus the dated receipt, and nothing else
+     near(r.T.prepayIn[p],cash+M.received[p],1e-9,tk+' customer cash in '+g.label+' is not the formula receipts plus the dated receipt');});
    M.cohorts.forEach(x=>x.prepay.forEach(y=>{credited+=y.credited!=null?y.credited:sum(y.received);}));
-   near(credited,got+sum(Object.entries(AL).filter(([q])=>RC.RAMP_QS(q)>=T0).map(([,v])=>v)),1e-9,tk+' prepayments earned back are not what was received plus what was already held');checks+=3;
+   near(credited,got+sum(Object.entries(AL).filter(([q])=>RC.RAMP_QS(q)>=T0).map(([,v])=>v)),1e-9,tk+' prepayments earned back are not what was received plus what was already held');
+   // nothing is earned back that was never owed: the opening balance and every receipt cover the fixed schedule and the cohorts' credits
+   assert.ok((F.prepay.openingOwed||0)+got+sum(M.received)-sum(M.deferred)-credited>=-1e-9,tk+' customers are credited more than they paid');checks+=5;
    // a group's own loan: its rate and tenor, and where it states a committed amount, that amount and no more
    for(const g of K.groups.filter(g=>g.loan)){const ms=M.cohorts.filter(x=>x.group===g.id&&x.loan);
      assert.ok(ms.length>0&&ms.every(x=>(g.loan.rate==null||Math.abs(x.loan.rate-g.loan.rate)<1e-12)&&(g.loan.tenor==null||x.loan.tenor===g.loan.tenor)),tk+' group '+g.id+' loans do not carry the group\u2019s terms');
@@ -207,7 +252,7 @@ for(const c of names){
      const none=C.run(C.fromTranches(c,data.researchPricing,{stakesMult:0}));assert.ok(none.other===0&&none.ps<r.ps,tk+' leaving the stakes out does not lower the value');checks+=3;}
    else assert.ok(!r.other&&!K.nonCore,tk+' counts stakes the funding section does not');
    // lenders never advance more than their stated share of chips and of halls
-   M.cohorts.filter(x=>x.loan&&!(K.groups.find(g=>g.id===x.group).loan||{}).drawBn).forEach(x=>x.loan.draw.forEach((v,p)=>{const q=a.CAPQ[r.grid[p].label]||[0,0],cx=x.capex[p],gpu=q[1]>0?cx*q[0]/(q[0]+q[1]):cx,shell=fin.advanceShell!=null?fin.advanceShell:fin.advance;
+   M.cohorts.filter(x=>x.loan&&!(K.groups.find(g=>g.id===x.group).loan||{}).drawBn).forEach(x=>x.loan.draw.forEach((v,p)=>{const q=a.CAPQ[r.grid[p].label]||[0,0],cx=x.capex[p],gpu=plan&&plan.chipShare[x.id]!=null?cx*plan.chipShare[x.id]:q[1]>0?cx*q[0]/(q[0]+q[1]):cx,shell=fin.advanceShell!=null?fin.advanceShell:fin.advance;
      assert.ok(v<=(fin.advance*gpu+shell*(cx-gpu))*x.meta.ctr+fin.spotAdvance*cx*(1-x.meta.ctr)+1e-9,tk+' '+x.id+' borrows beyond the advance in '+r.grid[p].label);}));checks++;
    if(sum(M.cohorts.map(x=>x.meta.hallBn))>0){assert.ok(ps({hallValue:1})>r.ps,tk+' halls that keep their value do not raise the run-off');checks++;}
    // the grid reaches every maturity even when chips stop at the end of their first contract

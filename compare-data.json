@@ -15,7 +15,7 @@
       "v": {
         "IREN": "Owner-operator: nine freehold sites, 5.6 GW announced on owned land and substations (Childress, Sweetwater, Kiowa, BC, Spain, Australia), 2.3 GW of it with substations energised; over 5 GW of executed grid agreements; Sweetwater’s 2 GW conditionally base-load in ERCOT’s first large-load batch (8 Sep 2026).",
         "CRWV": "Tenant: every data centre is leased. 4.6 GW contracted and 1.7 GW active at 30 Sep 2026, more than 1.3 GW of the contracted power outside the US; landlords include Core Scientific (590 MW), Applied Digital (400 MW) and Galaxy (525 MW); more than 1.5 GW of powered land, options and LOIs sits behind the contracted book.",
-        "NBIS": "Hybrid: 5 GW contracted guided for end-2026, more than 75% on owned campuses (Finland, Missouri 1.2 GW, Pennsylvania 1.2 GW, Alabama); build-to-suit for Microsoft in New Jersey; a partner model added in Q2-26."
+        "NBIS": "Hybrid: 5 GW contracted guided for end-2026, more than 75% on owned campuses (Finland, Missouri 1.1 GW, Pennsylvania 1.2 GW, Alabama); build-to-suit for Microsoft in New Jersey; a partner model added in Q2-26."
       },
       "trend": "structural — edges converging: CoreWeave self-builds from H2-26, Nebius adds a partner model; IREN stays pure owner"
     },
@@ -45,7 +45,7 @@
       "v": {
         "IREN": "$29m on the Nov-25 Dell order (orders carry cost-increase adjustment rights), +15–20% on 2027 orders (~$34m), Rubin ~$40m.",
         "CRWV": "~$30m derived (FY25 management capex ÷ MW added); $25m H1-26; $37m implied by the 2026 guide.",
-        "NBIS": "~$30m (GPUs are ~80% of capex; 2026 guide $20–25bn on ~700 MW added)."
+        "NBIS": "~$30m (GPUs are ~80% of capex; derived from the earlier 2026 guide of $20–25bn on ~700 MW added; the guide is now ~$27bn for 2026 and $40–45bn for 2027)."
       },
       "trend": "converging — the same silicon from the same vendors; Rubin ASP ~2× GB300 at ~3 kW per GPU"
     },
@@ -75,7 +75,7 @@
       "v": {
         "IREN": "Multi-year reserved capacity (no take-or-pay wording); backlog $20.3bn across 15 customers at 30 Sep 2026; recent prepayments 45–55% of GPU capex, and 90% of the GPU cost on the latest five-year contract; Microsoft 20% of contract value, credited after month 24; deferred revenue $2.5bn.",
         "CRWV": "98% of revenue take-or-pay; prepayments 15–25% of contract value, credited in the final months; deferred revenue $10.0bn at 30 Sep 2026, with ~$9bn of prepayments and deposits expected within three months of 10 Nov; expansion options granted (Meta exercised Mar-26); NVIDIA buys unsold capacity ($6.3bn to 2032).",
-        "NBIS": "Microsoft and Meta take-or-pay; ~70% of Q2-26 deals prepaid 50–60% of capex; Microsoft 40% of contract value; Meta backstops $15bn of unsold capacity."
+        "NBIS": "Microsoft and Meta take-or-pay; ~70% of Q2-26 deals prepaid 50–60% of capex; Microsoft 40% of contract value; Meta backstops $15bn of unsold capacity; the company expects about $10bn of prepayments committed for 2026 and $17–20bn in 2027."
       },
       "trend": "converging — take-or-pay is the norm; prepayment size follows the counterparty, not the company: hyperscalers 20–40% of contract value, AI-natives 45–60% of capex"
     },
@@ -121,7 +121,7 @@
     },
     {
       "f": "Corporate debt and converts",
-      "src": "Q1 FY27 10-Q · Q3-26 release, 8-K 22 Sep 2026 · 6-Ks to 17 Oct 2026",
+      "src": "Q1 FY27 10-Q · Q3-26 release, 8-K 22 Sep 2026 · 6-Ks to 22 Oct 2026",
       "v": {
         "IREN": "Debt $10.4bn at 30 Sep 2026 pro forma October, $6.75bn of it converts in six series at 0–3.5%; no straight bonds.",
         "CRWV": "Debt $46.9bn at 30 Sep 2026 (recourse $41.6bn, non-recourse $5.3bn), up $11bn in the quarter; senior notes at 9.0–9.75%; converts $10.8bn in three series at 1.75–2.875%, the newest $4.2bn of 2.875% notes due 2033 (conversion $97.85); OEM financing.",
@@ -135,7 +135,7 @@
       "v": {
         "IREN": "$6bn ATM with $2.3bn left: 29.6m shares sold since 30 June, 17.4m of them in October at ~$36. The model issues new equity at $19.73, the 10 Nov 2026 close.",
         "CRWV": "IPO $1.4bn at $40; NVIDIA $2bn at $87.20; Jane Street $1bn at $109; a 35m-share ATM open since mid-October. The model issues new equity at $48.73, the 10 Nov 2026 close.",
-        "NBIS": "$700m at $21; $1.15bn at $92.50; NVIDIA $2bn warrant; ATM $2.8bn at $223.60. The model issues new equity at $134.00, the 10 Nov 2026 close."
+        "NBIS": "$700m at $21; $1.15bn at $92.50; NVIDIA $2bn warrant; ATM $3.9bn at $225.10. The model issues new equity at $134.00, the 10 Nov 2026 close."
       },
       "trend": "converging — all three now run an ATM, and NVIDIA holds equity, warrants or investment rights in all three; each model issues new equity at the 10 Nov 2026 close, well below this year’s placements"
     },
@@ -165,7 +165,7 @@
       "v": {
         "IREN": "~93 MW IT earning at 30 Sep 2026; 5.6 GW announced, 2.3 GW with substations energised; 3.0 GW energised by 2030.",
         "CRWV": "1.7 GW active at 30 Sep 2026, more than 1.85 GW guided for year-end; 4.6 GW contracted; 7.0 GW by 2030.",
-        "NBIS": "~170 MW active at end-2025; 5 GW of contracted power guided for end-2026; 4.4 GW energised by 2030 on the later site dates the page follows."
+        "NBIS": "~170 MW active at end-2025; 5 GW of contracted power guided for end-2026; 1.37 GW energised by end-2027 (1.64 GW gross) on the company’s 12 November guide and 4.4 GW by 2030."
       },
       "trend": "structural — who controls the megawatt"
     },
@@ -201,7 +201,7 @@
     ]
   },
   "footer": {
-    "sources": "The three research pages and their research packs (IREN Q1 FY27 10-Q, deck and 5 Nov 2026 call, and the FY26 10-K; CoreWeave Q3-26 results release of 10 Nov 2026, the 8-Ks of 17 and 22 Sep 2026, Q2-26 10-Q, FY25 10-K, 424B4 and the Q1-25 to Q2-26 transcripts; Nebius FY25 20-F, Q2-26 and Q3-26 6-Ks, the 6-Ks to 17 Oct 2026 and the shareholder letters), lessor filings (Core Scientific, Applied Digital, Galaxy), SemiAnalysis public posts, index and “Neoclouds 3Q2026 Update”; the three-way convergence research round of 8 Sep 2026 (five strands, adversarially verified, filed at ~/Research/convergence-2026-09-08.json); the CoreWeave parity round of 10 Sep 2026 (four strands, two adversaries each, filed at ~/Research/CRWV/parity-2026-09-10.json).",
+    "sources": "The three research pages and their research packs (IREN Q1 FY27 10-Q, deck and 5 Nov 2026 call, and the FY26 10-K; CoreWeave Q3-26 results release of 10 Nov 2026, the 8-Ks of 17 and 22 Sep 2026, Q2-26 10-Q, FY25 10-K, 424B4 and the Q1-25 to Q2-26 transcripts; Nebius FY25 20-F, Q2-26 and Q3-26 6-Ks, the 6-Ks to 22 Oct 2026 and the shareholder letters), lessor filings (Core Scientific, Applied Digital, Galaxy), SemiAnalysis public posts, index and “Neoclouds 3Q2026 Update”; the three-way convergence research round of 8 Sep 2026 (five strands, adversarially verified, filed at ~/Research/convergence-2026-09-08.json); the CoreWeave parity round of 10 Sep 2026 (four strands, two adversaries each, filed at ~/Research/CRWV/parity-2026-09-10.json).",
     "model": "Recomputed from the same shared cohort, pricing and financing calculations as the company reports. IREN, CoreWeave and Nebius are on 30 Sep 2026 balance sheets; every reference price is the 10 Nov 2026 close."
   },
   "mwBasis": {

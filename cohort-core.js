@@ -195,12 +195,16 @@
 
   /* the page's own capex calendar, never a second forecast: its dated calendar (page.capexQ) or, where it has none, the calendar its
      capex rules give, built by the same function the report uses */
-  const calendar = c => c.page.capexQ || (c.page.capexRules ? RC.rampCapexCalendar(c.page.capexRules, c.ramp.tranches) : {});
+  /* a record with a cash plan (page.capexCash) pays for megawatts in delivery order from the money already paid ahead and the guided
+     spending — the report's own function, so the calendar and each tranche's share of it are the report's */
+  const cashPlan = c => c.page.capexCash && !c.page.capexQ ? RC.rampCashCalendar(c.page.capexRules, c.ramp.tranches, null, c.page.capexCash, RC.RAMP_QS(c.page.finance.T0)) : null;
+  const calendar = c => { const plan = cashPlan(c); return plan ? plan.calendar : c.page.capexQ || (c.page.capexRules ? RC.rampCapexCalendar(c.page.capexRules, c.ramp.tranches) : {}); };
   /* cash capex by tranche. A quarter's capex belongs to the tranches energising that quarter; inside a stated pool the total is shared
      by IT MW and paid in delivery order. */
   function capexByTranche(c, T0, last) {
-    const QS = RC.RAMP_QS, CAPQ = calendar(c), K = c.page.cohorts, TR = c.ramp.tranches, out = {};
+    const QS = RC.RAMP_QS, CAPQ = calendar(c), K = c.page.cohorts, TR = c.ramp.tranches, out = {}, plan = cashPlan(c);
     TR.forEach(t => { out[t.id] = {}; });
+    if (plan) { TR.forEach(t => Object.entries(plan.byTranche[t.id] || {}).forEach(([s, v]) => { if (+s >= T0 && +s <= last) out[t.id][s] = v / 1000; })); return out; }
     const pooled = new Set();
     for (const pool of K.capexPools || []) {
       const a = Math.max(T0, QS(pool.from)), b = QS(pool.to), members = TR.filter(t => QS(t.energize) >= a && QS(t.energize) <= b).sort((x, y) => QS(x.energize) - QS(y.energize));
@@ -274,15 +278,21 @@
        prepaid already draws no formula prepayment (special.replaceG); money it marks as received before the model date funds its quarter's
        cohorts and is earned back, but is not new cash (alreadyReceived); a dated receipt the opening schedule earns back arrives when
        stated (special.upfront). */
-    const PP = F.prepay || {}, special = PP.special || {}, already = PP.alreadyReceived || {}, CAPQ = calendar(c), onGpu = fin.prepayOn === 'gpu';
+    const PP = F.prepay || {}, special = PP.special || {}, already = PP.alreadyReceived || {}, CAPQ = calendar(c), onGpu = fin.prepayOn === 'gpu', plan = cashPlan(c);
     const paid = rows.map(r => {
       const cx = Z(); Object.entries(capex[r.t.id] || {}).forEach(([s, v]) => { cx[P(+s)] = v; });
-      const gpu = cx.map((v, p) => { const q = CAPQ[grid[p].label] || [0, 0]; return q[1] > 0 ? v * q[0] / (q[0] + q[1]) : v; });
+      /* under a cash plan a quarter's money pays for tranches of different kinds, so each keeps its own split of chips and hall */
+      const own = plan && plan.chipShare[r.t.id] != null ? plan.chipShare[r.t.id] : null;
+      const gpu = cx.map((v, p) => { if (own != null) return v * own; const q = CAPQ[grid[p].label] || [0, 0]; return q[1] > 0 ? v * q[0] / (q[0] + q[1]) : v; });
       const fresh = cx.map((v, p) => { const q = CAPQ[grid[p].label] || [0, 0], sp = special[grid[p].label] || {}, base = (onGpu ? q[0] : q[0] + q[1]) / 1000; return sp.replaceG && base > 0 ? Math.max(0, 1 - sp.replaceG / base) : 1; });
       return { cx, gpu, fresh, on: cx.map((v, p) => (onGpu ? gpu[p] : v) * fresh[p]) };
     });
     const weight = Z(), groupCapex = {};
     rows.forEach((r, i) => { paid[i].on.forEach((v, p) => { weight[p] += r.ctr * v; }); groupCapex[r.g.id] = (groupCapex[r.g.id] || 0) + sum(paid[i].cx); });
+    /* a dated receipt that is the prepayment on chips paid for in its quarter (special.upfront beside replaceG) funds those chips: it is
+       shared by contracted spend on them and the loan fills only what it leaves. The cash itself arrives once, with the dated receipts. */
+    const replaced = rows.map((r, i) => paid[i].cx.map((v, p) => (onGpu ? paid[i].gpu[p] : v) * (1 - paid[i].fresh[p]))), datedWeight = Z();
+    rows.forEach((r, i) => replaced[i].forEach((v, p) => { datedWeight[p] += r.ctr * v; }));
     const credit =F.prepay && F.prepay.creditTiming || { mode: 'final-quarters', quarters: 4 };
     const window = (start, end) => { const first = credit.mode === 'final-quarters' ? Math.max(start, end - credit.quarters) : credit.mode === 'after-quarters' ? Math.min(end - 1, start + credit.quarters) : start;
       return [first, credit.mode === 'first-quarters' ? Math.min(end, first + credit.quarters) : end]; };
@@ -336,15 +346,16 @@
         if (r.ns > 0) { const [a, b] = window(r.newStart, r.newEnd); prepay.push(Object.assign({ received: got.map(v => v * r.ns / w), from: QY(a), to: QY(b) }, owe != null ? { credited: owe * r.ns / w } : {})); }
       }
       const equityIn = cx.map((v, p) => yearOf(T0 + p) >= eqFrom ? eqShare * v : 0);
+      const dated = cx.map((v, p) => { const sp = special[grid[p].label] || {}; return sp.upfront && sp.replaceG && datedWeight[p] > 0 ? Math.min(v, sp.upfront * r.ctr * replaced[i][p] / datedWeight[p]) : 0; });
       /* the loan fills what prepayments leave, up to the lenders' advance; a group may carry its own terms (group.loan), and where it states
          a committed amount still to draw (drawBn) that amount is drawn with the group's spend in place of the advance */
       const gl = r.g.loan || {}, lend = (v, p) => fin.advanceShell != null ? (advance * gpu[p] + fin.advanceShell * (v - gpu[p])) * r.ctr + spotAdvance * v * (1 - r.ctr) : advance * v * r.ctr + spotAdvance * v * (1 - r.ctr);
-      const draw = cx.map((v, p) => Math.max(0, Math.min(gl.drawBn != null ? (groupCapex[r.g.id] > 0 ? gl.drawBn * v / groupCapex[r.g.id] : 0) : lend(v, p), v - funded[p] - equityIn[p])));
+      const draw = cx.map((v, p) => Math.max(0, Math.min(gl.drawBn != null ? (groupCapex[r.g.id] > 0 ? gl.drawBn * v / groupCapex[r.g.id] : 0) : lend(v, p), v - funded[p] - dated[p] - equityIn[p])));
       const loan = total > 0 ? { draw, rate: gl.rate != null ? gl.rate + rateAdd : loanRate, start: QY(r.rs), tenor: gl.tenor != null ? gl.tenor : loanTenor, balloon: gl.balloon != null ? gl.balloon : d.loanBalloon != null ? d.loanBalloon : (fin.loanBalloon || 0) } : null;
       const resid = d.residualPct != null ? d.residualPct : (K.residualPct || 0), chipLeft = resid > 0 ? resid * t.itMW * (K.costPerMW[t.gen] != null ? K.costPerMW[t.gen] : K.costPerMW.default) / 1000 : 0;
       /* halls outlast chips: hallValue is the share of a hall's remaining straight-line value, on the funding section's shell life, recovered when its chips retire */
       const hallKeep = d.hallValue != null ? d.hallValue : (K.hallValue || 0), hallLeft = hallKeep > 0 ? hallKeep * (total - sum(gpu)) * Math.max(0, 1 - (r.retire - r.en) / 4 / (F.SHELL_LIFE || 25)) : 0;
-      return { id: t.id, group: r.g.id, name: t.n, active: !r.dropped, strips, rent, capex: cx, prepay, loan, equityIn,
+      return { id: t.id, group: r.g.id, name: t.n, active: !r.dropped, strips, rent, capex: cx, prepay, funded, dated, loan, equityIn,
         residual: chipLeft + hallLeft > 0 ? { amount: chipLeft + hallLeft, at: QY(r.retire) } : null,
         meta: { itMW: t.itMW, gen: t.gen, rentKWmo: rentK, rs: r.rs, en: r.en, end: r.end, newEnd: r.newEnd, retire: r.retire, ss: r.ss, ns: r.ns, ctr: r.ctr, r0, rNew, market0, capexBn: total, hallBn: total - sum(gpu), prepayBn: sum(funded), loanBn: sum(draw), equityBn: sum(equityIn) } };
     });
@@ -366,7 +377,8 @@
     return { grid, valuationDate: decimalDate(pg.asOf), W: d.W != null ? d.W : F.W, cohorts,
       opexShare: pageCosts ? 1 - F.M : d.opexShare != null ? d.opexShare : costs.opexShare, receivables: { share: K.receivables.share, opening: K.receivables.opening },
       deferred, received, scaleDeferred: false, jv: [], debt, other: F.NONCORE ? { amount: stakes, name: K.nonCore.name } : null, corporate: { rate: d.corporateRate != null ? d.corporateRate : fin.corporateRate },
-      tax: { rate: F.TAX, nol0: K.tax.nol0, expensing: K.tax.expensing != null ? K.tax.expensing : 1 },
+      /* money paid ahead of the model date for megawatts still to energise has not been deducted yet: it joins the opening loss pool */
+      tax: { rate: F.TAX, nol0: K.tax.nol0 + (plan && pg.capexCash.paidAhead ? pg.capexCash.paidAhead.bn || 0 : 0), expensing: K.tax.expensing != null ? K.tax.expensing : 1 },
       cash: { opening: F.CASH0 + (F.CASH_R || 0), min: F.MINCASH, guided: [] },
       /* shares already paid for under prepaid forwards come back and leave the count, as on the page */
       equity: { shares: F.SH0 - (F.FWD || 0), issuePrice: eqPx, issueAt, shortfall: d.shortfall || (onNeed ? 'shares' : 'borrow'), convertRule: 'model', basis: K.basis === 'ev' ? 'ev' : 'cash', floor: false }, T0 };

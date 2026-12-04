@@ -40,9 +40,15 @@ function assemble(c, market, scenario) {
   /* site phasing: an override in page.gantt, else one row per campus from the tranches */
   const gantt = pg.gantt || (() => { const by = {}; R.tranches.forEach(t => { (by[t.campus] = by[t.campus] || []).push([t.n, t.itMW, t.energize, t.rev, t.rampQtrs, (t.contract?.signedShare ?? t.signed ?? 0) > 0 ? 1 : 0]); });
     return Object.entries(by).map(([campus, rows]) => [campus, R.tranches.filter(t => t.campus === campus).reduce((a, t) => a + t.grossMW, 0), rows, null]); })();
-  /* capex by energisation quarter: an override in page.capexQ (verified numbers), else rules per generation and build type */
+  /* capex by energisation quarter: an override in page.capexQ (verified numbers), else rules per generation and build type; where the
+     record carries a cash plan (page.capexCash: money already paid ahead of service and the company's guided spending) the rules'
+     calendar is restated to the quarter the money is paid — ramp-core.js rampCashCalendar, the one function the run-off reads too */
   const dropped = delta.dropUnsigned ? new Set(R.tranches.filter(t => !(t.signed > 0)).map(t => t.id)) : null;   // signed-book-only scenario: no capex for tranches that contribute no capacity
-  const CAPQ = (delta.dropUnsigned && pg.capexQSigned) || pg.capexQ || RC.rampCapexCalendar(pg.capexRules, R.tranches, dropped);
+  const cashPlan = pg.capexCash && !pg.capexQ ? RC.rampCashCalendar(pg.capexRules, R.tranches, dropped, pg.capexCash, T0) : null;
+  const CAPQ = cashPlan ? cashPlan.calendar : (delta.dropUnsigned && pg.capexQSigned) || pg.capexQ || RC.rampCapexCalendar(pg.capexRules, R.tranches, dropped);
+  /* tax relief follows the megawatts: under a cash plan equipment is depreciated from the quarter its megawatts energise, whenever it was
+     paid for — the money paid ahead of the model date included */
+  if (cashPlan) { const mwCal = RC.rampCapexCalendar(pg.capexRules, R.tranches, dropped); F.depQ = Object.fromEntries(Object.keys(mwCal).filter(q => QS(q) >= T0).map(q => [q, mwCal[q].slice()])); }
   const rr = L[L.length - 1][7] * 4 / 1000, year = L[L.length - 1][0].slice(0, 4);
   // Purchases remain on the committed capex calendar when delivery slips. Modeled customer
   // credits follow service and term; fixed opening-balance/disclosed credit schedules are preserved.
@@ -52,14 +58,16 @@ function assemble(c, market, scenario) {
     Object.keys(CAPQ).filter(q=>QS(q)>=T0).forEach(q=>{
       const slices=[];
       R.tranches.forEach((original,i)=>{
-        if(original.energize!==q)return;
-        const t=TR[i],start=QS(t.rev),signed=delta.legacyBookAllocation&&original.contract?.allocationBasis==='unmapped-future' ? original.signed : original.contract?.signedShare??original.signed??0;
+        /* the tranches a quarter's spending belongs to: those energising in it, or under a cash plan those it pays for, by the money paid */
+        const paidHere=cashPlan?((cashPlan.byTranche[original.id]||{})[QS(q)]||0):0;
+        if(cashPlan?!(paidHere>0):original.energize!==q)return;
+        const t=TR[i],mwBase=cashPlan?paidHere:t.itMW,start=QS(t.rev),signed=delta.legacyBookAllocation&&original.contract?.allocationBasis==='unmapped-future' ? original.signed : original.contract?.signedShare??original.signed??0;
         const end=QS(original.contract.endQ)+(original.contract.expiryBasis==='disclosed'?0:start-QS(original.rev));
         const freshStart=Math.max(start,QS(R.pricing.effectiveQ||market.effectiveQ));
         // Microsoft replacement capex is covered by the retained explicit IREN special schedules.
         if(!(pp.special?.[q]?.replaceG && /Microsoft/.test(t.n))) {
-          if(signed>0)slices.push({weight:t.itMW*signed,start,end});
-          if(t.ctr>signed)slices.push({weight:t.itMW*(t.ctr-signed),start:freshStart,end:freshStart+4*(delta.newTermYears??original.newBusiness.termYears)});
+          if(signed>0)slices.push({weight:mwBase*signed,start,end});
+          if(t.ctr>signed)slices.push({weight:mwBase*(t.ctr-signed),start:freshStart,end:freshStart+4*(delta.newTermYears??original.newBusiness.termYears)});
         }
       });
       const total=slices.reduce((a,x)=>a+x.weight,0);
