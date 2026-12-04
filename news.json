@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-03",
+ "asOf": "2026-12-04",
  "windowDays": 120,
  "sources": [
   {
@@ -9,6 +9,63 @@
   }
  ],
  "items": [
+  {
+   "id": "PZB4SHhThnk",
+   "src": "mcnallie-money",
+   "d": "2026-12-03",
+   "title": "Anthropic Issues AI Warning | Latest IREN, GLXY, BTBT, BTDR, GRDX, WYFI, ABTC & SLNH Stock News",
+   "headline": "Anthropic Issues AI Warning",
+   "url": "https://www.youtube.com/watch?v=PZB4SHhThnk",
+   "kind": "news",
+   "minutes": 42,
+   "tickers": [
+    "IREN",
+    "GLXY",
+    "BTBT",
+    "BTDR",
+    "ABTC",
+    "SLNH",
+    "CORZ",
+    "CRWV",
+    "APLD",
+    "NBIS",
+    "HUT",
+    "RIOT",
+    "WULF",
+    "MARA",
+    "CLSK"
+   ],
+   "main": [
+    "IREN",
+    "GLXY",
+    "BTBT",
+    "BTDR",
+    "ABTC",
+    "SLNH"
+   ],
+   "summary": null,
+   "brief": null,
+   "facts": [],
+   "view": null,
+   "verify": [],
+   "signal": [
+    {
+     "tk": "BTDR",
+     "claim": "Bitdeer founder Jihan Wu is urging the crypto industry to transition to quantum-resistant cryptographic systems within the next 18 months.",
+     "by": "executive",
+     "tag": "notable",
+     "t": null
+    },
+    {
+     "tk": "ABTC",
+     "claim": "ABTC director Justin Mateen purchased 675,000 shares on the open market at $5.98 per share on December 2, 2026.",
+     "by": "host",
+     "tag": "notable",
+     "t": null
+    }
+   ],
+   "sponsored": []
+  },
   {
    "id": "oCZaaKlxs5A",
    "src": "mcnallie-money",
@@ -6462,137 +6519,6 @@
      "by": "executive",
      "tag": "call",
      "t": 810
-    }
-   ],
-   "sponsored": []
-  },
-  {
-   "id": "FHLZ493Y3iQ",
-   "src": "mcnallie-money",
-   "d": "2026-08-05",
-   "title": "Top Quantum & AI Stocks to Watch | Aegis Critical Energy Defence | Battery Energy Storage | QESS",
-   "headline": "Top Quantum & AI Stocks to Watch",
-   "url": "https://www.youtube.com/watch?v=FHLZ493Y3iQ",
-   "kind": "news",
-   "minutes": 13,
-   "tickers": [],
-   "main": [],
-   "summary": "1. The video discusses Aegis Critical Energy Defense Corp (QESS), a company providing energy storage solutions for data centers and other industries, highlighting its recent U.S. certification of the PowerFlex 261Q battery system and deployment with a Fortune 500 client.\n\n2. Key facts:\n   - QESS: Completed U.S. certification for PowerFlex 261Q battery energy storage system (BESS)\n     * Deployed three legacy systems in Indiana via partner GG Ventures\n     * System designed for mission-critical environments including AI data centers\n     * CEO states certification is a turning point with full documentation for utilities/industrial operators\n   - Malahat Energy Systems: 450 MW under management for remote microgrids\n   - Hyper-C Systems Corp: Developing small modular reactors (SMRs) and very small modular reactors (VSMRs)\n   - Cordelia Bass Inc.: Submitted 90 MWh Ontario project to IESO L2 procurement stage\n\n3. Host's view:\n   - The host is positive on QESS, calling it a \"very interesting company\" at the intersection of high-growth industries like HPC, AI and quantum computing\n   - No specific price targets or valuations given\n   - Sounds confident in the company's prospects due to recent milestones\n\n4. Worth checking:\n   - Verify the 450 MW under management figure for Malahat Energy Systems\n   - Confirm details of the Fortune 500 client deployment in Indiana\n   - Check specifics of the 90 MWh Ontario project submission by Cordelia Bass Inc.\n   - Look into the nature and terms of QESS's partnership with Quantum Computing Inc. (QNC)",
-   "brief": "Aegis Critical Energy Defense Corp (QESS), a company providing energy storage solutions for data centers and other industries, highlighting its recent U.S. certification of the PowerFlex 261Q battery system and deployment with a Fortune 500 client.",
-   "facts": [
-    "QESS: Completed U.S. certification for PowerFlex 261Q battery energy storage system (BESS)",
-    "Deployed three legacy systems in Indiana via partner GG Ventures",
-    "System designed for mission-critical environments including AI data centers",
-    "CEO states certification is a turning point with full documentation for utilities/industrial operators",
-    "Malahat Energy Systems: 450 MW under management for remote microgrids",
-    "Hyper-C Systems Corp: Developing small modular reactors (SMRs) and very small modular reactors (VSMRs)",
-    "Cordelia Bass Inc.: Submitted 90 MWh Ontario project to IESO L2 procurement stage"
-   ],
-   "view": "The host is positive on QESS, calling it a \"very interesting company\" at the intersection of high-growth industries like HPC, AI and quantum computing No specific price targets or valuations given Sounds confident in the company's prospects due to recent milestones",
-   "verify": [
-    "Verify the 450 MW under management figure for Malahat Energy Systems",
-    "Confirm details of the Fortune 500 client deployment in Indiana",
-    "Check specifics of the 90 MWh Ontario project submission by Cordelia Bass Inc.",
-    "Look into the nature and terms of QESS's partnership with Quantum Computing Inc. (QNC)"
-   ],
-   "signal": [],
-   "sponsored": []
-  },
-  {
-   "id": "pofpzuAv6rQ",
-   "src": "mcnallie-money",
-   "d": "2026-08-05",
-   "title": "Hut 8 Q2 Earnings Q&A | Asher Genoot CEO Interview | Latest AI Stock News Today | Hut 8",
-   "headline": "Hut 8 Q2 Earnings Q&A — Asher Genoot CEO Interview",
-   "url": "https://www.youtube.com/watch?v=pofpzuAv6rQ",
-   "kind": "interview",
-   "minutes": 13,
-   "tickers": [
-    "HUT"
-   ],
-   "main": [
-    "HUT"
-   ],
-   "summary": "1. The video is an interview with Hut 8 CEO Asher Genoot discussing Q2 earnings results, recent data center lease deals, the Texas moratorium on new data centers, and the company's strategy for scaling its AI infrastructure platform.\n\n2. Key facts by company:\n   - HUT: Signed three data center leases totaling ~$27B in contracted revenue and ~1 GW of IT capacity; raised $7.5B via project-level financing with no parent recourse debt; operates 700 MW Bitcoin mining capacity.\n   \n3. Host's view: The host (Anthony McNally) is very supportive of Hut 8, calling the Q2 results \"phenomenal\" and saying they've \"blown the market apart.\" He expresses confidence in management's ability to scale the AI infrastructure platform.\n\n4. Worth checking: Verify the $27B contracted revenue figure across three leases and ~1 GW IT capacity in SEC filings; confirm the $7.5B project-level financing raised with no recourse to the parent company; check if Hut 8 still operates 700 MW of Bitcoin mining capacity as stated.",
-   "brief": "The video is an interview with Hut 8 CEO Asher Genoot discussing Q2 earnings results, recent data center lease deals, the Texas moratorium on new data centers, and the company's strategy for scaling its AI infrastructure platform.",
-   "facts": [
-    "HUT: Signed three data center leases totaling ~$27B in contracted revenue and ~1 GW of IT capacity; raised $7.5B via project-level financing with no parent recourse debt; operates 700 MW Bitcoin mining capacity."
-   ],
-   "view": "The host (Anthony McNally) is very supportive of Hut 8, calling the Q2 results \"phenomenal\" and saying they've \"blown the market apart.\" He expresses confidence in management's ability to scale the AI infrastructure platform.",
-   "verify": [
-    "Verify the $27B contracted revenue figure across three leases and ~1 GW IT capacity in SEC filings; confirm the $7.5B project-level financing raised with no recourse to the parent company; check if Hut 8 still operates 700 MW of Bitcoin mining capacity as stated."
-   ],
-   "signal": [
-    {
-     "tk": "HUT",
-     "claim": "Hut 8's recent data center leases follow a repeatable structure with identical lease rates, escalation, and terms.",
-     "by": "executive",
-     "tag": "notable",
-     "t": 323
-    }
-   ],
-   "sponsored": []
-  },
-  {
-   "id": "zrDqDR8eKMA",
-   "src": "mcnallie-money",
-   "d": "2026-08-05",
-   "title": "WULF & GLXY Earnings | RIOT Delays Earnings | Latest IREN & CIFR CEO Comments | Top CLSK News",
-   "headline": "WULF & GLXY Earnings — RIOT Delays Earnings",
-   "url": "https://www.youtube.com/watch?v=zrDqDR8eKMA",
-   "kind": "news",
-   "minutes": 41,
-   "tickers": [
-    "WULF",
-    "GLXY",
-    "CLSK",
-    "IREN",
-    "CIFR",
-    "RIOT",
-    "MARA",
-    "BTDR",
-    "HUT",
-    "SLNH",
-    "BTBT",
-    "HIVE",
-    "CRWV",
-    "NBIS",
-    "ABTC",
-    "CORZ"
-   ],
-   "main": [
-    "WULF",
-    "GLXY",
-    "CLSK",
-    "IREN",
-    "CIFR"
-   ],
-   "summary": "1. The video covers recent earnings reports from Galaxy (GLXY) and TeraWulf (WULF), discusses Riot's delayed Q2 results, provides updates on CleanSpark's July production numbers, and highlights CEO comments from IronNet (IREN) and Cipher Mining (CIFR).\n\n2. Key facts by company:\n   - AMD: Reported $6.7B data center revenue in Q2 2026 (+107% YoY), with net income of $2.3B ($1.66/share, +163% YoY). Q3 guidance is for $13B total revenue.\n   - CleanSpark (CLSK): Produced 586 BTC in July (-5% MoM) due to a 9% drop in average operational hash rate; Bitcoin mined per exahash increased from 13.9 to 15.2 (+9%). Sold 579 BTC, adding 7 to HODL (now 13,931). HODL value rose $60M to $875M.\n   - Galaxy Digital (GLXY): Q2 net loss of $85M (-$0.09/share) due to digital asset depreciation. Data center adjusted gross profit grew +560% QoQ to $20M; total adjusted gross profit was $43M (+$125M vs Q1). Total equity is $2.7B with $2.5B cash/stablecoins. Helios site has 800MW capacity (potential expansion to 3.6GW).\n   - TeraWulf (WULF): Reported $44.7M total revenue ($12.9M mining, $31.8M HPC). Total costs/expenses were $185M including a $755M loss from warrant valuation changes. Net loss was $939M. Anthropic deal will deliver ~$1B/year; total contracted revenue is $27B with $1.5B average annual NOI. Current critical IT load is 839MW (sold 82MW JV stake). Pipeline includes Chesapeake site with up to 1GW on-site generation and 500MW battery storage.\n\n3. Host's view: The host remains bullish, noting that while current earnings are poor due to non-cash items like warrant valuations, the long-term trajectory is positive given signed deals (e.g., GLXY's Helios expansion, WULF's Anthropic contract). They emphasize that these companies will follow AMD's path to profitability as HPC revenues scale.\n\n4. Worth checking: Verify Riot's reason for delaying Q2 earnings (no SEC filing yet), confirm the exact terms of WULF's Chesapeake site development (on-site generation/battery storage details not in public filings), and validate GLXY's Helios expansion permits (3.6GW potential requires approvals).",
-   "brief": "Recent earnings reports from Galaxy (GLXY) and TeraWulf (WULF), discusses Riot's delayed Q2 results, provides updates on CleanSpark's July production numbers, and highlights CEO comments from IronNet (IREN) and Cipher Mining (CIFR).",
-   "facts": [
-    "AMD: Reported $6.7B data center revenue in Q2 2026 (+107% YoY), with net income of $2.3B ($1.66/share, +163% YoY). Q3 guidance is for $13B total revenue.",
-    "CleanSpark (CLSK): Produced 586 BTC in July (-5% MoM) due to a 9% drop in average operational hash rate; Bitcoin mined per exahash increased from 13.9 to 15.2 (+9%). Sold 579 BTC, adding 7 to HODL (now 13,931). HODL value rose $60M to $875M.",
-    "Galaxy Digital (GLXY): Q2 net loss of $85M (-$0.09/share) due to digital asset depreciation. Data center adjusted gross profit grew +560% QoQ to $20M; total adjusted gross profit was $43M (+$125M vs Q1). Total equity is $2.7B with $2.5B cash/stablecoins. Helios site has 800MW capacity (potential expansion to 3.6GW).",
-    "TeraWulf (WULF): Reported $44.7M total revenue ($12.9M mining, $31.8M HPC). Total costs/expenses were $185M including a $755M loss from warrant valuation changes. Net loss was $939M. Anthropic deal will deliver ~$1B/year; total contracted revenue is $27B with $1.5B average annual NOI. Current critical IT load is 839MW (sold 82MW JV stake). Pipeline includes Chesapeake site with up to 1GW on-site generation and 500MW battery storage."
-   ],
-   "view": "The host remains bullish, noting that while current earnings are poor due to non-cash items like warrant valuations, the long-term trajectory is positive given signed deals (e.g., GLXY's Helios expansion, WULF's Anthropic contract). They emphasize that these companies will follow AMD's path to profitability as HPC revenues scale.",
-   "verify": [
-    "Verify Riot's reason for delaying Q2 earnings (no SEC filing yet), confirm the exact terms of WULF's Chesapeake site development (on-site generation/battery storage details not in public filings), and validate GLXY's Helios expansion permits (3.6GW potential requires approvals)."
-   ],
-   "signal": [
-    {
-     "tk": "WULF",
-     "claim": "WULF has a contract with Anthropic that could deliver close to 1 USDbn a year.",
-     "by": "host",
-     "tag": "big",
-     "t": null
-    },
-    {
-     "tk": "WULF",
-     "claim": "WULF expects to expand by 250 to 500 MW per year.",
-     "by": "executive",
-     "tag": "notable",
-     "t": null
     }
    ],
    "sponsored": []
