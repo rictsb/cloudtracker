@@ -192,7 +192,7 @@
     "picture": [
       "<b>Separate confidence from value.</b> Existing-book allocations may be inferred; assumed renewals and future contracts are separate categories. None is a probability-calibrated confidence measure.",
       "<b>Market comparison.</b> All three reports carry the 10 November 2026 close as the market reference and as the price at which new equity is issued: $19.73 for IREN, $48.73 for CoreWeave, $134.00 for Nebius.",
-      "<b>Balance-sheet dates.</b> IREN and CoreWeave are on 30 September 2026 balance sheets (IREN pro forma for October; CoreWeave from the Q3 results release and the 10-Q of 12 November). Nebius is on 30 June 2026 pro forma for the August converts; its Q3 results are due 12 November 2026."
+      "<b>Balance-sheet dates.</b> All three are on 30 September 2026 balance sheets (IREN pro forma for October; CoreWeave from the Q3 results release and the 10-Q of 12 November; Nebius from the 6-K of 12 November)."
     ],
     "convergence": [
       "<b>One market curve.</b> New business uses the same house curve across all three companies. Term, hardware, cost, delivery and evidence differences remain visible. The initial curve does not calibrate a tenor premium or a company software premium.",
@@ -201,8 +201,8 @@
     ]
   },
   "footer": {
-    "sources": "The three research pages and their research packs (IREN Q1 FY27 10-Q, deck and 5 Nov 2026 call, and the FY26 10-K; CoreWeave Q3-26 results release of 10 Nov 2026, the 8-Ks of 17 and 22 Sep 2026, Q2-26 10-Q, FY25 10-K, 424B4 and the Q1-25 to Q2-26 transcripts; Nebius FY25 20-F, Q2-26 6-K, the 6-Ks to 17 Oct 2026 and the shareholder letters), lessor filings (Core Scientific, Applied Digital, Galaxy), SemiAnalysis public posts, index and “Neoclouds 3Q2026 Update”; the three-way convergence research round of 8 Sep 2026 (five strands, adversarially verified, filed at ~/Research/convergence-2026-09-08.json); the CoreWeave parity round of 10 Sep 2026 (four strands, two adversaries each, filed at ~/Research/CRWV/parity-2026-09-10.json).",
-    "model": "Recomputed from the same shared cohort, pricing and financing calculations as the company reports. IREN and CoreWeave are on 30 Sep 2026 balance sheets, Nebius on 30 Jun 2026 pro forma August; every reference price is the 10 Nov 2026 close."
+    "sources": "The three research pages and their research packs (IREN Q1 FY27 10-Q, deck and 5 Nov 2026 call, and the FY26 10-K; CoreWeave Q3-26 results release of 10 Nov 2026, the 8-Ks of 17 and 22 Sep 2026, Q2-26 10-Q, FY25 10-K, 424B4 and the Q1-25 to Q2-26 transcripts; Nebius FY25 20-F, Q2-26 and Q3-26 6-Ks, the 6-Ks to 17 Oct 2026 and the shareholder letters), lessor filings (Core Scientific, Applied Digital, Galaxy), SemiAnalysis public posts, index and “Neoclouds 3Q2026 Update”; the three-way convergence research round of 8 Sep 2026 (five strands, adversarially verified, filed at ~/Research/convergence-2026-09-08.json); the CoreWeave parity round of 10 Sep 2026 (four strands, two adversaries each, filed at ~/Research/CRWV/parity-2026-09-10.json).",
+    "model": "Recomputed from the same shared cohort, pricing and financing calculations as the company reports. IREN, CoreWeave and Nebius are on 30 Sep 2026 balance sheets; every reference price is the 10 Nov 2026 close."
   },
   "mwBasis": {
     "IREN": "critical IT MW, stated “(IT)” with gross given separately (gross/IT 1.4–1.6 liquid, ~1.2 air)",

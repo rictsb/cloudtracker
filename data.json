@@ -3516,14 +3516,14 @@
       }
      },
      {
-      "n": "Vineland third tranche · Microsoft (December 2026)",
+      "n": "Vineland remaining tranches · Microsoft (second quarter of 2027)",
       "campus": "Vineland NJ (build-to-suit)",
       "grossMW": 120,
       "itMW": 100,
       "gpus": 40000,
       "gen": "blackwell",
       "energize": "2026Q4",
-      "rev": "2027Q1",
+      "rev": "2027Q2",
       "rampQtrs": 2,
       "ctr": 1,
       "rate": 3.57,
@@ -3532,7 +3532,7 @@
       "id": "nbis-ramp-10",
       "contract": {
        "termYears": 5,
-       "endQ": "2032Q1",
+       "endQ": "2032Q2",
        "expiryBasis": "estimated",
        "priceBasis": "inferred",
        "commitmentBasis": "disclosed",
@@ -3554,7 +3554,7 @@
       "gpus": 40000,
       "gen": "blackwell",
       "energize": "2026Q3",
-      "rev": "2026Q4",
+      "rev": "2026Q3",
       "rampQtrs": 2,
       "ctr": 0.9,
       "rate": 3.57,
@@ -3563,7 +3563,7 @@
       "id": "nbis-ramp-11",
       "contract": {
        "termYears": 2,
-       "endQ": "2028Q4",
+       "endQ": "2028Q3",
        "expiryBasis": "estimated",
        "priceBasis": "inferred",
        "commitmentBasis": "assumed",
@@ -4185,6 +4185,9 @@
      },
      "2026Q2": {
       "aiRevM": 574.9
+     },
+     "2026Q3": {
+      "aiRevM": 973.8
      }
     },
     "consensus": {
@@ -4216,10 +4219,10 @@
     "calibration": {
      "rampMult": 1,
      "appliesTo": "the uncontracted share of each tranche only",
-     "fittedOn": "2024Q3-2026Q2 reported AI-cloud revenue (eight quarters)",
-     "basis": "Eight reported quarters retrodicted with rampMult 1: errors -1% to +20% from 2024Q4 on (the first quarter, 2024Q3, is a partial and misses by half). The lag between connected power and revenue is 6-12 weeks per management, carried as rampQtrs 2. Vintage rates were set so the retrodiction holds: $6m per MW-yr on the 2024 on-demand fleet, $9m on 2025, $12.5m on 2026."
+     "fittedOn": "2024Q3-2026Q3 reported AI-cloud revenue (nine quarters)",
+     "basis": "Eight reported quarters retrodicted with rampMult 1: errors -1% to +20% from 2024Q4 on (the first quarter, 2024Q3, is a partial and misses by half). The lag between connected power and revenue is 6-12 weeks per management, carried as rampQtrs 2. Vintage rates were set so the retrodiction holds: $6m per MW-yr on the 2024 on-demand fleet, $9m on 2025, $12.5m on 2026. The September 2026 quarter printed $974m. Four sites began earning in that quarter, so the H2-26 step-up bills from 2026Q3, a quarter earlier than first modelled; the retrodiction is then $915m (−6%) and the December quarter $1,092m, against about $1.04bn implied by the low end of the company’s 2026 guide. September alone ran at $6.4bn a year, a month the company calls choppy and no longer guides to."
     },
-    "basis": "Nebius physical build-out model. Nebius reports contracted, connected and active power; active/connected MW are read as billing IT MW. History from the letters (~25 MW connected end-2024; ~170 MW active end-2025 against a 100 MW target; Microsoft Vineland tranches from Nov-25, the last large tranche landing December 2026; Finland 75 MW complete early 2026) and Nebius AI-cloud segment revenue by quarter; 2026H2 the guided step-up (800 MW–1 GW connected by year-end; UK 65 MW, Israel 80, Estonia 22, Bethune, Meta #1 clusters); 2027 the owned greenfields (Lappeenranta first halls with Meta #2 Vera Rubin from early 2027, Alabama, Independence MO phase 1 250 MW by Oct-27, Pennsylvania 250-300 MW by YE27, Bethune to 240, Vineland phase 2); 2028-30 the 5 GW contracted book online over 3-3.5 years (Q2-26 call), ~1 GW a year of owned campuses (Missouri to 1.1 GW by Dec-29, Pennsylvania ~300 MW/yr) — 4.7 GW at 2030Q4. Research pricing is governed by data.researchPricing: existing/inferred book is held through its modeled term, same-hardware renewals retain the original all-in price, and new capacity uses one shared curve. Unmapped future power tranches from 2027Q1 use new-business assumptions; the legacy-book sensitivity retains the alternative inferred allocation. Sources for a power lease do not prove a customer compute contract. All expiry quarters currently remain estimates. Contracted and spot earning capacity ramp separately; no software attach is added above the all-in curve. The common curve, renewal continuation, generation factors and realized spot rates are house assumptions. Pre-policy reported-period calculations retain their historical calibration. These research valuations are separate from the broad asset engine. Owned campus shell costs and the owned/leased mix remain company-specific. Rerun 10 Nov 2026 on SemiAnalysis’s 3Q26 site review and the company’s own statements: 2026–27 deliveries are re-phased one to two quarters later (Vineland’s third tranche December 2026, Alabama building 1 and Béthune’s next phase Q4-27, Pennsylvania mid-2028) and the 2028–30 wave follows one quarter later; management’s guide of 800 MW–1 GW connected by end-2026 is not met on this schedule.",
+    "basis": "Nebius physical build-out model. Nebius reports contracted, connected and active power; active/connected MW are read as billing IT MW. History from the letters (~25 MW connected end-2024; ~170 MW active end-2025 against a 100 MW target; Microsoft Vineland tranches from Nov-25, the last large tranche landing December 2026; Finland 75 MW complete early 2026) and Nebius AI-cloud segment revenue by quarter; 2026H2 the guided step-up (800 MW–1 GW connected by year-end; UK 65 MW, Israel 80, Estonia 22, Bethune, Meta #1 clusters); 2027 the owned greenfields (Lappeenranta first halls with Meta #2 Vera Rubin from early 2027, Alabama, Independence MO phase 1 250 MW by Oct-27, Pennsylvania 250-300 MW by YE27, Bethune to 240, Vineland phase 2); 2028-30 the 5 GW contracted book online over 3-3.5 years (Q2-26 call), ~1 GW a year of owned campuses (Missouri to 1.1 GW by Dec-29, Pennsylvania ~300 MW/yr) — 4.7 GW at 2030Q4. Research pricing is governed by data.researchPricing: existing/inferred book is held through its modeled term, same-hardware renewals retain the original all-in price, and new capacity uses one shared curve. Unmapped future power tranches from 2027Q1 use new-business assumptions; the legacy-book sensitivity retains the alternative inferred allocation. Sources for a power lease do not prove a customer compute contract. All expiry quarters currently remain estimates. Contracted and spot earning capacity ramp separately; no software attach is added above the all-in curve. The common curve, renewal continuation, generation factors and realized spot rates are house assumptions. Pre-policy reported-period calculations retain their historical calibration. These research valuations are separate from the broad asset engine. Owned campus shell costs and the owned/leased mix remain company-specific. Rerun 10 Nov 2026 on SemiAnalysis’s 3Q26 site review and the company’s own statements: 2026–27 deliveries are re-phased one to two quarters later (the H2-26 step-up billing from 2026Q3 on the September-quarter print, Vineland’s third tranche December 2026 — moved on 12 Nov 2026 to the second quarter of 2027, when the company said more than half of the Microsoft capacity is delivered by year-end and the remaining tranches follow in 2Q27; its chips stay on the December calendar — Alabama building 1 and Béthune’s next phase Q4-27, Pennsylvania mid-2028) and the 2028–30 wave follows one quarter later; management’s guide of 800 MW–1 GW connected by end-2026 is not met on this schedule.",
     "actualsSource": "Nebius AI-cloud segment revenue by quarter: 20-F FY25 and the Q3-24 to Q2-26 results releases (restated ex-Toloka)",
     "consensusSource": "Q3-26 $907m (TipRanks, 25 Aug 2026); Q4-26 as the residual of the FY26 street mean $3.34bn (stockanalysis.com, 17 analysts, 26 Aug 2026) after reported H1 and Q3; 2027 quarters = the FY27 street mean $11.97bn spread on a rising quarterly shape (2.30/2.75/3.20/3.72bn)",
     "chain": [
@@ -4374,7 +4377,7 @@
    },
    "page": {
     "asOf": "2026-11-10",
-    "kicker": "Nebius · NASDAQ · from the FY25 20-F, the Q2-26 6-K and the 6-Ks to 17 Oct · Q3 results 12 Nov",
+    "kicker": "Nebius · NASDAQ · from the FY25 20-F and the Q3-26 6-K and shareholder letter of 12 Nov · balance sheet 30 Sep 2026",
     "title": "Nebius: from MW to $",
     "sub": "Power › GPUs › CapEx › ARR › Funding › Value",
     "px": {
@@ -4382,25 +4385,25 @@
      "note": "Finnhub, 10 Nov close"
     },
     "evArr": {
-     "sh": 287.7,
-     "nd": 0.46,
+     "sh": 292.9,
+     "nd": 6.751,
      "arr": 8
     },
     "facts": [
      [
       "Shares out",
-      "287.7m",
-      "271.9m at 30 Jun + 15.8m Aug exchange"
+      "292.9m",
+      "Class A and B at 30 Sep, after ~$1.0bn of ATM sales in Q3"
      ],
      [
       "Net debt",
-      "$0.5bn",
-      "$14.2bn converts and secured − $13.8bn cash, pro forma Aug"
+      "$6.8bn",
+      "$14.2bn converts and secured − $7.4bn cash, 30 Sep · $3.4bn of billed prepayments still to collect"
      ],
      [
       "RPO",
-      "$37.5bn",
-      "30 Jun · >$40bn of commitments"
+      "$38.7bn",
+      "30 Sep · more than 4 GW of contracted power"
      ]
     ],
     "hero": {
@@ -4409,8 +4412,8 @@
       "contracted power guided for end-2026 · ~170 MW active at end-2025"
      ],
      "capex": [
-      "$20–25bn",
-      "2026 capex guide, 13 May"
+      "~$27bn",
+      "2026 capex guide, 12 Nov"
      ]
     },
     "capacity": {
@@ -4448,8 +4451,8 @@
     "tiles": [
      [
       "Cash",
-      "$13.8bn",
-      "$8.0bn at 30 Jun + $5.75bn Aug converts · $1.1bn restricted"
+      "$7.4bn",
+      "30 Sep · + $1.2bn restricted · $3.4bn of billed prepayments still to collect"
      ],
      [
       "Converts",
@@ -4457,14 +4460,14 @@
       "eight series, 0.5–4.5% coupons, accreting to $15.7bn"
      ],
      [
-      "Prepayments received",
-      "$6.0bn",
-      "deferred revenue, 30 Jun"
+      "Prepayments billed",
+      "$9.4bn",
+      "deferred revenue, 30 Sep · $3.4bn of it not yet collected"
      ],
      [
       "2026 capex guide",
-      "$20–25bn",
-      "13 May · reaffirmed 12 Aug"
+      "~$27bn",
+      "12 Nov · was $20–25bn · $15.4bn spent in nine months"
      ]
     ],
     "fund": {
@@ -4516,45 +4519,45 @@
     },
     "bridge": {
      "label": "2026 capex guide",
-     "lo": 20,
-     "hi": 25,
-     "max": 27,
-     "range": "$20–25bn",
-     "quote": "“$20 billion to $25 billion” — Q1-26 letter, reaffirmed 12 Aug 2026",
+     "lo": 27,
+     "hi": 27,
+     "max": 30,
+     "range": "≈ $27bn",
+     "quote": "“Approximately $27 billion, above our $20-25 billion range” — Q3-26 letter, 12 Nov 2026",
      "segs": [
       [
-       8.1,
+       15.4,
        "var(--s1)",
-       "H1-26 capex spent"
+       "capex spent in the nine months to 30 September"
       ],
       [
-       9,
+       7.8,
        "var(--s2)",
-       "customer prepayments (>$9bn expected in 2026) and the $775m secured facility"
+       "customer prepayments billed in the nine months (deferred revenue up $7.8bn; $3.4bn not yet collected)"
       ],
       [
-       5.4,
+       3.8,
        "var(--sunk)",
-       "converts, ATM, cash"
+       "converts, ATM sales, the $3.5bn Citi facility and cash"
       ]
      ],
-     "total": "≈ $22.5bn",
+     "total": "≈ $27bn",
      "cap": "2026 bridge · $bn"
     },
     "finance": {
      "M": 0.55,
      "W": 0.105,
-     "SH0": 321.7,
+     "SH0": 326.2,
      "EQ_SHARE": 0.1,
      "EQ_PX": 134,
-     "DEBT0": 14.25,
-     "CASH0": 13.79,
+     "DEBT0": 14.177,
+     "CASH0": 7.426,
      "RATE": 0.07,
      "TAX": 0.21,
      "MINCASH": 3,
      "CONV": 13.425,
      "CONV_RATE": 0.015,
-     "CASH_R": 1.056,
+     "CASH_R": 1.216,
      "FWD": 0,
      "NONCORE": 5.8,
      "SERIES": [
@@ -4599,7 +4602,7 @@
        null
       ]
      ],
-     "T0": "2026Q3",
+     "T0": "2026Q4",
      "HORIZON": 4.14,
      "AMORT": 0.16,
      "EQ_FROM": 2027,
@@ -4609,18 +4612,23 @@
       "ratio": 0.45,
       "startQ": 0,
       "termQ": 8,
-      "openingOwed": 5.98,
+      "openingOwed": 5.975,
       "credits": [
        {
-        "from": "2026Q3",
+        "from": "2026Q4",
         "n": 20,
-        "amt": 5.98
+        "amt": 9.409
        }
       ],
-      "basis": "~70% of Q2-26 deals carried prepayments covering 50-60% of associated capex (Q2-26 letter) → 45% of GPU cost on contracted capacity; Microsoft prepaid $6.96bn of $17.39bn (40% of TCV, 20-F), credited through reduced monthly instalments from the start of each tranche → credited pro rata from month 1 over 2 years on mid-term deals (termQ 8, startQ 0); deferred revenue $5.98bn at 30-Jun-26 is the opening balance, credited over 20 quarters (Microsoft-weighted) Modeled future receipts retain the capex-based funding assumption; they are not secured financing. Inferred credits use modeled service start and contract expiry: first eight service quarters. Explicit opening-balance credits and special receipts retain their own dated schedules. Mixed future tranches allocate inferred credits by contractual IT MW; purchase capex remains scheduled if delivery slips.",
+      "basis": "prepayments on Q3-26 agreements covered more than 100% of the associated capex, against 50-60% on ~70% of Q2-26 deals (shareholder letters); the company expects about $10bn of committed prepayments in 2026 and $17-20bn in 2027 on $40-45bn of capex → 45% of GPU cost on contracted capacity is kept; Microsoft prepaid $6.96bn of $17.39bn (40% of TCV, 20-F), credited through reduced monthly instalments from the start of each tranche → credited pro rata from month 1 over 2 years on mid-term deals (termQ 8, startQ 0); deferred revenue $9.41bn at 30-Sep-26 is the opening balance, credited over 20 quarters (Microsoft-weighted); $3.43bn of it was billed in the September quarter and not collected by 30 September (receivables rose to $4.04bn, 85% of them two customers, while deferred revenue rose by the same $3.43bn), so $5.98bn opens as received and $3.43bn arrives in 2026Q4 (special.upfront) — an inference from the statements, the company does not say when it is paid Modeled future receipts retain the capex-based funding assumption; they are not secured financing. Inferred credits use modeled service start and contract expiry: first eight service quarters. Explicit opening-balance credits and special receipts retain their own dated schedules. Mixed future tranches allocate inferred credits by contractual IT MW; purchase capex remains scheduled if delivery slips.",
       "creditTiming": {
        "mode": "first-quarters",
        "quarters": 8
+      },
+      "special": {
+       "2026Q4": {
+        "upfront": 3.434
+       }
       }
      },
      "cover": {
@@ -4630,7 +4638,7 @@
       "spotGpu": 0.5,
       "spotShell": 0.5
      },
-     "basis": "debt 7% (first secured facility $775m at SOFR+250; converts 0.5-4.5% cash coupons with accreting principal), 16%/yr pool amortisation, $3bn cash floor; lenders advance 90% of GPUs and 65% of owned shell on contracted capacity, 50% on spot; 10% of capex from 2027 as policy equity at $134.00 (the 10 Nov 2026 mark; the last disclosed ATM sales averaged $223.60) plus the residual; eight convertible series at original principal $13.4bn, accreting to $15.7bn at maturity (post-Aug-26 exchange: 2029/2031 $0.175bn at $51.45; Sep-30/Sep-32 $3.16bn at $138.75; Mar-31/Mar-33 $4.34bn at $183.22/$180.31; Feb-30/Feb-34 $5.75bn at $313.46/$324.65; no capped calls) convert at the model 2030 price; restricted cash ~$1.1bn counted; fully diluted before converts 321.7m = 271.9m basic (30 Jun) + 15.8m Aug exchange + 21.1m NVIDIA pre-funded warrant + 6.2m RSUs + 6.7m options; non-core stakes (ClickHouse ~28%, Avride, Toloka, TripleTen) at the tracker mark of $5.8bn added to equity; opening cash $13.8bn = $8.04bn at 30 Jun (Q2-26 6-K) + $5.75bn August converts; restricted cash $1.056bn (cash-flow statement; $830m in other current assets); a $3.5bn Citi senior secured bridge (Term SOFR + 2.75% stepping to 3.50%, due 16 Oct 2027) was signed on 17 Oct 2026 — the amount drawn is undisclosed and a draw raises cash and debt equally, so it is not in the opening balances; discounted 4.14 years from 10 Nov 2026 to end-2030"
+     "basis": "debt 7% (first secured facility, $752m outstanding, at SOFR+250; converts 0.5-4.5% cash coupons with accreting principal), 16%/yr pool amortisation, $3bn cash floor; lenders advance 90% of GPUs and 65% of owned shell on contracted capacity, 50% on spot; 10% of capex from 2027 as policy equity at $134.00 (the 10 Nov 2026 mark; the last disclosed ATM sales averaged $223.60) plus the residual; eight convertible series at original principal $13.4bn, accreting to $15.7bn at maturity (post-Aug-26 exchange: 2029/2031 $0.175bn at $51.45; Sep-30/Sep-32 $3.16bn at $138.75; Mar-31/Mar-33 $4.34bn at $183.22/$180.31; Feb-30/Feb-34 $5.75bn at $313.46/$324.65; no capped calls) convert at the model 2030 price; restricted cash $1.2bn counted; fully diluted before converts 326.2m = 292.9m Class A and B shares outstanding at 30 Sep 2026 (after the August exchange and about $1.0bn of at-the-market sales in the quarter) + 21.1m NVIDIA pre-funded warrant + 5.5m RSUs + 6.7m options; non-core stakes (ClickHouse ~28%, Avride, Toloka, TripleTen) at the tracker mark of $5.8bn added to equity; opening cash $7.43bn and restricted cash $1.22bn at 30 Sep 2026 (Q3-26 6-K; $852m current and $364m non-current); debt $14.18bn is the eight series at the $13.43bn they raised and $752m left on the term loan; receivables of $4.04bn include $3.43bn of customer prepayments billed and not yet collected, taken in as cash in 2026Q4; assets not yet in use were $12.5bn (equipment paid for ahead of service) — the capex calendar charges each megawatt in full at energisation and takes no credit for it; a $3.5bn Citi senior secured bridge (Term SOFR + 2.75% stepping to 3.50%, due 16 Oct 2027) was signed on 17 Oct 2026 — the amount drawn is undisclosed and a draw raises cash and debt equally, so it is not in the opening balances; discounted 4.14 years from 10 Nov 2026 to end-2030"
     },
     "capexRules": {
      "gpu": {
@@ -4672,7 +4680,7 @@
       "<b>Evidence.</b> Every tranche records price, commitment and expiry provenance. An inferred allocation is not a verified contract. New prices, zero software premium and 100% same-hardware renewal continuation are explicit assumptions."
      ],
      [
-      "<b>Prepayments do the funding.</b> ~70% of Q2-26 deals carried prepayments covering 50–60% of capex; >$9bn expected in 2026; Microsoft prepaid $6.96bn of $17.4bn. Deferred revenue $6.0bn at 30 June.<span class=\"src\">Q2-26 letter · 20-F Note on Microsoft</span>",
+      "<b>Prepayments do the funding.</b> Prepayments on Q3-26 agreements covered more than 100% of their capex (50–60% on Q2 deals); about $10bn is committed for 2026 and $17–20bn for 2027; Microsoft prepaid $6.96bn of $17.4bn. Deferred revenue $9.4bn at 30 September, $3.4bn of it billed and not yet collected.<span class=\"src\">Q3-26 letter and 6-K · 20-F Note on Microsoft</span>",
       "<b>Converts, then secured debt.</b> Four convertible raises in 14 months — $1.0bn (Jun-25), $3.16bn (Sep-25), $4.34bn (Mar-26), $5.75bn (Aug-26); $13.4bn outstanding at original principal, accreting to $15.7bn, no capped calls — plus NVIDIA’s $2bn pre-funded warrant, a $1.15bn follow-on at $92.50 and $2.8bn of ATM at $223.60. The first secured GPU facility ($775m, SOFR+250) closed July-26; management expects “mid-single-digit billions” more against >$40bn of IG-backed contracts.<span class=\"src\">6-Ks · 17 Jul 2026 release</span>",
       "<b>The catch:</b> prepayments and gearing follow signed contracts; the owned greenfields ($8m shell per MW) are built ahead of signing and most of the 2027 capacity is self-built. A $3.5bn 364-day Citi bridge was signed on 17 October. Unsigned capacity needs ~$19m of equity per MW, and new equity now prices near $134, not the $224 of the last ATM sales.<span class=\"src\">funding stack above · 6-K 17 Oct 2026</span>"
      ],
@@ -4682,11 +4690,11 @@
      ],
      [
       "<b>Reconciled value.</b> Updated quarterly revenue passes through the existing debt, prepayment and dilution waterfall. The terminal multiple is recalculated from the displayed steady-state inputs.",
-      "<b>Separate clocks.</b> Pricing policy is dated 15 September 2026. The balance sheet is 30 June 2026 pro forma for the August converts — Q3 results arrive on 12 November 2026. Site timing and the market reference ($134.00, at which new equity is issued) are dated 10 November 2026."
+      "<b>Separate clocks.</b> Pricing policy is dated 15 September 2026. The balance sheet is 30 September 2026 (6-K of 12 November). Site timing and the market reference ($134.00, at which new equity is issued) are dated 10 November 2026, except the remaining Vineland tranches, moved to the second quarter of 2027 on the company’s 12 November update. The rest of the delivery schedule is not re-phased to that update: the ledger carries less revenue and less capex in 2026–27 than the company now guides."
      ]
     ],
     "footer": {
-     "sources": "FY25 20-F (filed 30 Apr 2026, with the Meta agreements Ex-4.2/4.3 and Microsoft SOW Ex-4.4/4.5), Q1-26 and Q2-26 6-K interim statements, every shareholder letter Q3-24 to Q2-26 (assets.nebius.com), 6-Ks for the Microsoft, Meta, convertible-note and secured-facility announcements, AGM materials Aug-26; Q1-26 and Q2-26 call transcripts (investing.com, Motley Fool); Vineland Planning Board, City of Independence, Floodlight/Guardian and trade-press site reports; SemiAnalysis ClusterMAX, the public GPU index and “Neoclouds 3Q2026 Update” (Nov 2026, owner export) for site timing; 6-K of 17 Oct 2026 (Citi bridge); AIB Data Centers 8-K of 30 Sep 2026 (Moore SC); Know Your Investments, MVC Investing and Northwise for site-by-site tallies.",
+     "sources": "FY25 20-F (filed 30 Apr 2026, with the Meta agreements Ex-4.2/4.3 and Microsoft SOW Ex-4.4/4.5), Q1-26, Q2-26 and Q3-26 6-K interim statements (the last filed 12 Nov 2026), every shareholder letter Q3-24 to Q3-26 (assets.nebius.com), 6-Ks for the Microsoft, Meta, convertible-note and secured-facility announcements, AGM materials Aug-26; Q1-26 and Q2-26 call transcripts (investing.com, Motley Fool); Vineland Planning Board, City of Independence, Floodlight/Guardian and trade-press site reports; SemiAnalysis ClusterMAX, the public GPU index and “Neoclouds 3Q2026 Update” (Nov 2026, owner export) for site timing; 6-K of 17 Oct 2026 (Citi bridge); AIB Data Centers 8-K of 30 Sep 2026 (Moore SC); Know Your Investments, MVC Investing and Northwise for site-by-site tallies.",
      "model": "Shared pricing and contract-cohort model. Existing commitments, estimated coverage, same-hardware renewals and new business are distinguished. Pricing, expiry and continuity assumptions are exposed with their evidence. Company financing and capex retain the dated research snapshot."
     },
     "modelAsOf": "2026-09-15",
@@ -4726,7 +4734,7 @@
       2027,
       2030
      ],
-     "basisNote": "Each cohort is a delivery of chips with the contracts sold on it, the hall under it and the loan against it. Megawatts, dates, contract shares and prices are the tranches of the revenue section, unchanged, and capex is the funding section’s own calendar, chips and halls together. A cohort earns its first-term price to the end of that term, then re-lets at the same price (the shared renewal assumption) until the chips retire, eight years after first revenue in the base, and then stops: nothing is assumed after that, no growth, no replacement fleet and no value for a hall. Nebius owns some sites and leases others. Leased megawatts pay rent and power per kilowatt; owned megawatts pay power and site costs only, and their halls are in the capex calendar. Overhead is fixed in dollars, so a price change falls straight through to cash profit. Every loan is repaid on its schedule, and a convertible series that is not worth converting is repaid at its accreted amount. Stakes in other businesses are counted at the funding section’s figure. New shares are sold only when cash would otherwise fall below its floor, at the value per share the run-off itself arrives at, carried forward to the day of the sale, so buyers pay what a share is then worth. The value is the cash left for shareholders, discounted at the house rate. The opening balance sheet is the funding section’s, 30 June 2026 with the August 2026 convertible notes added; it does not yet take the 30 September 2026 statements.",
+     "basisNote": "Each cohort is a delivery of chips with the contracts sold on it, the hall under it and the loan against it. Megawatts, dates, contract shares and prices are the tranches of the revenue section, unchanged, and capex is the funding section’s own calendar, chips and halls together. A cohort earns its first-term price to the end of that term, then re-lets at the same price (the shared renewal assumption) until the chips retire, eight years after first revenue in the base, and then stops: nothing is assumed after that, no growth, no replacement fleet and no value for a hall. Nebius owns some sites and leases others. Leased megawatts pay rent and power per kilowatt; owned megawatts pay power and site costs only, and their halls are in the capex calendar. Overhead is fixed in dollars, so a price change falls straight through to cash profit. Every loan is repaid on its schedule, and a convertible series that is not worth converting is repaid at its accreted amount. Stakes in other businesses are counted at the funding section’s figure. New shares are sold only when cash would otherwise fall below its floor, at the value per share the run-off itself arrives at, carried forward to the day of the sale, so buyers pay what a share is then worth. The value is the cash left for shareholders, discounted at the house rate. The opening balance sheet is the funding section’s, 30 September 2026.",
      "stages": [
       {
        "id": "earning",
@@ -4810,9 +4818,14 @@
      },
      "receivables": {
       "share": 0.124,
-      "opening": 0.2886,
-      "basis": "Customers pay in arrears: receivables were $289m at 30 June 2026, 12.4% of annualised June-quarter revenue of $582m (6-K), and stay at that share.",
+      "opening": 0.606,
+      "basis": "Customers pay in arrears. Receivables were $4.04bn at 30 September 2026, of which $3.43bn is prepayments billed in the quarter and not yet collected; the funding section takes that in as cash in the December 2026 quarter. The other $606m opens the balance. Receivables stay at 12.4% of annualised revenue, the share at 30 June 2026 ($289m on June-quarter revenue of $582m); the September figure is 15% of that quarter’s revenue and 9.5% of September’s own run-rate.",
       "source": [
+       {
+        "label": "Nebius 6-K, statements for the quarter ended 30 Sep 2026 (exhibit 99.2)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926126238/nbis-ex99d2.htm",
+        "date": "2026-11-12"
+       },
        {
         "label": "Nebius 6-K, statements for the quarter ended 30 Jun 2026 (exhibit 99.2)",
         "url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465926094844/nbis-20260812xex99d2.htm",
@@ -4840,10 +4853,10 @@
      },
      "capexPools": [],
      "debt": {
-      "asOf": "2026-06-30",
-      "principalBn": 14.245,
+      "asOf": "2026-09-30",
+      "principalBn": 14.177,
       "unamortisedBn": 0,
-      "basis": "Debt as the funding section carries it: the eight convertible series at the $13.4bn they raised, the $773m secured loan of July 2026 and $47m of other current debt at 30 June 2026. Each convertible series accretes: it is repaid at more than it raised, $15.7bn in all at maturity, between 110% and 125% of the amount raised. A series therefore converts only when the run-off’s own price, carried to its maturity date, makes its shares worth more than that repayment; otherwise it is repaid in cash at the accreted amount. Cash coupons are paid on the amount raised. In the base every series converts.",
+      "basis": "Debt as the funding section carries it: the eight convertible series at the $13.4bn they raised and the $752m left on the secured loan of July 2026, at 30 September 2026. Each convertible series accretes: it is repaid at more than it raised, $15.7bn in all at maturity, between 110% and 125% of the amount raised. A series therefore converts only when the run-off’s own price, carried to its maturity date, makes its shares worth more than that repayment; otherwise it is repaid in cash at the accreted amount. Cash coupons are paid on the amount raised. In the base every series converts.",
       "source": [
        {
         "label": "Nebius 6-K, statements for the quarter ended 30 Sep 2026 (exhibit 99.2)",
@@ -4859,13 +4872,13 @@
       "secured": {
        "rate": 0.07,
        "principal": {
-        "2026": 0.1081,
+        "2026": 0.0399,
         "2027": 0.1676,
         "2028": 0.1921,
         "2029": 0.1921,
         "2030": 0.1601
        },
-       "basis": "The $773.3m term loan (one-month SOFR plus 2.50%, effective rate 7.60%) is repaid in monthly instalments from August 2026 to October 2030. The yearly amounts are built from the filing: $21.5m repaid by 30 Sep 2026, $159.5m due in the following twelve months, and the rest spread evenly to October 2030. The $47m of other current debt is repaid in 2026. Interest 7%, the funding section’s rate."
+       "basis": "The term loan (one-month SOFR plus 2.50%, effective rate 7.60%) had $751.8m outstanding at 30 September 2026 and is repaid in monthly instalments to October 2030. The yearly amounts are built from the filing: $159.5m due in the twelve months to September 2027, and the rest spread evenly to October 2030. Interest 7%, the funding section’s rate."
       },
       "notes": [],
       "converts": [
@@ -12681,7 +12694,7 @@
    "page": {
     "asOf": "2026-11-10",
     "modelAsOf": "2026-10-26",
-    "kicker": "Sharon AI · NASDAQ: SHAZ · from the Q2-26 10-Q, the 1 Oct facility 8-K, the research pack and ESDS’s 2 Nov call · Q3 results 16 Nov",
+    "kicker": "Sharon AI · NASDAQ: SHAZ · from the Q3-26 10-Q (16 Nov), the 1 Oct facility 8-K, the research pack and ESDS’s 2 Nov call · balance sheet 30 Sep 2026",
     "title": "Sharon AI: from MW to $",
     "sub": "Power › GPUs › CapEx › ARR › Funding › Value",
     "px": {
@@ -12690,19 +12703,19 @@
     },
     "evArr": {
      "sh": 38.5,
-     "nd": -0.81,
+     "nd": -0.189,
      "arr": 0.57
     },
     "facts": [
      [
       "Shares out",
       "38.5m",
-      "Class A 38.34m + B 0.14m, 15 Sep · pre-funded warrants exercised"
+      "Class A 38.34m + B 0.14m, 10 Nov cover · pre-funded warrants exercised"
      ],
      [
       "Net cash",
-      "$0.8bn",
-      "$1.86bn cash − $1.05bn converts, 30 Jun"
+      "$0.2bn",
+      "$1.34bn cash − $1.05bn converts − $0.10bn finance leases, 30 Sep · + $0.32bn in escrow and deposits"
      ],
      [
       "Contract value",
@@ -12757,8 +12770,8 @@
     "tiles": [
      [
       "Cash",
-      "$1.86bn",
-      "30 Jun · + $13m certificates of deposit"
+      "$1.34bn",
+      "30 Sep · + $159m in escrow and $163m certificates of deposit"
      ],
      [
       "Converts",
@@ -12768,12 +12781,12 @@
      [
       "GPU facility",
       "$356m",
-      "7.25–9.95% senior secured SPV, 28 Sep · 42-month bullet"
+      "7.25–9.95% senior secured SPV · undrawn at 30 Sep · 42-month bullet"
      ],
      [
       "Hardware committed",
       "~$6.1bn",
-      "five contracts · $303m prepaid to vendors"
+      "five contracts · $5.35bn still to pay, incl. $50m added after 30 Sep"
      ]
     ],
     "fund": {
@@ -12819,34 +12832,39 @@
      "hi": 6.1,
      "max": 6.5,
      "range": "$5.8–6.1bn",
-     "quote": "filed hardware commitments: NVIDIA ~$4.0bn, ESDS ~$0.72bn, New Zealand $0.77bn, global technology company ~$0.40bn, AI platform $0.22bn (10-Q commitments note, Q2 deck), less $303m already paid to vendors",
+     "quote": "filed hardware commitments: NVIDIA ~$4.0bn, ESDS ~$0.72bn, New Zealand $0.77bn, global technology company ~$0.40bn, AI platform $0.22bn (10-Q commitments note, Q2 deck), $5.3bn of it still to pay at 30 September 2026",
      "segs": [
       [
-       1.86,
+       0.8,
        "var(--s1)",
-       "cash at 30 June"
+       "paid or lease-financed by 30 September"
       ],
       [
-       0.5,
+       1.66,
+       "var(--s1)",
+       "cash, escrow and certificates of deposit at 30 September"
+      ],
+      [
+       0.36,
        "var(--s2)",
-       "the $356m GPU facility and $144m of customer deposits"
+       "the $356m GPU facility"
       ],
       [
-       3.4,
+       3.3,
        "var(--sunk)",
        "further GPU-backed facilities (“the first in an expected series”), prepayments on new contracts, equity"
       ]
      ],
-     "total": "≈ $5.8bn",
+     "total": "≈ $6.1bn",
      "cap": "funding the contracted book · $bn"
     },
     "capexQ": {
      "2026Q3": [
-      517,
+      327,
       0
      ],
      "2026Q4": [
-      1400,
+      1450,
       0
      ],
      "2027Q1": [
@@ -12876,11 +12894,11 @@
     },
     "capexQSigned": {
      "2026Q3": [
-      517,
+      327,
       0
      ],
      "2026Q4": [
-      1400,
+      1450,
       0
      ],
      "2027Q1": [
@@ -12896,21 +12914,21 @@
       0
      ]
     },
-    "capexBasis": "by energisation quarter, $m, from the filed hardware commitments per contract: ESDS ~$720m (10-Q; ~$733m in the Aug S-1/A) and the global technology company ~$400m paid on delivery in Q3–Q4 2026 less the $303m of vendor prepayments on the June balance sheet (WWT $256m, Lenovo $33m, VAST $13m); the AI platform $217m and New Zealand $765m (Q2 deck) in Q4-26 and Q1-27; the NVIDIA block ~$4bn (10-Q: “committed to procure additional high-performance computing hardware and related infrastructure for approximately $4 billion” = ~$56m per IT MW incl. networking, storage and the VAST data layer) paid ahead of the Apr–Aug 2027 phases; the uncontracted 92 MW at $53m per MW — the weighted average of the filed commitments, the latest vintage; the $39m per MW management guide (15 May 2026) was given after the ESDS order had already been booked at ~$48m per MW, so it is not an earlier vintage and is not used; no shell capex — every data centre is leased colocation",
+    "capexBasis": "by energisation quarter, $m, from the filed hardware commitments per contract: ESDS ~$720m (10-Q; ~$733m in the Aug S-1/A) and the global technology company ~$400m paid on delivery in Q3–Q4 2026 less the $303m of vendor prepayments on the June balance sheet (WWT $256m, Lenovo $33m, VAST $13m); the AI platform $217m and New Zealand $765m (Q2 deck) in Q4-26 and Q1-27; the NVIDIA block ~$4bn (10-Q: “committed to procure additional high-performance computing hardware and related infrastructure for approximately $4 billion” = ~$56m per IT MW incl. networking, storage and the VAST data layer) paid ahead of the Apr–Aug 2027 phases; the uncontracted 92 MW at $53m per MW — the weighted average of the filed commitments, the latest vintage; the $39m per MW management guide (15 May 2026) was given after the ESDS order had already been booked at ~$48m per MW, so it is not an earlier vintage and is not used; no shell capex — every data centre is leased colocation; the September 2026 quarter shows the $327m actually paid (advance payments $293m, equipment $9m, lease set-up fees $26m); at 30 Sep 2026 the 10-Q puts hardware commitments still to pay at $5.3bn and reports a further $50m committed after that date for existing deployments, added to the December quarter: $5.35bn against $5.33bn on the signed book from the December quarter here — $1.24bn of that is trade payables, mostly equipment delivered and not yet paid for",
     "finance": {
      "M": 0.6,
      "W": 0.105,
      "SH0": 39.5,
      "EQ_SHARE": 0.1,
      "EQ_PX": 23.32,
-     "DEBT0": 1.055,
-     "CASH0": 1.861,
+     "DEBT0": 1.1525,
+     "CASH0": 1.341,
      "RATE": 0.0995,
      "TAX": 0.3,
      "MINCASH": 0.15,
      "CONV": 1.05,
      "CONV_RATE": 0.0517,
-     "CASH_R": 0.0127,
+     "CASH_R": 0.3214,
      "FWD": 0,
      "SERIES": [
       [
@@ -12924,7 +12942,7 @@
        null
       ]
      ],
-     "T0": "2026Q3",
+     "T0": "2026Q4",
      "HORIZON": 4.14,
      "AMORT": 0.2,
      "EQ_FROM": 2027,
@@ -12935,31 +12953,21 @@
       "ratio": 0.2,
       "startQ": 0,
       "termQ": 20,
-      "openingOwed": 0.144,
+      "openingOwed": 0.3294,
       "credits": [
        {
         "from": "2026Q4",
-        "n": 1,
-        "amt": 0.024
+        "n": 4,
+        "amt": 0.0542
        },
        {
-        "from": "2027Q1",
-        "n": 1,
-        "amt": 0.048
-       },
-       {
-        "from": "2029Q3",
-        "n": 1,
-        "amt": 0.024
-       },
-       {
-        "from": "2029Q4",
-        "n": 1,
-        "amt": 0.048
+        "from": "2027Q4",
+        "n": 16,
+        "amt": 0.2752
        }
       ],
       "alreadyReceived": {
-       "2026Q4": 0.144
+       "2026Q4": 0.07
       },
       "special": {
        "2026Q4": {
@@ -12984,7 +12992,7 @@
         "replaceG": 1.696
        }
       },
-      "basis": "Customer deposits of $143.9m at 30 Jun 2026 (10-Q: a company-specific line with no note, policy or counterparty; nil at 31 March) — 15.1% of the $950m contract or 11.4% of the ESDS Service Order; ESDS says it paid Sharon AI a USD 140m cash advance (2 Nov 2026 call; its 30 Sep balance sheet shows the outflow) and that it amortises 50% over the first three months from go-live and 50% in contract months 34–36; no letter of credit is disclosed. Carried as the opening prepayment balance and credited on that schedule from a December 2026 go-live (Q4-26/Q1-27 and Q3-29/Q4-29); Sharon AI’s own filings give no schedule, so the Q3 10-Q on 16 November is the check. The global-technology customer’s escrowed cash security was released on acceptance of the initial deployment (8-K 20 Aug 2026); the facility agreement expects Facility A to be prepaid from a customer deposit held in escrow on acceptance under a later Service Order 2, which no filing yet reports. Future contracts: the company’s stated policy is 10–20% of contract value as prepayment at signing, funding the GPU purchase order (10-K) — modelled at 20% of GPU capex on contracted capacity (~12% of contract value), credited evenly over the five-year term. NVIDIA pays no prepayment: the block’s ~$4bn of hardware is excluded from the prepayment base in the quarters it is paid (special.replaceG); the $144m already on the balance sheet is netted from the Q4-26 receipt (alreadyReceived) so the ESDS advance is not counted twice; and no prepayment is credited on the uncontracted 92 MW — contracts that do not exist yet earn none (§6e) — so the lease-up quarters 2027Q4–2028Q2 are excluded from the base as well. Modeled future receipts retain the capex-based funding assumption; they are not secured financing. Inferred credits use modeled service start and contract expiry. Explicit opening-balance credits retain their own dated schedules. Mixed future tranches allocate inferred credits by contractual IT MW; purchase capex remains scheduled if delivery slips.",
+      "basis": "Contract liabilities of $329.4m at 30 Sep 2026 (10-Q: $54.2m current, $275.2m non-current) are the opening prepayment balance: customer deposits of $331.5m received in the nine months — a $187m deposit received on 21 May and held in escrow ($28m released on the first go-live, $158.7m still restricted) and ESDS’s advance (USD 140m per ESDS, 2 Nov 2026 call) — less $2.0m earned. Credited as the filing classifies it: $54.2m over the four quarters to September 2027 and $275.2m over the sixteen quarters after. ESDS describes its own advance as half earned in the first three months from go-live and half in contract months 34–36, which the filing’s $54.2m current balance does not bear out. The facility agreement expects Facility A to be prepaid from the escrowed deposit on acceptance under a later Service Order 2, which no filing yet reports. Future contracts: the company’s stated policy is 10–20% of contract value as prepayment at signing, funding the GPU purchase order (10-K) — modelled at 20% of GPU capex on contracted capacity (~12% of contract value), credited evenly over the five-year term. NVIDIA pays no prepayment: the block’s ~$4bn of hardware is excluded from the prepayment base in the quarters it is paid (special.replaceG); the deposits for ESDS and the global technology company are in the opening balance, so no further receipt is modelled on the $350m of their hardware still to be paid for (alreadyReceived, $70m in Q4-26); and no prepayment is credited on the uncontracted 92 MW — contracts that do not exist yet earn none (§6e) — so the lease-up quarters 2027Q4–2028Q2 are excluded from the base as well. Modeled future receipts retain the capex-based funding assumption; they are not secured financing. Inferred credits use modeled service start and contract expiry. Explicit opening-balance credits retain their own dated schedules. Mixed future tranches allocate inferred credits by contractual IT MW; purchase capex remains scheduled if delivery slips.",
       "creditTiming": {
        "mode": "first-quarters",
        "quarters": 20
@@ -12998,7 +13006,7 @@
       "spotShell": 0
      },
      "wfMarginBasis": "the quarterly waterfall runs at 60% EBITDA: the company guides to ~75% gross margin (Q2-26 printed 60.6% gross and 30.6% adjusted EBITDA on $1.9m of revenue), SemiAnalysis’s contract-level margins after colocation ($100/kW-month) and power ($0.05/kWh) are 88–91%, and Bloomberg consensus carries 47–50% EBITDA through the 2026 ramp quarters and 55.3% for CY27 ($820m on $1.48bn) once corporate costs and the NVIDIA revenue share are charged; 60% sits between the tenant peers (CoreWeave 57–59%) and the company’s guide; the NVIDIA tranche rate is already net of NVIDIA’s share",
-     "basis": "debt 9.95% — the US$356m senior secured GPU-backed SPV facility of 28 Sep 2026 (borrowers SAI AU No. 1 and No. 3; Tranche A up to $150m at 7.25% stepping to 9.95%, repaid from the escrowed customer deposit on acceptance; Tranche B $206m fixed 9.95% with an 18-month make-whole; bullet at 42 months from first utilisation with an excess-cash sweep, DSRA, gross-LTV covenant on depreciated server cost; parent guarantee until Tranche A is repaid; Goldman Sachs and private-credit lenders, Jarden arranger; the “first in an expected series”), 20%/yr pool amortisation (GPU facilities sized to the five-year contracts and swept), $150m cash floor; lenders advance 80% of GPU cost on contracted capacity (SemiAnalysis sizes up to 80% LTC at 1.3× DSCR) and no more — the prepayment is netted, not added to the lenders’ cover — 50% on spot; no shell capex — every site is leased colocation (non-cancellable operating leases, generally five-year terms, off balance sheet until service starts), rent inside EBITDA; 10% of capex from 2027 as policy equity at $23.32 (the 10 Nov 2026 mark; the June placement was at $68.73) plus the residual the flywheel cannot cover, discounted 4.14 years from the 10 Nov 2026 page date to end-2030; the two convertible series (6.00% due May 2031 $350m, initial conversion price $48.24, Oaktree-anchored; 4.75% due Jun 2032 $700m at $99.66; no capped calls; both indentures reset the conversion price on any “Degressive Issuance” — an equity sale below the conversion price — down to the issue price with floors of $40.201 and $68.73, and the model’s own equity at $23.50 is such a sale, so the series are carried at their floor prices (8.7m and 10.2m shares) and a series the model’s 2030 price does not clear stays debt at the tie-out; carried at fair value $1.007bn in the 10-Q, principal $1.05bn used here; forced conversion on the 2032s only far above the strike; initial conversion shares 7.26m and 7.02m at the initial prices) convert only if the model’s 2030 price clears the strike; finance leases $4.8m at 5.87% and a $6k note residual in DEBT0 (the $6.1m SPAC-warrant fair-value liability is not debt and is excluded); the USD.AI ($500m) and Digital Alpha ($200m) facilities remain subject to documentation with no draw disclosed and are not counted; certificates of deposit $12.7m counted; fully diluted before converts 39.5m = 38.342m Class A + 0.136m Class B (160 votes a share, identical economics, no conversion or sunset) at 15 Sep 2026 after the 6.375m pre-funded warrants were exercised in full (3.7m on 30 Jun, 2.675m on 15 Sep by Situational Awareness, now 21.1%) + 0.923m RSUs + 0.034m options at $6.71 + ~0.07m other warrant shares; the 22.25m SPAC warrants (SHAZW, strike $575 post-split) convert to only 444,982 shares and are ignored; the 2.4m-share plan reserve and 3% annual evergreen from 2027 are not counted; no earnout exists"
+     "basis": "debt 9.95% — the US$356m senior secured GPU-backed SPV facility of 28 Sep 2026 (borrowers SAI AU No. 1 and No. 3; Tranche A up to $150m at 7.25% stepping to 9.95%, repaid from the escrowed customer deposit on acceptance; Tranche B $206m fixed 9.95% with an 18-month make-whole; bullet at 42 months from first utilisation with an excess-cash sweep, DSRA, gross-LTV covenant on depreciated server cost; parent guarantee until Tranche A is repaid; Goldman Sachs and private-credit lenders, Jarden arranger; the “first in an expected series”; undrawn at 30 Sep 2026 and completed after quarter-end per the 10-Q, which gives no amount drawn), 20%/yr pool amortisation (GPU facilities sized to the five-year contracts and swept), $150m cash floor; lenders advance 80% of GPU cost on contracted capacity (SemiAnalysis sizes up to 80% LTC at 1.3× DSCR) and no more — the prepayment is netted, not added to the lenders’ cover — 50% on spot; no shell capex — every site is leased colocation (non-cancellable operating leases, generally five-year terms, off balance sheet until service starts), rent inside EBITDA; 10% of capex from 2027 as policy equity at $23.32 (the 10 Nov 2026 mark; the June placement was at $68.73) plus the residual the flywheel cannot cover, discounted 4.14 years from the 10 Nov 2026 page date to end-2030; the two convertible series (6.00% due May 2031 $350m, initial conversion price $48.24, Oaktree-anchored; 4.75% due Jun 2032 $700m at $99.66; no capped calls; both indentures reset the conversion price on any “Degressive Issuance” — an equity sale below the conversion price — down to the issue price with floors of $40.201 and $68.73, and the model’s own equity at $23.50 is such a sale, so the series are carried at their floor prices (8.7m and 10.2m shares) and a series the model’s 2030 price does not clear stays debt at the tie-out; carried at fair value $1.007bn in the 10-Q, principal $1.05bn used here; forced conversion on the 2032s only far above the strike; initial conversion shares 7.26m and 7.02m at the initial prices) convert only if the model’s 2030 price clears the strike; finance leases on GPUs and networking equipment $102.5m at 5.72% (30 Sep 2026; $4.8m at 30 June) and a $6k note residual in DEBT0 (the $6.1m SPAC-warrant fair-value liability is not debt and is excluded); the USD.AI ($500m) and Digital Alpha ($200m) facilities remain subject to documentation with no draw disclosed and are not counted; cash $1.341bn at 30 Sep 2026; restricted cash counted: $158.7m of a customer deposit held in escrow until the next go-live phase and $162.8m of certificates of deposit (collateral for bank guarantees to equipment suppliers); trade payables of $1.24bn, mostly equipment delivered and not yet paid for, are inside the capex calendar; $172m of recoverable GST is not counted; fully diluted before converts 39.5m = 38.342m Class A + 0.136m Class B (160 votes a share, identical economics, no conversion or sunset) at 15 Sep 2026, unchanged on the 10 Nov 2026 10-Q cover, after the 6.375m pre-funded warrants were exercised in full (3.7m on 30 Jun, 2.675m on 15 Sep by Situational Awareness, now 21.1%) + 0.923m RSUs + 0.034m options at $6.71 + ~0.07m other warrant shares; the 22.25m SPAC warrants (SHAZW, strike $575 post-split) convert to only 444,982 shares and are ignored; the 2.4m-share plan reserve and 3% annual evergreen from 2027 are not counted; no earnout exists"
     },
     "steadyInputs": {
      "M": 0.6,
@@ -13036,14 +13044,14 @@
       "<b>Density is the company’s own.</b> 40,000 GB300 on 72 MW is 556 per MW (~1.8 kW all-in); the ESDS cluster 547 per MW; the global-tech clusters 481. No filing states kW per GPU. The house 400 per MW used on the other pages would put ~30% more megawatts behind the same GPUs.<span class=\"src\">8-K 12 Jun · Service Order No. 1 · June deck</span>"
      ],
      [
-      "<b>Contract cohorts.</b> The signed book keeps its filed all-in rate until expiry: ESDS $3.52, the global technology company $3.75, the AI platform $4.16, New Zealand $4.31 per GPU-hour — $15.8–18.9m per IT MW-year; management guides ~$15m per MW including storage. New capacity uses the shared house curve. The company’s own measures: TCV over $8.8bn, and a 15 May 2026 guide of at least $470m exit-2026 revenue run-rate — which the page no longer reaches in Q4-26 (about $54m in the quarter, $217m annualised) because the ESDS cluster is ready for service only in December; the run-rate is there in Q1-27.<span class=\"src\">8-Ks · Service Order No. 1 · Q1 call 15 May · 8-K 1 Oct</span>",
+      "<b>Contract cohorts.</b> The signed book keeps its filed all-in rate until expiry: ESDS $3.52, the global technology company $3.75, the AI platform $4.16, New Zealand $4.31 per GPU-hour — $15.8–18.9m per IT MW-year; management guides ~$15m per MW including storage. New capacity uses the shared house curve. The company’s own measures: TCV over $8.8bn, and a 15 May 2026 guide of at least $470m exit-2026 revenue run-rate — which the page no longer reaches in Q4-26 (about $42m in the quarter, $167m annualised) because the ESDS cluster is ready for service only in December; the run-rate is there in Q1-27. Two contracts signed after 30 September — about $1.0bn over five years with a global services company and $170m over four years with a US AI inference platform — are not yet in the tranches: the 10-Q gives no megawatts, GPU counts or start dates.<span class=\"src\">8-Ks · Service Order No. 1 · Q1 call 15 May · 8-K 1 Oct · Q3-26 10-Q</span>",
       "<b>The NVIDIA block is a floor, not a price.</b> Up to $4.88bn over six years on 40,000 GPUs is $2.32 per GPU-hour on average — NVIDIA’s maximum payment, which falls as capacity is sold to third parties; Sharon keeps the anchor price on capacity it sells and shares the spread above it at an undisclosed rate. The page carries $3.29 (owner ruling, 3 Aug 2026); the floor and a 40%-share placement are scenarios. No placement has printed, and reports of a pause in NVIDIA’s wider programme are unaddressed.<span class=\"src\">8-K 12 Jun 2026 · NVIDIA Q2 FY27 10-Q · SemiAnalysis</span>",
       "<b>Evidence.</b> Contract dollars and terms are filed; the ESDS Service Order is public; GPU counts on two contracts are inferred; no customer is named except ESDS and NVIDIA. ESDS (CRISIL A-/Positive) says it paid a USD 140m cash advance; no letter of credit is disclosed. Its go-live has slipped from 16 September to December: cluster testing was still running on 2 November, with ready-for-service between the first week of December and 17 December. ESDS puts its price at ~$3.50 an hour against ~$7 now quoted for the same B300s. Of 13 tranches, 10 carry an estimated expiry, 6 an unverified price and 3 an assumed commitment; the 2028 Vera Rubin tranches use a house density (250 per MW) and a rate derived from the shared curve, with no company pricing.<span class=\"src\">tranche table · ESDS call 2 Nov · CRISIL · GreenSquareDC 19 Oct</span>"
      ],
      [
-      "<b>Prepay, then borrow against the contract.</b> Policy is 10–20% of contract value at signing to fund the purchase order; the inaugural $356m GPU-backed SPV facility (Tranche A $150m at 7.25% stepping to 9.95%, Tranche B $206m at 9.95%, 42-month bullet with a cash sweep) is “the first in an expected series”, with Tranche A repaid from the escrowed customer deposit on acceptance. Its one-month availability period from 28 September has passed with no disclosure of a draw, extension or lapse; the net-cash tile is 30 June, and Q3 results come after the close on 16 November 2026.<span class=\"src\">10-K · Q2 deck · 8-K 1 Oct 2026 and facility agreement</span>",
+      "<b>Prepay, then borrow against the contract.</b> Policy is 10–20% of contract value at signing to fund the purchase order; the inaugural $356m GPU-backed SPV facility (Tranche A $150m at 7.25% stepping to 9.95%, Tranche B $206m at 9.95%, 42-month bullet with a cash sweep) is “the first in an expected series”, with Tranche A repaid from the escrowed customer deposit on acceptance. It was undrawn at 30 September; the 10-Q of 16 November says the facility was completed after quarter-end and gives no amount drawn.<span class=\"src\">10-K · Q2 deck · 8-K 1 Oct 2026 and facility agreement</span>",
       "<b>$2.6bn raised in ten months.</b> $103m pre-IPO notes (converted at $12.53), $74m from the TCDC sale, $125m IPO at $30 (Feb), $350m 6.00% converts (May), $900m of equity and pre-funded warrants at $68.73 plus $700m 4.75% converts (June), $356m of GPU debt (Sep). The USD.AI ($500m) and Digital Alpha ($200m) facilities remain undocumented and undrawn.<span class=\"src\">10-Q · 8-Ks · S-1/A 20 Aug</span>",
-      "<b>The catch:</b> $6.1bn of hardware is committed on the contracted book against $1.86bn of cash. At today’s price the residual equity in the model is raised at $23.32, against a June placement at $68.73 (Situational Awareness now holds 21.1% at a ~$65 cost); the converts (strikes $48.24 and $99.66) stay debt unless the price recovers.<span class=\"src\">funding stack · summary table · 13D/A 17 Sep</span>"
+      "<b>The catch:</b> $5.35bn of hardware commitments remain to be paid on the contracted book (10-Q: $5.3bn at 30 September and $50m added since) against $1.34bn of cash and $0.32bn in escrow and deposits. At today’s price the residual equity in the model is raised at $23.32, against a June placement at $68.73 (Situational Awareness now holds 21.1% at a ~$65 cost); the converts (strikes $48.24 and $99.66) stay debt unless the price recovers.<span class=\"src\">funding stack · summary table · 13D/A 17 Sep</span>"
      ],
      [
       "<b>Costs are rent and power.</b> SemiAnalysis’s inputs — colocation $100 per kW-month, power $0.05/kWh — leave 88–91% contract-level margins; the NEXTDC 72 MW order ($623m, establishment fees plus monthly charges, power passed through separately) implies $0.9–1.7m per MW-year depending on its undisclosed term, most consistent with a five-to-six-year billing term at $120–144 per kW-month; the company guides ~75% gross; consensus carries 47–50% EBITDA through the ramp quarters and 55% for 2027 once overhead and the NVIDIA share are charged. The page runs 60% in every quarter and in the terminal MW.<span class=\"src\">SemiAnalysis · 10-Q · Bloomberg</span>",
@@ -13057,7 +13065,7 @@
      ]
     ],
     "footer": {
-     "sources": "Q2-26 10-Q (filed 6 Aug 2026, amended 11 Aug) and the Q2 results release and deck; Q1-26 10-Q with the ESDS Service Order (Ex. 10.17); FY25 10-K (31 Mar 2026); 8-Ks for the ESDS (1 Apr), global technology company (14 May), NVIDIA (12 Jun), New Zealand (16 Jul) and AI-platform (4 Aug) contracts, the 2031 and 2032 convertible notes (26 Apr, 18 May, 17 and 22 Jun), the June equity placement, the first acceptance (20 Aug), the equity-plan amendment (28 Aug), the GPU-backed facility (1 Oct) and its syndicated facility agreement; the 13D/A of Situational Awareness (17 Sep); NVIDIA’s Q2 FY27 10-Q; NEXTDC’s FY26 report and 21 Oct 2026 update; GreenSquareDC releases (21 Sep, 19 Oct); ESDS Software Solutions results, call and CRISIL rating (Sep 2026) and its Q2 FY27 results, presentation and call transcript (2 and 6 Nov 2026); the Q1 and Q2 2026 call transcripts; SemiAnalysis “Sharon AI: From 4MW to 132MW” (3 Aug 2026, owner export); Bloomberg BEst consensus (3 Aug 2026, owner export); Finnhub for the market reference. Research pack: ~/Research/SHAZ/SHAZ.json.",
+     "sources": "Q3-26 10-Q (filed 16 Nov 2026); Q2-26 10-Q (filed 6 Aug 2026, amended 11 Aug) and the Q2 results release and deck; Q1-26 10-Q with the ESDS Service Order (Ex. 10.17); FY25 10-K (31 Mar 2026); 8-Ks for the ESDS (1 Apr), global technology company (14 May), NVIDIA (12 Jun), New Zealand (16 Jul) and AI-platform (4 Aug) contracts, the 2031 and 2032 convertible notes (26 Apr, 18 May, 17 and 22 Jun), the June equity placement, the first acceptance (20 Aug), the equity-plan amendment (28 Aug), the GPU-backed facility (1 Oct) and its syndicated facility agreement; the 13D/A of Situational Awareness (17 Sep); NVIDIA’s Q2 FY27 10-Q; NEXTDC’s FY26 report and 21 Oct 2026 update; GreenSquareDC releases (21 Sep, 19 Oct); ESDS Software Solutions results, call and CRISIL rating (Sep 2026) and its Q2 FY27 results, presentation and call transcript (2 and 6 Nov 2026); the Q1 and Q2 2026 call transcripts; SemiAnalysis “Sharon AI: From 4MW to 132MW” (3 Aug 2026, owner export); Bloomberg BEst consensus (3 Aug 2026, owner export); Finnhub for the market reference. Research pack: ~/Research/SHAZ/SHAZ.json.",
      "model": "Shared pricing and contract-cohort model (spec §6i). Existing commitments, estimated coverage, same-hardware renewals and new business are distinguished. Pricing, expiry and continuity assumptions are exposed with their evidence. Company financing and capex retain the dated research snapshot."
     },
     "cohorts": {
@@ -13079,7 +13087,7 @@
       2027,
       2030
      ],
-     "basisNote": "Each cohort is a delivery of chips with the contracts sold on it and the loan against it. Megawatts, dates, contract shares and prices are the tranches of the revenue section, unchanged, and capex is the funding section’s cash calendar. A cohort earns its first-term price to the end of that term, then re-lets at the same price (the shared renewal assumption) until the chips retire, eight years after first revenue in the base, and then stops: nothing is assumed after that, no growth and no replacement fleet. Sharon AI owns no halls. Every megawatt sits in a colocation hall, so running costs are fees and power per kilowatt plus overhead fixed in dollars, and a price change falls straight through to cash profit. Every loan is repaid when it falls due. The one loan Sharon AI has filed is repaid in a single sum after 42 months and new cohort loans copy it, so most of the debt falls due in 2030 and 2031. New shares are sold only when cash would otherwise fall below its floor, at the value per share the run-off itself arrives at, carried forward to the day of the sale, so buyers pay what a share is then worth. The value is the cash left for shareholders, discounted at the house rate. The opening balance sheet is the funding section’s, 30 June 2026; it does not yet take the 30 September 2026 statements filed on 16 November.",
+     "basisNote": "Each cohort is a delivery of chips with the contracts sold on it and the loan against it. Megawatts, dates, contract shares and prices are the tranches of the revenue section, unchanged, and capex is the funding section’s cash calendar. A cohort earns its first-term price to the end of that term, then re-lets at the same price (the shared renewal assumption) until the chips retire, eight years after first revenue in the base, and then stops: nothing is assumed after that, no growth and no replacement fleet. Sharon AI owns no halls. Every megawatt sits in a colocation hall, so running costs are fees and power per kilowatt plus overhead fixed in dollars, and a price change falls straight through to cash profit. Every loan is repaid when it falls due. The one loan Sharon AI has filed is repaid in a single sum after 42 months and new cohort loans copy it, so most of the debt falls due in 2030 and 2031. New shares are sold only when cash would otherwise fall below its floor, at the value per share the run-off itself arrives at, carried forward to the day of the sale, so buyers pay what a share is then worth. The value is the cash left for shareholders, discounted at the house rate. The opening balance sheet is the funding section’s, 30 September 2026.",
      "stages": [
       {
        "id": "earning",
@@ -13161,8 +13169,8 @@
      },
      "receivables": {
       "share": 0.105,
-      "opening": 0.0012,
-      "basis": "Customers pay in arrears: trade receivables were $4.2m at 30 Sep 2026, 10.5% of annualised September-quarter revenue of $9.9m (10-Q), and stay at that share. The $1.2m owed at 30 June 2026 opens the balance.",
+      "opening": 0.0042,
+      "basis": "Customers pay in arrears: trade receivables were $4.2m at 30 Sep 2026, 10.5% of annualised September-quarter revenue of $9.9m (10-Q), and stay at that share. That $4.2m opens the balance.",
       "source": [
        {
         "label": "Sharon AI 10-Q, quarter ended 30 Sep 2026",
@@ -13189,10 +13197,10 @@
       }
      ],
      "debt": {
-      "asOf": "2026-06-30",
-      "principalBn": 1.055,
+      "asOf": "2026-09-30",
+      "principalBn": 1.1525,
       "unamortisedBn": 0,
-      "basis": "Debt as the funding section carries it at 30 June 2026: the two convertible series at their $1.05bn of principal and $5m of finance leases. The 6.00% notes of May 2031 ($350m) and the 4.75% notes of June 2032 ($700m) are carried at the lowest conversion prices their indentures allow, $40.201 and $68.73, which apply once shares are sold below the initial prices of $48.24 and $99.66. A series converts only when the run-off’s own price, carried to its maturity date, clears that price; otherwise it is repaid in cash. In the base both convert. The $356m facility was drawn after the balance-sheet date and sits among the cohort loans, against the global technology company’s chips.",
+      "basis": "Debt as the funding section carries it at 30 September 2026: the two convertible series at their $1.05bn of principal and $102m of finance leases. The 6.00% notes of May 2031 ($350m) and the 4.75% notes of June 2032 ($700m) are carried at the lowest conversion prices their indentures allow, $40.201 and $68.73, which apply once shares are sold below the initial prices of $48.24 and $99.66. A series converts only when the run-off’s own price, carried to its maturity date, clears that price; otherwise it is repaid in cash. In the base both convert. The $356m facility was undrawn at 30 September 2026. The run-off draws on its terms against the global technology company’s chips still to be paid for, $231m at the funding section’s advance rate; the rest of the facility would refinance chips paid for before that date and is not drawn here. Drawing it in full moves the value by three cents.",
       "source": [
        {
         "label": "Sharon AI 10-Q, quarter ended 30 Sep 2026",
@@ -13208,13 +13216,14 @@
       "secured": {
        "rate": 0.0572,
        "principal": {
-        "2026": 0.0006,
-        "2027": 0.0012,
-        "2028": 0.0012,
-        "2029": 0.0012,
-        "2030": 0.0008
+        "2026": 0.0069,
+        "2027": 0.0211,
+        "2028": 0.0211,
+        "2029": 0.021,
+        "2030": 0.0202,
+        "2031": 0.0122
        },
-       "basis": "Finance leases on older GPUs, $5m at 30 June 2026, repaid by 2030 at 5.72%, the weighted rate the 10-Q gives."
+       "basis": "Finance leases on GPUs and networking equipment, $102.5m at 30 September 2026, repaid by 2031 at 5.72%, the weighted rate the 10-Q gives. The yearly amounts are the 10-Q’s minimum payments ($7.9m in the rest of 2026, about $24m a year from 2027 to 2030, $13.8m in 2031) less a pro-rata share of the $14.1m of interest in them."
       },
       "notes": [],
       "converts": [
@@ -13260,8 +13269,7 @@
        "loan": {
         "rate": 0.116,
         "tenor": 3.5,
-        "balloon": 1,
-        "drawBn": 0.356
+        "balloon": 1
        }
       },
       {
@@ -13770,8 +13778,8 @@
     "calibration": {
      "rampMult": 1,
      "appliesTo": "the uncontracted share of each tranche only",
-     "fittedOn": "2026Q1–2026Q2 reported revenue (two quarters)",
-     "basis": "The company reported $0.29m in Q1-26 and $1.9m in Q2-26 (10-Q); Q4-25 was $1.57m and Q1-25 $0.33m — a lumpy, sub-scale merchant fleet (432 GPUs at Sep-25; FY25 ~82% of revenue from three customers) before the take-or-pay book starts billing in Q3–Q4 2026. The legacy fleet is carried at $0.30/GPU-hr and the M3 cluster at 70% contracted on a six-quarter sell-down, which reproduces the two quarters; Q4-25 is shown as a print but not fitted. There is no multi-quarter revenue history to calibrate a sell-down leg; rampMult 1."
+     "fittedOn": "2026Q1–2026Q3 reported revenue (three quarters)",
+     "basis": "The company reported $0.29m in Q1-26 and $1.9m in Q2-26 (10-Q); Q4-25 was $1.57m and Q1-25 $0.33m — a lumpy, sub-scale merchant fleet (432 GPUs at Sep-25; FY25 ~82% of revenue from three customers) before the take-or-pay book starts billing in Q3–Q4 2026. The legacy fleet is carried at $0.30/GPU-hr and the M3 cluster at 70% contracted on a six-quarter sell-down, which reproduces the two quarters; Q4-25 is shown as a print but not fitted. There is no multi-quarter revenue history to calibrate a sell-down leg; rampMult 1. The September 2026 quarter printed $9.9m (10-Q): the global technology company’s first cluster went live in stages from 20 August — $28m of its $187m escrowed deposit was released on the first go-live, the rest is due on the next phase, expected within twelve months of May 2026 — so that tranche is carried on a four-quarter ramp, which retrodicts $9.0m (−9%)."
     },
     "actualsSource": "Q2-26 10-Q (filed 6 Aug 2026, amended 11 Aug): revenue $294k Q1-26, $1.9m Q2-26",
     "actuals": {
@@ -13780,6 +13788,9 @@
      },
      "2026Q2": {
       "aiRevM": 1.9
+     },
+     "2026Q3": {
+      "aiRevM": 9.93
      }
     },
     "earningRate": 2.48,
@@ -13956,7 +13967,7 @@
       }
      },
      {
-      "n": "Global technology company · NEXTDC S6 Sydney · phase 1 (accepted 20 Aug)",
+      "n": "Global technology company · NEXTDC S6 Sydney · phase 1 (first go-live 20 Aug, in stages)",
       "campus": "NEXTDC S6 Sydney",
       "grossMW": 7.8,
       "itMW": 6,
@@ -13964,7 +13975,7 @@
       "gen": "blackwell",
       "energize": "2026Q3",
       "rev": "2026Q3",
-      "rampQtrs": 1,
+      "rampQtrs": 4,
       "ctr": 1,
       "rate": 3.75,
       "signed": 1,
@@ -20227,7 +20238,7 @@
    "picture": [
     "<b>Separate confidence from value.</b> Existing-book allocations may be inferred; assumed renewals and future contracts are separate categories. None is a probability-calibrated confidence measure.",
     "<b>Market comparison.</b> All three reports carry the 10 November 2026 close as the market reference and as the price at which new equity is issued: $19.73 for IREN, $48.73 for CoreWeave, $134.00 for Nebius.",
-    "<b>Balance-sheet dates.</b> IREN and CoreWeave are on 30 September 2026 balance sheets (IREN pro forma for October; CoreWeave from the Q3 results release and the 10-Q of 12 November). Nebius is on 30 June 2026 pro forma for the August converts; its Q3 results are due 12 November 2026."
+    "<b>Balance-sheet dates.</b> All three are on 30 September 2026 balance sheets (IREN pro forma for October; CoreWeave from the Q3 results release and the 10-Q of 12 November; Nebius from the 6-K of 12 November)."
    ],
    "convergence": [
     "<b>One market curve.</b> New business uses the same house curve across all three companies. Term, hardware, cost, delivery and evidence differences remain visible. The initial curve does not calibrate a tenor premium or a company software premium.",
@@ -20236,8 +20247,8 @@
    ]
   },
   "footer": {
-   "sources": "The three research pages and their research packs (IREN Q1 FY27 10-Q, deck and 5 Nov 2026 call, and the FY26 10-K; CoreWeave Q3-26 results release of 10 Nov 2026, the 8-Ks of 17 and 22 Sep 2026, Q2-26 10-Q, FY25 10-K, 424B4 and the Q1-25 to Q2-26 transcripts; Nebius FY25 20-F, Q2-26 6-K, the 6-Ks to 17 Oct 2026 and the shareholder letters), lessor filings (Core Scientific, Applied Digital, Galaxy), SemiAnalysis public posts, index and “Neoclouds 3Q2026 Update”; the three-way convergence research round of 8 Sep 2026 (five strands, adversarially verified, filed at ~/Research/convergence-2026-09-08.json); the CoreWeave parity round of 10 Sep 2026 (four strands, two adversaries each, filed at ~/Research/CRWV/parity-2026-09-10.json).",
-   "model": "Recomputed from the same shared cohort, pricing and financing calculations as the company reports. IREN and CoreWeave are on 30 Sep 2026 balance sheets, Nebius on 30 Jun 2026 pro forma August; every reference price is the 10 Nov 2026 close."
+   "sources": "The three research pages and their research packs (IREN Q1 FY27 10-Q, deck and 5 Nov 2026 call, and the FY26 10-K; CoreWeave Q3-26 results release of 10 Nov 2026, the 8-Ks of 17 and 22 Sep 2026, Q2-26 10-Q, FY25 10-K, 424B4 and the Q1-25 to Q2-26 transcripts; Nebius FY25 20-F, Q2-26 and Q3-26 6-Ks, the 6-Ks to 17 Oct 2026 and the shareholder letters), lessor filings (Core Scientific, Applied Digital, Galaxy), SemiAnalysis public posts, index and “Neoclouds 3Q2026 Update”; the three-way convergence research round of 8 Sep 2026 (five strands, adversarially verified, filed at ~/Research/convergence-2026-09-08.json); the CoreWeave parity round of 10 Sep 2026 (four strands, two adversaries each, filed at ~/Research/CRWV/parity-2026-09-10.json).",
+   "model": "Recomputed from the same shared cohort, pricing and financing calculations as the company reports. IREN, CoreWeave and Nebius are on 30 Sep 2026 balance sheets; every reference price is the 10 Nov 2026 close."
   },
   "mwBasis": {
    "IREN": "critical IT MW, stated “(IT)” with gross given separately (gross/IT 1.4–1.6 liquid, ~1.2 air)",
