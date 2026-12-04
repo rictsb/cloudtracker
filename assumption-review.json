@@ -4273,16 +4273,16 @@
   },
   "schemaVersion": 1,
   "status": "ready",
-  "checkedAt": "2026-12-04T00:07:29.814Z",
-  "attemptedAt": "2026-12-04T00:07:29.814Z",
-  "lastSuccessAt": "2026-12-04T00:07:29.814Z",
-  "sourceHash": "b8b0b8f3365d9f53114d99cb46c5ea51c7ab7f7409edb700928260eb86a9befa",
+  "checkedAt": "2026-12-04T02:16:44.914Z",
+  "attemptedAt": "2026-12-04T02:16:44.914Z",
+  "lastSuccessAt": "2026-12-04T02:16:44.914Z",
+  "sourceHash": "0c77581e355e81b2b2d7586fdd8fafb53b58e8bd96fccaa796f23f92213c3116",
   "quoteHash": "c936a5073b32cf0dcdfb6807576a3da6742b126eb214a7694ab3e582ea71f230",
-  "modelHash": "af2a0d35af163d428877429cfd0c48871fdb2132d7fa831afa4db75467fabe1e",
+  "modelHash": "bd9461079b6c5d83e06a42965eb4084a14315b5702551ae3a484faa204220035",
   "provenance": {
     "data": {
       "file": "data.json",
-      "hash": "b8b0b8f3365d9f53114d99cb46c5ea51c7ab7f7409edb700928260eb86a9befa",
+      "hash": "0c77581e355e81b2b2d7586fdd8fafb53b58e8bd96fccaa796f23f92213c3116",
       "asOf": null
     },
     "quotes": {
@@ -4295,7 +4295,7 @@
       "priceCount": 22
     },
     "model": {
-      "hash": "af2a0d35af163d428877429cfd0c48871fdb2132d7fa831afa4db75467fabe1e",
+      "hash": "bd9461079b6c5d83e06a42965eb4084a14315b5702551ae3a484faa204220035",
       "files": [
         "assumption-core.cjs",
         "assumption-proposals.cjs",
@@ -4310,7 +4310,7 @@
     },
     "run": {
       "trigger": "push",
-      "commit": "768865c84622447048ca0694d6cfa609c9b18a91"
+      "commit": "50d323787f7fe2dce4f03a34d3b69fdccf4d8dfb"
     }
   },
   "cadence": {
