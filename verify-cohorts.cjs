@@ -92,7 +92,7 @@ for(const c of names){
   eq(principal,K.debt.principalBn,tk+' debt blocks do not add to the filed principal',1e-3);
   assert.deepStrictEqual(K.groups.map(g=>g.stage).filter(s=>!K.stages.some(x=>x.id===s)),[],tk+' cohort group has an unknown stage');
   near(principal-K.debt.unamortisedBn,F.DEBT0,.011,tk+' filed principal less unamortised costs differs from the page debt');checks++;
-  eq(sum(K.debt.converts.map(x=>x.amount)),F.CONV,tk+' convertible principal',1e-3);
+  eq(sum(K.debt.converts.map(x=>x.amount)),F.CONV,tk+' convertible principal',1.5e-3);   // each series is carried to the nearest million
   assert.deepStrictEqual(K.debt.converts.map(x=>[x.amount,x.strike,x.cap]),F.SERIES,tk+' convert terms differ from the page');checks++;
   eq(M.cash.opening,F.CASH0+(F.CASH_R||0),tk+' opening cash',1e-12);
   eq(sum(M.deferred),sum((F.prepay.credits||[]).map(x=>x.amt)),tk+' opening prepayments earned back',1e-9);
@@ -104,10 +104,34 @@ for(const c of names){
   near(sum(pol.T.equityIn),policy,1e-9,tk+' policy scenario differs from the page policy');near(sum(pol.R.issue),0,1e-12,tk+' policy scenario also sells shares for a shortfall');
   if(K.finance.newShares==='shortfall'){near(sum(r.T.equityIn),0,1e-12,tk+' shares sold without a shortfall');near(sum(r.R.corpDraw),0,1e-12,tk+' shortfall borrowed as well as sold');
     assert.ok(r.R.cash.every(v=>v>=F.MINCASH-1e-9),tk+' cash falls below the floor');assert.ok(r.R.issue.every((v,p)=>v<1e-12||Math.abs(r.R.cash[p]-F.MINCASH)<1e-9),tk+' shares sold beyond the floor');}
-  near(r.equityRaised,sum(r.T.equityIn)+sum(r.R.issue),1e-12,tk+' equity raised');near(r.newShares,r.equityRaised*1000/F.EQ_PX,1e-6,tk+' new share count');checks+=4;
+  near(r.equityRaised,sum(r.T.equityIn)+sum(r.R.issue),1e-12,tk+' equity raised');checks+=3;
+  // new shares are counted at the price they are sold at. Sold at the run-off's own value, that price is the value per share itself:
+  // (shareholder cash − money raised) ÷ the shares before the sale. The funding section's price stays a named case, and its policy keeps that price.
+  {const pg=C.run(C.fromTranches(c,data.researchPricing,{issueAt:'page'})),equity=M.equity.basis==='ev'?r.equityEV:r.equityCash;
+   near(pg.newShares,pg.equityRaised*1000/F.EQ_PX,1e-6,tk+' new share count at the funding section’s price');near(pol.newShares,pol.equityRaised*1000/F.EQ_PX,1e-6,tk+' policy share count');checks+=2;
+   if(K.finance.issueAt==='value'){
+     assert.equal(M.equity.issueAt,'value',tk+' the run-off does not sell new shares at its own value');
+     if(r.equityRaised>0){assert.ok(!r.unfunded&&r.issuePrice>0,tk+' no share price funds the base run-off');near(r.issuePrice,r.ps,1e-6,tk+' new shares are not sold at the run-off value');
+       near(r.newShares*r.issuePrice/1000,r.equityRaised,1e-9,tk+' new share count at the run-off value');
+       near(r.ps*(r.shares-r.newShares)/1000,equity-r.equityRaised,1e-6,tk+' a sale at the run-off value moved what existing holders keep');
+       assert.equal(pg.ps<r.ps,F.EQ_PX<r.ps,tk+' selling below what a share is worth does not lower the value');}
+     assert.equal(C.fromTranches(c,data.researchPricing,{pagePolicy:true}).equity.issueAt,'price',tk+' the policy scenario does not keep the funding section’s price');
+     assert.equal(C.fromTranches(c,data.researchPricing,{equityPrice:30}).equity.issueAt,'price',tk+' a stated share price is overridden');
+     const named=K.scenarios.find(s=>s.d.issueAt==='page');assert.ok(named&&named.name.includes('$'+F.EQ_PX.toFixed(2)),tk+' the issue-price scenario does not name the funding section’s price');
+     // a case that needs more outside money than the business is worth has no share price: no new shares are counted and the money comes off the value
+     const bad=C.run(C.fromTranches(c,data.researchPricing,{priceAll:.1}));
+     assert.ok(bad.unfunded&&bad.newShares===0&&bad.issuePrice==null&&bad.ps<0,tk+' a plan worth less than the money it needs is not marked unfunded');
+     near(bad.ps*bad.shares/1000,(M.equity.basis==='ev'?bad.equityEV:bad.equityCash)-bad.equityRaised,1e-6,tk+' an unfunded case does not take the money off the value');checks+=10;
+   }else{near(r.newShares,r.equityRaised*1000/F.EQ_PX,1e-6,tk+' new share count');checks++;}}
+  // plan ladder: nested stages of the build, the signed book first and the whole plan last
+  if(K.ladder){const LD=K.ladder,beyond=K.groups.filter(g=>g.stage==='pipeline').map(g=>g.id).sort();
+    assert.deepStrictEqual([...LD[0].dropGroups].sort(),beyond,tk+' the first ladder stage is not the signed book');assert.equal(LD.at(-1).dropGroups.length,0,tk+' the last ladder stage is not the whole plan');
+    assert.ok(LD.every((s,i)=>!i||(s.dropGroups.length<LD[i-1].dropGroups.length&&s.dropGroups.every(g=>LD[i-1].dropGroups.includes(g)))),tk+' ladder stages are not nested');
+    assert.ok(LD.every(s=>s.dropGroups.every(g=>K.groups.some(x=>x.id===g))),tk+' a ladder stage names an unknown group');checks+=4;}
   assert.ok(r.cohorts.every(x=>x.debt.every(v=>v>-1e-9)),tk+' a cohort loan balance goes negative');
   near(r.R.debt.at(-1),0,1e-6,tk+' debt left at the end of the run-off');checks+=3;
-  assert.ok(r.T.rev.at(-1)>=0&&sum(r.T.rev.slice(-4))<sum(r.T.rev.slice(0,4)),tk+' the run-off does not run off');checks++;
+  {const four=r.T.rev.map((_,p)=>sum(r.T.rev.slice(p,p+4))),peak=Math.max(...four);   // the last year earns less than half the peak year, on fewer megawatts than the peak
+   assert.ok(r.T.rev.at(-1)>=0&&sum(r.T.rev.slice(-4))<peak/2&&r.T.mw.at(-1)<Math.max(...r.T.mw),tk+' the run-off does not run off');checks++;}
   // the engine's own identities
   near(r.equityEV,r.ev-r.debt0+r.cash0+sum(r.equitySold.map((x,p)=>x*r.df[p])),1e-9,tk+' enterprise bridge');
   near(r.ps*r.shares/1000,M.equity.basis==='ev'?r.equityEV:r.equityCash,1e-6,tk+' value per share × diluted shares');checks+=2;
@@ -118,16 +142,44 @@ for(const c of names){
   // rent dials: stepped rent at the booked rate with no rise is the flat base; a rise or rent past the chips only costs; the rise touches rent, never power
   const R0=K.costs.rentKWmo,power=K.costs.rentPowerKWmo-R0;
   near(ps({rentRunning:R0,rentNew:R0}),r.ps,1e-9,tk+' stepped rent at the booked rate does not reproduce the flat base');
+  if(R0>0){
   assert.ok(ps({rentRise:.03,rentRiseFrom:'today'})<ps({rentRise:.03})&&ps({rentRise:.03})<r.ps,tk+' a rent rise does not lower the value');
   assert.ok(ps({rentRise:.03,rentRunning:R0-10,rentNew:R0-10})>ps({rentRise:.03}),tk+' a lower starting rent does not raise the value');
   assert.ok(ps({leaseTailYears:4})<r.ps&&ps({leaseTailYears:7})<ps({leaseTailYears:4}),tk+' rent past the chips does not lower the value');
+  }else{
+  // a name that owns its halls pays no rent: a rent rise and a lease tail change nothing, and its halls are capex in the calendar
+  near(ps({rentRise:.03,rentRiseFrom:'today'}),r.ps,1e-9,tk+' pays no rent, yet a rent rise moved the value');near(ps({leaseTailYears:7}),ps({leaseTailYears:4}),1e-9,tk+' pays no rent, yet a longer lease tail moved the value');
+  assert.ok(sum(M.cohorts.map(x=>x.meta.hallBn))>0,tk+' pays no rent and has no hall cost in its capex calendar');
+  }
   // a lease length is the chip life plus the empty years left on it, at any chip life; a lease no longer than the chips leaves none
   near(ps({leaseYears:K.lifeYears+4}),ps({leaseTailYears:4}),1e-12,tk+' a lease four years longer than the chips is not four empty years');
   near(ps({lifeYears:K.lifeYears-2,leaseYears:K.lifeYears+4}),ps({lifeYears:K.lifeYears-2,leaseTailYears:6}),1e-12,tk+' a shorter chip life does not lengthen the empty years of a fixed lease');
   near(ps({leaseYears:K.lifeYears-1}),r.ps,1e-12,tk+' a lease shorter than the chips leaves empty years');checks+=3;
-  const stepped=C.fromTranches(c,data.researchPricing,{rentRise:.03}).cohorts.flatMap(k=>k.rent.slice(1).map((x,i)=>(x.kwmo-power)/(k.rent[i].kwmo-power)));
-  assert.ok(stepped.length>0&&stepped.some(v=>Math.abs(v-1.03)<1e-9)&&stepped.every(v=>Math.abs(v-1)<1e-9||Math.abs(v-1.03)<1e-9),tk+' a rent step is not the stated yearly rise on the rent part alone');
+  if(R0>0){const stepped=C.fromTranches(c,data.researchPricing,{rentRise:.03}).cohorts.flatMap(k=>k.rent.slice(1).map((x,i)=>(x.kwmo-power)/(k.rent[i].kwmo-power)));
+  assert.ok(stepped.length>0&&stepped.some(v=>Math.abs(v-1.03)<1e-9)&&stepped.every(v=>Math.abs(v-1)<1e-9||Math.abs(v-1.03)<1e-9),tk+' a rent step is not the stated yearly rise on the rent part alone');}
   near(ps({pageMargin:true,rentRise:.03}),ps({pageMargin:true}),1e-12,tk+' the flat-margin basis moved with a rent dial');checks+=6;
+  // funding as the report funds it: the share count nets shares already paid for; prepayments follow the funding section's base and dated schedule
+  {const PP=F.prepay||{},SP=PP.special||{},AL=PP.alreadyReceived||{},fin=K.finance,onGpu=fin.prepayOn==='gpu',TR=c.ramp.tranches;
+   eq(M.equity.shares,F.SH0-(F.FWD||0),tk+' opening share count',1e-12);
+   let credited=0,got=0;
+   r.grid.forEach((g,p)=>{const q=a.CAPQ[g.label]||[0,0],base=(onGpu?q[0]:q[0]+q[1])/1000,fresh=SP[g.label]&&SP[g.label].replaceG&&base>0?Math.max(0,1-SP[g.label].replaceG/base):1;
+     const members=TR.filter(t=>RC.RAMP_QS(t.energize)===T0+p),mw=sum(members.map(t=>t.itMW)),pooled=(K.capexPools||[]).some(x=>T0+p>=RC.RAMP_QS(x.from)&&T0+p<=RC.RAMP_QS(x.to));
+     const cash=sum(M.cohorts.flatMap(x=>x.prepay.map(y=>y.received[p]||0)));got+=cash;
+     if(!pooled){const formula=mw>0?sum(members.map(t=>t.ctr*fin.prepayRatio*base*fresh*t.itMW/mw)):0;near(cash,Math.max(0,formula-(AL[g.label]||0)),1e-9,tk+' prepayments received in '+g.label+' are not the funding section\u2019s schedule');}
+     near(M.received[p],(SP[g.label]&&SP[g.label].upfront)||0,1e-12,tk+' dated customer receipt in '+g.label);});
+   M.cohorts.forEach(x=>x.prepay.forEach(y=>{credited+=y.credited!=null?y.credited:sum(y.received);}));
+   near(credited,got+sum(Object.entries(AL).filter(([q])=>RC.RAMP_QS(q)>=T0).map(([,v])=>v)),1e-9,tk+' prepayments earned back are not what was received plus what was already held');checks+=3;
+   // a group's own loan: its rate and tenor, and where it states a committed amount, that amount and no more
+   for(const g of K.groups.filter(g=>g.loan)){const ms=M.cohorts.filter(x=>x.group===g.id&&x.loan);
+     assert.ok(ms.length>0&&ms.every(x=>(g.loan.rate==null||Math.abs(x.loan.rate-g.loan.rate)<1e-12)&&(g.loan.tenor==null||x.loan.tenor===g.loan.tenor)),tk+' group '+g.id+' loans do not carry the group\u2019s terms');
+     if(g.loan.drawBn!=null)near(sum(ms.map(x=>sum(x.loan.draw))),g.loan.drawBn,1e-9,tk+' group '+g.id+' does not draw its committed amount');checks++;}
+   // lenders never advance more than their stated share of chips and of halls
+   M.cohorts.filter(x=>x.loan&&!(K.groups.find(g=>g.id===x.group).loan||{}).drawBn).forEach(x=>x.loan.draw.forEach((v,p)=>{const q=a.CAPQ[r.grid[p].label]||[0,0],cx=x.capex[p],gpu=q[1]>0?cx*q[0]/(q[0]+q[1]):cx,shell=fin.advanceShell!=null?fin.advanceShell:fin.advance;
+     assert.ok(v<=(fin.advance*gpu+shell*(cx-gpu))*x.meta.ctr+fin.spotAdvance*cx*(1-x.meta.ctr)+1e-9,tk+' '+x.id+' borrows beyond the advance in '+r.grid[p].label);}));checks++;
+   if(sum(M.cohorts.map(x=>x.meta.hallBn))>0){assert.ok(ps({hallValue:1})>r.ps,tk+' halls that keep their value do not raise the run-off');checks++;}
+   // the grid reaches every maturity even when chips stop at the end of their first contract
+   {const short=C.fromTranches(c,data.researchPricing,{termOnly:true}),due=Math.max(0,...K.debt.notes.concat(K.debt.converts).map(x=>RC.RAMP_QS(x.due)));assert.ok(T0+short.grid.length-1>=due,tk+' a maturity falls outside the first-contract-only grid');checks++;}
+  }
   // generated payload is current and complete
   const P=JSON.parse(fs.readFileSync(path.join(base,tk.toLowerCase()+'-data.json'),'utf8'));
   assert.ok(P.cohorts,tk+' report payload has no cohort block — rerun export-research.js');
@@ -157,6 +209,13 @@ for(const c of names){
       near(B.at(-1).bn*1000/V.base.sharesM,V.base.valuePerShare,1e-6,at+'bridge equity over shares is not the value');
       assert.equal(V.tie.firstGap==null,V.tie.maxGap<1e-6,at+'the revenue tie and its first gap disagree');
       assert.equal(V.years.at(-1).year,Math.floor(x.mid.at(-1)),at+'year table ends in the wrong year');checks+=9+shown.length;
+      near(V.base.newSharesM,x.newShares,1e-6,at+'new share count is stale');assert.equal(V.base.unfunded,!!x.unfunded,at+'the unfunded mark is stale');assert.equal(V.base.issuePrice==null,x.issuePrice==null,at+'the issue price is stale');checks+=3;
+      // the plan ladder at this life: each row is the engine stopped at that stage, at the run-off's own value and at the funding section's price
+      if(K.ladder){assert.deepStrictEqual(V.ladder.map(s=>s.id),K.ladder.map(s=>s.id),at+'ladder stages');
+        K.ladder.forEach((s,i)=>{const d=Object.assign({},L,s.dropGroups.length?{dropGroups:s.dropGroups}:{}),em=C.fromTranches(c,data.researchPricing,d),e=C.run(em),g=C.run(C.fromTranches(c,data.researchPricing,Object.assign({},d,{issueAt:'page'}))),row=V.ladder[i];
+          near(row.valuePerShare,e.ps,1e-9,at+'ladder stage '+s.id+' is stale');near(row.atPagePrice.valuePerShare,g.ps,1e-9,at+'ladder stage '+s.id+' at the funding section’s price is stale');
+          near(row.itMW,sum(em.cohorts.filter(k=>k.active).map(k=>k.meta.itMW)),1e-9,at+'ladder megawatts at stage '+s.id);assert.ok(!i||row.itMW>V.ladder[i-1].itMW,at+'ladder stage '+s.id+' adds no megawatts');});
+        near(V.ladder.at(-1).valuePerShare,V.base.valuePerShare,1e-9,at+'the whole-plan stage is not the run-off');checks+=2+4*K.ladder.length;}
     }
   }
   for(const block of ['costs','finance','tax','receivables'])assert.ok(K[block].basis&&K[block].source?.length,tk+' cohort '+block+' inputs carry no basis or source');

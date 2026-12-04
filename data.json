@@ -2216,7 +2216,7 @@
       2027,
       2030
      ],
-     "basisNote": "Each cohort is a delivery of chips with the contracts sold on it, the data-hall cost under it and the loan against it. Megawatts, dates, contract shares and prices are the tranches of the revenue section, unchanged, and capex is the funding section’s cash calendar. A cohort earns its first-term price to the end of that term, then re-lets at the same price (the shared renewal assumption) until the chips retire, eight years after first revenue in the base, and then stops: nothing is assumed after that, no growth and no replacement fleet. Running costs are physical — rent and power per kilowatt, plus operating cost fixed in dollars — so a price change falls straight through to cash profit. Every loan is repaid on its schedule. New shares are sold only when cash would otherwise fall below its floor, at the funding section’s issue price. The value is the cash left for shareholders, discounted at the house rate.",
+     "basisNote": "Each cohort is a delivery of chips with the contracts sold on it, the data-hall cost under it and the loan against it. Megawatts, dates, contract shares and prices are the tranches of the revenue section, unchanged, and capex is the funding section’s cash calendar. A cohort earns its first-term price to the end of that term, then re-lets at the same price (the shared renewal assumption) until the chips retire, eight years after first revenue in the base, and then stops: nothing is assumed after that, no growth and no replacement fleet. Running costs are physical — rent and power per kilowatt, plus operating cost fixed in dollars — so a price change falls straight through to cash profit. Every loan is repaid on its schedule. New shares are sold only when cash would otherwise fall below its floor, at the value per share the run-off itself arrives at, so buyers pay what a share is worth. The value is the cash left for shareholders, discounted at the house rate.",
      "stages": [
       {
        "id": "earning",
@@ -2257,8 +2257,9 @@
       "spotAdvance": 0.5,
       "prepayRatio": 0.42,
       "newShares": "shortfall",
+      "issueAt": "value",
       "corporateRate": 0.15,
-      "basis": "New cohort loans at 8.5%, repaid over five years from first revenue with 15% at the end (FundaAI). Lenders advance up to 90% of cost on contracted megawatts and 50% on uncontracted, and customers prepay 42% of cost on contracted megawatts — the funding section’s own terms; the loan fills only what the prepayment leaves. New shares are sold only to cover a cash shortfall, at the funding section’s issue price; that section’s fixed tenth of chip cost is kept as a scenario. Where a scenario borrows the shortfall instead, it pays 15% (FundaAI). Future prepayments and loans are assumptions, not committed funding.",
+      "basis": "New cohort loans at 8.5%, repaid over five years from first revenue with 15% at the end (FundaAI). Lenders advance up to 90% of cost on contracted megawatts and 50% on uncontracted, and customers prepay 42% of cost on contracted megawatts — the funding section’s own terms; the loan fills only what the prepayment leaves. New shares are sold only to cover a cash shortfall, at the value per share the run-off itself arrives at: buyers pay what a share is worth, so a sale neither adds to nor takes from the holders already there. One price serves every sale. The funding section’s issue price and its fixed tenth of chip cost are kept as scenarios, and the plan ladder shows both prices at each stage of the build. Where a scenario borrows the shortfall instead, it pays 15% (FundaAI). Future prepayments and loans are assumptions, not committed funding.",
       "source": [
        {
         "label": "FundaAI, “Deep|CRWV”",
@@ -2490,6 +2491,37 @@
        "reference": null
       }
      ],
+     "ladder": [
+      {
+       "id": "signed",
+       "name": "Signed contracts only",
+       "dropGroups": [
+        "2028",
+        "2029",
+        "2030"
+       ]
+      },
+      {
+       "id": "to2028",
+       "name": "Plus megawatts to 2028",
+       "dropGroups": [
+        "2029",
+        "2030"
+       ]
+      },
+      {
+       "id": "to2029",
+       "name": "Plus 2029 megawatts",
+       "dropGroups": [
+        "2030"
+       ]
+      },
+      {
+       "id": "all",
+       "name": "Whole plan to 2030",
+       "dropGroups": []
+      }
+     ],
      "scenarios": [
       {
        "id": "pagecosts",
@@ -2504,7 +2536,7 @@
        "id": "policy10",
        "theme": "Against the ledger",
        "name": "New shares for 10% of chip cost",
-       "note": "The funding policy behind the base value above: new shares for a tenth of each year’s chip cost from 2027, needed or not. Any shortfall is borrowed at 15%.",
+       "note": "The funding policy behind the base value above: new shares for a tenth of each year’s chip cost from 2027 at that section’s issue price, needed or not. Any shortfall is borrowed at 15%.",
        "d": {
         "pagePolicy": true
        }
@@ -2696,6 +2728,15 @@
        "note": "Prepayments cover 42% of cost, so the loan was never above 58%.",
        "d": {
         "advance": 0.7
+       }
+      },
+      {
+       "id": "pxpage",
+       "theme": "Prepayments and lending",
+       "name": "New shares sold at $48.73, the base value’s issue price",
+       "note": "The price the base value above uses for its own share sales. Where a share is worth more than that, each sale hands value to the buyers.",
+       "d": {
+        "issueAt": "page"
        }
       },
       {
@@ -7453,7 +7494,663 @@
      "H": 60,
      "basis": "Horizon revenue per earning IT MW and the actual modeled contract/spot revenue mix feed the shared steady-state DCF. Company running-cost margins and maintenance assumptions are retained. A 55% refresh reserve every four years plus 3% annual spares is a long-run house allowance, not compulsory retirement at a contract expiry. Post-horizon market growth of 6% for five years is a separate house assumption; new/renewed contracts reprice every three years in that terminal regime."
     },
-    "valuationMultiplePremium": 0.5
+    "valuationMultiplePremium": 0.5,
+    "cohorts": {
+     "asOf": "2026-12-03",
+     "basis": "cash",
+     "lifeYears": 8,
+     "lifeChoices": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "reletIndex": 1,
+     "residualPct": 0,
+     "dscrWindow": [
+      2027,
+      2030
+     ],
+     "basisNote": "Each cohort is a delivery of chips with the contracts sold on it, the hall built for it and the loan against it. Megawatts, dates, contract shares and prices are the tranches of the revenue section, unchanged, and capex is the funding section’s cash calendar, chips and halls together. A cohort earns its first-term price to the end of that term, then re-lets at the same price (the shared renewal assumption) until the chips retire, eight years after first revenue in the base, and then stops: nothing is assumed after that, no growth, no replacement fleet and no value for the hall. IREN owns its halls, so there is no rent: running costs are power and site costs per kilowatt plus overhead fixed in dollars, and a price change falls straight through to cash profit. Every loan is repaid on its schedule. New shares are sold only when cash would otherwise fall below its floor, at the value per share the run-off itself arrives at, so buyers pay what a share is worth. The value is the cash left for shareholders, discounted at the house rate.",
+     "stages": [
+      {
+       "id": "earning",
+       "name": "Megawatts earning today"
+      },
+      {
+       "id": "committed",
+       "name": "The signed book still being built, to mid-2027"
+      },
+      {
+       "id": "pipeline",
+       "name": "Unsigned megawatts, 2027–30"
+      }
+     ],
+     "costs": {
+      "rentPowerKWmo": 130,
+      "rentKWmo": 0,
+      "opexShare": 0.11,
+      "basis": "Power and site running costs $130 per kW of IT load a month, and overhead 11% of revenue at base prices. IREN owns its halls, so it pays no rent; the halls are in the capex calendar. The first figure is the filing’s: AI Cloud cost of revenue before depreciation was $28m in the Sep-2026 quarter on $200m of AI Cloud revenue, 14%, and 14% of the $11.2m per MW-year the earning fleet averaged that quarter in the ledger is $1.57m per MW-year, $130 a month. It runs from energisation, before the first revenue. Overhead is the share used for CoreWeave (FundaAI), a business at the scale this one is built to. On the ledger’s 2027 revenue it is $0.50bn, against a filed run-rate of $0.47bn a year: Sep-quarter selling, general and administrative cost $217m less $106m paid in shares, plus $7m of research and development. Pay in shares is not charged. Together these give a cash margin of about 80% at $20m per MW-year, against the 65% the quarterly ledger uses.",
+      "source": [
+       {
+        "label": "IREN 10-Q, quarter ended 30 Sep 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm",
+        "date": "2026-11-05"
+       },
+       {
+        "label": "FundaAI, “Deep|CRWV: How GPU Rental Prices Shape Its Financial Flexibility”",
+        "date": "2026-12-02",
+        "note": "owner export"
+       }
+      ]
+     },
+     "finance": {
+      "loanRate": 0.106,
+      "loanTenor": 3,
+      "loanBalloon": 0,
+      "advance": 0.9,
+      "advanceShell": 0.65,
+      "spotAdvance": 0.5,
+      "prepayRatio": 0.5,
+      "prepayOn": "gpu",
+      "newShares": "shortfall",
+      "issueAt": "value",
+      "corporateRate": 0.15,
+      "basis": "Customers prepay 50% of chip cost on contracted megawatts, and lenders advance up to 90% of chip cost and 65% of hall cost on contracted megawatts and 50% on uncontracted — the funding section’s own terms; the loan fills only what the prepayment leaves. New cohort loans cost what IREN’s own loans against customers below investment grade cost with fees: 10.6% a year (GPU Financing 2.0: 9.0% stated, 10.70% effective, repaid over 30 months; GPU Financing 3.0: 9.51% stated, 10.38% effective, 36 months). They are repaid in equal instalments over three years from first revenue, the contract length the ledger assumes for unsigned megawatts. The two Microsoft halls still being paid for draw the $1.27bn left undrawn on the Microsoft-backed facilities ($744m of term loan and $525m of notes after the 1 October draw) at 7.2%, those facilities’ effective rate, over five years; the NVIDIA cohort is assumed to borrow on the same terms. Microsoft’s own prepayment follows the funding section’s dated schedule: three of four $483m instalments were received by 30 Sep 2026 and the fourth is taken in Q1 2027. $1.06bn already received from other customers funds the Q1-2027 cohorts and is not counted as new cash. New shares are sold only to cover a cash shortfall, at the value per share the run-off itself arrives at: buyers pay what a share is worth, so a sale neither adds to nor takes from the holders already there. One price serves every sale. The funding section’s issue price and its fixed tenth of capex are kept as scenarios, and the plan ladder shows both prices at each stage of the build. Where a scenario borrows the shortfall instead, it pays 15% (the rate FundaAI uses for CoreWeave). Future prepayments and loans are assumptions, not committed funding. The $1.5bn still available under GPU Financing 2.0 to 31 Dec 2026 is not drawn in the model: it finances chips the capex calendar places before the model date.",
+      "source": [
+       {
+        "label": "IREN 10-Q, quarter ended 30 Sep 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm",
+        "date": "2026-11-05"
+       },
+       {
+        "label": "FundaAI, “Deep|CRWV: How GPU Rental Prices Shape Its Financial Flexibility”",
+        "date": "2026-12-02",
+        "note": "owner export"
+       },
+       {
+        "label": "SemiAnalysis, “High Prepayments Are the New Normal”",
+        "date": "2026-12-03",
+        "note": "owner export"
+       }
+      ]
+     },
+     "tax": {
+      "nol0": 1.73,
+      "expensing": 1,
+      "basis": "Tax 21%. Chips and halls are deducted in full in the year they are paid for; buildings proper are deducted more slowly, so this flatters the early years a little. Loss carry-forwards $1.73bn at 30 Jun 2026 (10-K; United States and Australia together, treated as one pool). Tax basis left in equipment bought before the model date is ignored.",
+      "source": [
+       {
+        "label": "IREN 10-K, year ended 30 Jun 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm",
+        "date": "2026-08-27"
+       }
+      ]
+     },
+     "receivables": {
+      "share": 0.24,
+      "opening": 0.192,
+      "basis": "Customers pay in arrears: receivables were $192m at 30 Sep 2026, 24% of annualised Sep-quarter AI Cloud revenue (10-Q), and stay at that share.",
+      "source": [
+       {
+        "label": "IREN 10-Q, quarter ended 30 Sep 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm",
+        "date": "2026-11-05"
+       }
+      ]
+     },
+     "costPerMW": {
+      "default": 40,
+      "hopper": 25,
+      "blackwell": 30,
+      "rubin": 40,
+      "next": 45
+     },
+     "capexPools": [],
+     "debt": {
+      "asOf": "2026-09-30",
+      "principalBn": 10.429,
+      "unamortisedBn": 0,
+      "secured": {
+       "rate": 0.071,
+       "principal": {
+        "2026": 0.2595,
+        "2027": 1.0854,
+        "2028": 1.0139,
+        "2029": 0.6284,
+        "2030": 0.3549,
+        "2031": 0.3419
+       },
+       "basis": "The Microsoft-backed term loan and notes (GPU Financing 1.0), GPU Financing 2.0 and 3.0 and $14m of other loans: $3.68bn. Repayments are the filed schedule for total debt less the convertibles at their maturities, moved from years ending 30 June to calendar years by halves; the $131m due after June 2031 is placed in 2031, when the Microsoft-backed loans mature, and the $388m drawn on 1 October is repaid evenly to the same date. Interest about 7.1%, the principal-weighted stated rate: 5.96% on the notes, one-month SOFR plus 2.25% on the term loan, taken at about 6%, and 9.0% and 9.51% on the other two; fees on these loans are already paid. The dearer loans are repaid first, so one flat rate overstates interest a little in later years."
+      },
+      "notes": [],
+      "converts": [
+       {
+        "n": "3.25% convertible notes 2030",
+        "amount": 0.212,
+        "due": "2030Q2",
+        "rate": 0.0325,
+        "strike": 16.81,
+        "cap": 25.86
+       },
+       {
+        "n": "3.50% convertible notes 2029",
+        "amount": 0.233,
+        "due": "2029Q4",
+        "rate": 0.035,
+        "strike": 13.64,
+        "cap": 20.98
+       },
+       {
+        "n": "0% convertible notes 2031",
+        "amount": 1,
+        "due": "2031Q3",
+        "rate": 0,
+        "strike": 85.63,
+        "cap": 120.18
+       },
+       {
+        "n": "0.25% convertible notes 2032",
+        "amount": 1.15,
+        "due": "2032Q2",
+        "rate": 0.0025,
+        "strike": 51.4,
+        "cap": 82.24
+       },
+       {
+        "n": "1.00% convertible notes June 2033",
+        "amount": 1.15,
+        "due": "2033Q2",
+        "rate": 0.01,
+        "strike": 51.4,
+        "cap": 82.24
+       },
+       {
+        "n": "1.00% convertible notes December 2033",
+        "amount": 3,
+        "due": "2033Q4",
+        "rate": 0.01,
+        "strike": 73.07,
+        "cap": 110.3
+       }
+      ],
+      "basis": "Principal as filed at 30 Sep 2026, $10.04bn, plus the $388m drawn on the Microsoft-backed term loan on 1 October: $10.43bn, the page’s figure. A convertible series becomes shares only when the run-off value, carried forward to its maturity at the discount rate, clears its conversion price; otherwise it is repaid in cash at maturity. Coupons are worked back from the yearly interest the annual report gives for each series. The 14.5m shares IREN has already paid for under its prepaid forwards leave the share count, as on the page. Finance leases ($311m, mostly chips) are outside the debt figure, as they are on the page.",
+      "source": [
+       {
+        "label": "IREN 10-Q, quarter ended 30 Sep 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm",
+        "date": "2026-11-05"
+       },
+       {
+        "label": "IREN 10-K, year ended 30 Jun 2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm",
+        "date": "2026-08-27"
+       }
+      ]
+     },
+     "groups": [
+      {
+       "id": "bc",
+       "name": "British Columbia fleets · 2025–26",
+       "tranches": [
+        "iren-ramp-01",
+        "iren-ramp-02",
+        "iren-ramp-03"
+       ],
+       "stage": "earning",
+       "reference": null
+      },
+      {
+       "id": "h1",
+       "name": "Horizon 1 · Microsoft",
+       "tranches": [
+        "iren-ramp-04"
+       ],
+       "stage": "earning",
+       "reference": "prepaid by Microsoft; paid for"
+      },
+      {
+       "id": "msft",
+       "name": "Horizons 2–4 · Microsoft",
+       "tranches": [
+        "iren-ramp-05",
+        "iren-ramp-06",
+        "iren-ramp-07"
+       ],
+       "stage": "committed",
+       "reference": "Microsoft’s $483m a hall is in the opening schedule",
+       "loan": {
+        "rate": 0.072,
+        "tenor": 5,
+        "drawBn": 1.269
+       }
+      },
+      {
+       "id": "b300",
+       "name": "50,000 B300s · Mackenzie and Childress",
+       "tranches": [
+        "iren-ramp-08"
+       ],
+       "stage": "committed",
+       "reference": "GPU Financing 2.0"
+      },
+      {
+       "id": "nvda",
+       "name": "NVIDIA · air-cooled Blackwell",
+       "tranches": [
+        "iren-ramp-09"
+       ],
+       "stage": "committed",
+       "reference": null,
+       "loan": {
+        "rate": 0.072,
+        "tenor": 5
+       }
+      },
+      {
+       "id": "childress",
+       "name": "Childress and Canal Flats · 2027–28",
+       "tranches": [
+        "iren-ramp-10",
+        "iren-ramp-11",
+        "iren-ramp-12",
+        "iren-ramp-13",
+        "iren-ramp-14",
+        "iren-ramp-16",
+        "iren-ramp-30"
+       ],
+       "stage": "pipeline",
+       "reference": null
+      },
+      {
+       "id": "sw1",
+       "name": "Sweetwater 1 · 2028",
+       "tranches": [
+        "iren-ramp-15",
+        "iren-ramp-17",
+        "iren-ramp-18",
+        "iren-ramp-19"
+       ],
+       "stage": "pipeline",
+       "reference": null
+      },
+      {
+       "id": "2029",
+       "name": "Sweetwater 1 completion and new sites · 2029",
+       "tranches": [
+        "iren-ramp-20",
+        "iren-ramp-21",
+        "iren-ramp-22",
+        "iren-ramp-23",
+        "iren-ramp-24",
+        "iren-ramp-25"
+       ],
+       "stage": "pipeline",
+       "reference": null
+      },
+      {
+       "id": "2030",
+       "name": "2030 waves",
+       "tranches": [
+        "iren-ramp-26",
+        "iren-ramp-27",
+        "iren-ramp-28",
+        "iren-ramp-29"
+       ],
+       "stage": "pipeline",
+       "reference": null
+      }
+     ],
+     "ladder": [
+      {
+       "id": "signed",
+       "name": "Signed contracts only",
+       "dropGroups": [
+        "childress",
+        "sw1",
+        "2029",
+        "2030"
+       ]
+      },
+      {
+       "id": "to2028",
+       "name": "Plus megawatts to 2028",
+       "dropGroups": [
+        "2029",
+        "2030"
+       ]
+      },
+      {
+       "id": "to2029",
+       "name": "Plus 2029 megawatts",
+       "dropGroups": [
+        "2030"
+       ]
+      },
+      {
+       "id": "all",
+       "name": "Whole plan to 2030",
+       "dropGroups": []
+      }
+     ],
+     "scenarios": [
+      {
+       "id": "pagecosts",
+       "theme": "Against the ledger",
+       "name": "Costs at the ledger’s flat 65% margin",
+       "note": "Every cost as one share of revenue, as the quarterly ledger carries it, in place of power and site costs per kilowatt.",
+       "d": {
+        "pageMargin": true
+       }
+      },
+      {
+       "id": "policy10",
+       "theme": "Against the ledger",
+       "name": "New shares for 10% of capex",
+       "note": "The funding policy behind the base value above: new shares for a tenth of each year’s capex from 2027 at that section’s issue price, needed or not. Any shortfall is borrowed at 15%.",
+       "d": {
+        "pagePolicy": true
+       }
+      },
+      {
+       "id": "newmsft",
+       "theme": "Prices",
+       "name": "New contracts at Microsoft’s $9.7m per MW-year",
+       "note": "What IREN’s largest signed contract pays, on five-year terms with a hyperscaler, in place of the house curve of $18–21m for unsigned megawatts.",
+       "d": {
+        "newRatePerMW": 9.7
+       }
+      },
+      {
+       "id": "cut22",
+       "theme": "Prices",
+       "name": "Every price 22% lower",
+       "note": "Signed contracts included: the debt-service stress FundaAI applies to CoreWeave.",
+       "d": {
+        "priceAll": 0.78
+       }
+      },
+      {
+       "id": "mix7030",
+       "theme": "Contract and short-term mix",
+       "name": "Unsigned capacity 70% contract, 30% short-term",
+       "note": "In place of 90% contract, with short-term megawatts at the contract price. They bring no prepayment and a 50% loan.",
+       "d": {
+        "ctrUnsigned": 0.7,
+        "spotAtContract": 1
+       }
+      },
+      {
+       "id": "mixspot",
+       "theme": "Contract and short-term mix",
+       "name": "70/30 mix, short-term 30% below contract",
+       "note": "Contract share and short-term price together.",
+       "d": {
+        "ctrUnsigned": 0.7,
+        "spotAtContract": 0.7
+       }
+      },
+      {
+       "id": "spotpar",
+       "theme": "Contract and short-term mix",
+       "name": "Short-term at the contract price",
+       "note": "The shared curve pays $28–40m per MW-year against $18–21m on contract; in the base it prices megawatts that are uncontracted or not renewed, 14% of lifetime revenue.",
+       "d": {
+        "spotAtContract": 1
+       }
+      },
+      {
+       "id": "relet75",
+       "theme": "After the first contract",
+       "name": "Re-let at 75% of the first price",
+       "note": "After each first term the megawatts earn a quarter less.",
+       "d": {
+        "reletIndex": 0.75
+       }
+      },
+      {
+       "id": "relet50",
+       "theme": "After the first contract",
+       "name": "Re-let at half the first price",
+       "note": "After each first term the megawatts earn half.",
+       "d": {
+        "reletIndex": 0.5
+       }
+      },
+      {
+       "id": "termonly",
+       "theme": "After the first contract",
+       "name": "First contract only, chips then sold at 15%",
+       "note": "No re-letting at all, and the chips sell for 15% of cost: the convention FundaAI uses for CoreWeave. Unsigned megawatts are on three-year contracts.",
+       "d": {
+        "termOnly": true,
+        "residualPct": 0.15
+       }
+      },
+      {
+       "id": "life5",
+       "theme": "After the first contract",
+       "name": "Chips last five years, not eight",
+       "note": "The life IREN depreciates its chips over (10-K).",
+       "d": {
+        "lifeYears": 5
+       }
+      },
+      {
+       "id": "halls",
+       "theme": "Halls IREN owns",
+       "name": "Halls keep their unused value when the chips retire",
+       "note": "A hall is written off over 25 years on the funding section’s basis and its chips over eight, so about two-thirds of its cost is unused when they retire. Counted at that straight-line value, for the $38bn of halls paid for from Q4 2026.",
+       "d": {
+        "hallValue": 1
+       }
+      },
+      {
+       "id": "tenor25",
+       "theme": "Loan length",
+       "name": "New loans repaid over 30 months",
+       "note": "The term of GPU Financing 2.0, the larger of IREN’s two loans against customers below investment grade.",
+       "d": {
+        "loanTenor": 2.5
+       }
+      },
+      {
+       "id": "tenor5",
+       "theme": "Loan length",
+       "name": "New loans repaid over five years",
+       "note": "The term of the Microsoft-backed loans, still at 10.6%.",
+       "d": {
+        "loanTenor": 5
+       }
+      },
+      {
+       "id": "igterms",
+       "theme": "Loan length",
+       "name": "Every new loan on the Microsoft-backed terms",
+       "note": "7.2% over five years. Those terms came with a five-year contract at $9.7m per MW-year; here the megawatts keep the house price.",
+       "d": {
+        "loanRate": 0.072,
+        "loanTenor": 5
+       }
+      },
+      {
+       "id": "px36",
+       "theme": "Closing a cash shortfall",
+       "name": "New shares sold at $36",
+       "note": "October 2026 share sales averaged about $36.",
+       "d": {
+        "equityPrice": 36
+       }
+      },
+      {
+       "id": "pxpage",
+       "theme": "Closing a cash shortfall",
+       "name": "New shares sold at $19.73, the base value’s issue price",
+       "note": "The price the base value above uses for its own share sales. Where a share is worth more than that, each sale hands value to the buyers.",
+       "d": {
+        "issueAt": "page"
+       }
+      },
+      {
+       "id": "borrowgap",
+       "theme": "Closing a cash shortfall",
+       "name": "Shortfall borrowed at 15%, no new shares",
+       "note": "New corporate borrowing holds the cash floor in place of new shares.",
+       "d": {
+        "shortfall": "borrow"
+       }
+      },
+      {
+       "id": "rates2",
+       "theme": "Cost of money",
+       "name": "Every loan two points dearer",
+       "note": "Existing secured debt at 9.1% and new cohort loans at 12.6% (9.2% on the Microsoft-backed terms).",
+       "d": {
+        "rateAdd": 0.02,
+        "corporateRate": 0.17
+       }
+      },
+      {
+       "id": "disc125",
+       "theme": "Cost of money",
+       "name": "Discount rate 12.5%, not 10.5%",
+       "note": "The ten-year Treasury yield is about two points above its level when the house rate was set.",
+       "d": {
+        "W": 0.125
+       }
+      },
+      {
+       "id": "noprepay",
+       "theme": "Prepayments and lending",
+       "name": "No prepayments on new cohorts",
+       "note": "Same prices; loans and new shares fill the gap. Money customers have already paid is still earned back.",
+       "d": {
+        "prepayRatio": 0
+       }
+      },
+      {
+       "id": "noprepayup",
+       "theme": "Prepayments and lending",
+       "name": "No prepayments, prices 8% higher",
+       "note": "SemiAnalysis’s trade: a customer who prepays nothing pays about 8% more than one who prepays a quarter.",
+       "d": {
+        "prepayRatio": 0,
+        "newRateMult": 1.084
+       }
+      },
+      {
+       "id": "advance70",
+       "theme": "Prepayments and lending",
+       "name": "Lenders advance 70% of chip cost, not 90%",
+       "note": "Prepayments cover half of chip cost on contracted megawatts, so the loan was rarely near its limit.",
+       "d": {
+        "advance": 0.7
+       }
+      },
+      {
+       "id": "advance70np",
+       "theme": "Prepayments and lending",
+       "name": "70% advance and no prepayments",
+       "note": "The two funding legs weaken together.",
+       "d": {
+        "advance": 0.7,
+        "prepayRatio": 0
+       }
+      },
+      {
+       "id": "slip",
+       "theme": "Delivery and scope",
+       "name": "Deliveries from late 2027 slip two quarters",
+       "note": "Chips and halls are paid for on the original calendar; revenue and running costs start later.",
+       "d": {
+        "slipQtrs": 2,
+        "from": 8
+       }
+      },
+      {
+       "id": "no2030",
+       "theme": "Delivery and scope",
+       "name": "No 2030 waves",
+       "note": "Build stops at 2,249 MW at the end of 2029.",
+       "d": {
+        "dropGroups": [
+         "2030"
+        ]
+       }
+      },
+      {
+       "id": "to2028",
+       "theme": "Delivery and scope",
+       "name": "Nothing built after 2028",
+       "note": "Build stops at 1,409 MW: the signed book, Childress, Canal Flats and the first 620 MW at Sweetwater 1.",
+       "d": {
+        "dropGroups": [
+         "2029",
+         "2030"
+        ]
+       }
+      },
+      {
+       "id": "signedbook",
+       "theme": "Delivery and scope",
+       "name": "Stop at the signed book",
+       "note": "Build stops at 397 MW in mid-2027; nothing beyond it is built or paid for.",
+       "d": {
+        "dropGroups": [
+         "childress",
+         "sw1",
+         "2029",
+         "2030"
+        ]
+       }
+      },
+      {
+       "id": "joint",
+       "theme": "Combined",
+       "name": "Combined downside",
+       "note": "New contracts 20% lower, re-letting at 75%, short-term 30% below the contract price, loans two points dearer, discount rate 12.5%, two-quarter slip.",
+       "d": {
+        "newRateMult": 0.8,
+        "reletIndex": 0.75,
+        "spotAtContract": 0.7,
+        "rateAdd": 0.02,
+        "corporateRate": 0.17,
+        "W": 0.125,
+        "slipQtrs": 2,
+        "from": 8
+       }
+      }
+     ],
+     "sources": [
+      {
+       "supports": "Debt by instrument with stated and effective rates, the repayment schedule and the loan commitments still undrawn (note 19); AI Cloud revenue and cost of revenue; overhead and pay in shares; receivables and deferred revenue.",
+       "label": "IREN 10-Q, quarter ended 30 Sep 2026",
+       "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000066/iren-20260930.htm",
+       "date": "2026-11-05"
+      },
+      {
+       "supports": "Loss carry-forwards, the yearly interest on each convertible series, and the five-year depreciation life of chips.",
+       "label": "IREN 10-K, year ended 30 Jun 2026",
+       "url": "https://www.sec.gov/Archives/edgar/data/1878848/000187884826000052/iren-20260630.htm",
+       "date": "2026-08-27"
+      },
+      {
+       "supports": "The cohort structure, and from its CoreWeave model the overhead share and the cost of new corporate borrowing.",
+       "label": "FundaAI, “Deep|CRWV: How GPU Rental Prices Shape Its Financial Flexibility”",
+       "date": "2026-12-02",
+       "note": "owner export"
+      },
+      {
+       "supports": "The trade between the share of a contract prepaid and its price.",
+       "label": "SemiAnalysis, “High Prepayments Are the New Normal”",
+       "date": "2026-12-03",
+       "note": "owner export"
+      }
+     ]
+    }
    }
   },
   {

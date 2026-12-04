@@ -15,19 +15,22 @@
        strips:  [{kind, mw, rate, baseRate, from, to, index}]   revenue: mw × rate ($m per MW-yr) × years inside [from,to) × index
        rent:    [{mw, kwmo, from, to}]                           fixed cost: $ per kW-month on mw
        capex:   [$bn per period],
-       prepay:  [{received: [$bn per period], from, to}]         customer money in, then earned back evenly over [from,to)
+       prepay:  [{received: [$bn per period], from, to, credited}]   customer money in, then earned back evenly over [from,to);
+                                                                 credited = the amount earned back where some of it arrived before the grid
        loan:    {draw: [$bn per period], facility, rate, start, tenor, balloon}
        residual:{amount, at} }],
      opexShare,                      operating cost as a share of revenue at base prices (held in dollars when prices move)
      receivables: {share, opening},  receivables as a share of annualised revenue
      deferred: [$bn per period], scaleDeferred,   opening customer prepayments earned back
+     received: [$bn per period],     dated customer money still to arrive that the opening schedule earns back
      jv: [$bn per period],
      debt: [{id, rate, opening, principal: [$bn per period], strike, cap, due}],   existing debt; a strike marks a convertible, due its maturity
      corporate: {rate},              new corporate money that holds the cash floor
      tax: {rate, nol0, expensing},
      cash: {opening, min, guided: [$bn per period]},
-     equity: {shares (m), issuePrice, shortfall: 'borrow' | 'shares', convertRule: 'debt' | 'model', basis: 'cash' | 'ev', floor}
+     equity: {shares (m), issuePrice, issueAt: 'price' | 'value', shortfall: 'borrow' | 'shares', convertRule: 'debt' | 'model', basis: 'cash' | 'ev', floor}
      shortfall says what holds the cash floor: new corporate borrowing, or new shares sold at issuePrice
+     issueAt 'value' sells new shares at the value per share the run itself arrives at, in place of issuePrice
      a cohort may carry equityIn: [$bn of new shares sold per period]; they are sold at equity.issuePrice
    } */
 (function (root, factory) {
@@ -64,7 +67,7 @@
         o.ebitda[p] = o.rev[p] - o.rent[p] - (M.opexShare || 0) * o.revBase[p];
       }
       for (const pp of c.prepay || []) {
-        const tot = sum(pp.received), span = pp.to - pp.from;
+        const tot = pp.credited != null ? pp.credited : sum(pp.received), span = pp.to - pp.from;
         for (let p = 0; p < N; p++) { o.prepayIn[p] += pp.received[p] || 0; if (span > 0) o.credit[p] += tot * overlap(G[p].s, G[p].e, pp.from, pp.to) / span; }
       }
       const L = c.loan;
@@ -82,7 +85,7 @@
       }
       cohorts.push(o);
     }
-    for (let p = 0; p < N; p++) T.opex[p] = (M.opexShare || 0) * T.revBase[p];
+    for (let p = 0; p < N; p++) { T.opex[p] = (M.opexShare || 0) * T.revBase[p]; T.prepayIn[p] += (M.received && M.received[p]) || 0; }
     /* existing debt: scheduled principal and interest on the average balance; a converted series pays its coupon to maturity and no principal */
     const blocks = (M.debt || []).map(b => {
       const bal = Z(), int = Z(), prin = Z(), isConv = conv.has(b.id); let open = b.opening;
@@ -132,13 +135,21 @@
   const convShares = (b, S) => b.opening / b.strike * 1000 * (b.cap ? 1 - Math.max(0, Math.min(b.cap, S) - b.strike) / S : 1);
 
   const forward = (M, b) => b.due != null ? Math.pow(1 + M.W, Math.max(0, b.due - M.valuationDate)) : 1;
+  /* settle(model, sim, conv): the value per share. New shares are counted at the price they are sold at: equity.issuePrice, or, where
+     equity.issueAt is 'value', the value per share the run itself arrives at. That price p solves p = equity ÷ (shares + raised ÷ p), which is
+     (equity − money raised) ÷ the shares before the sale: buyers pay what a share is worth and existing holders give nothing away. One price
+     serves every sale, whatever its date. Where no positive price solves it the plan needs more outside money than the business is worth:
+     no new shares are counted, and the figure is what today's holders are left with after putting the money up themselves (unfunded). */
   function settle(M, sim, conv) {
-    const E = M.equity, series = (M.debt || []).filter(b => conv.has(b.id));
-    const base = E.shares + sim.newShares, at = (b, S) => Math.max(S, 1e-9) * forward(M, b);
-    const price = eq => { let S = eq * 1000 / base; for (let i = 0; i < 60; i++) S = eq * 1000 / (base + sum(series.map(b => convShares(b, at(b, S))))); return S; };
-    const cashPs = price(sim.equityCash), evPs = price(sim.equityEV), fl = v => E.floor ? Math.max(0, v) : v;
+    const E = M.equity, series = (M.debt || []).filter(b => conv.has(b.id)), at = (b, S) => Math.max(S, 1e-9) * forward(M, b);
+    const price = (eq, base) => { let S = eq * 1000 / base; for (let i = 0; i < 60; i++) S = eq * 1000 / (base + sum(series.map(b => convShares(b, at(b, S))))); return S; };
+    const raised = sim.equityRaised, atValue = E.issueAt === 'value' && raised > 0, fl = v => E.floor ? Math.max(0, v) : v;
+    const own = atValue ? price((E.basis === 'ev' ? sim.equityEV : sim.equityCash) - raised, E.shares) : null, unfunded = atValue && !(own > 0);
+    const newShares = atValue ? (unfunded ? 0 : raised * 1000 / own) : sim.newShares, base = E.shares + newShares, less = unfunded ? raised : 0;
+    const cashPs = price(sim.equityCash - less, base), evPs = price(sim.equityEV - less, base);
     const head = E.basis === 'ev' ? evPs : cashPs;
-    return { cashPs: fl(cashPs), evPs: fl(evPs), head, convSh: sum(series.map(b => convShares(b, at(b, head)))) };
+    return { cashPs: fl(cashPs), evPs: fl(evPs), head, convSh: sum(series.map(b => convShares(b, at(b, head)))), newShares, unfunded,
+      issuePrice: raised > 0 ? (atValue ? (unfunded ? null : own) : E.issuePrice) : null };
   }
 
   /* run(model): the engine plus the convert decision. A series converts only when the model's own price, carried to its maturity, clears its strike;
@@ -157,7 +168,7 @@
         conv = next; sim = simulate(M, conv); px = settle(M, sim, conv);
       }
     }
-    return Object.assign(sim, { ps: px.head, cashPs: px.cashPs, evPs: px.evPs, convSh: px.convSh, shares: E.shares + sim.newShares + px.convSh, converted: [...conv] });
+    return Object.assign(sim, { ps: px.head, cashPs: px.cashPs, evPs: px.evPs, convSh: px.convSh, newShares: px.newShares, issuePrice: px.issuePrice, unfunded: px.unfunded, shares: E.shares + px.newShares + px.convSh, converted: [...conv] });
   }
 
   /* calendar-year roll-up of a run (a period belongs to the year its mid-point falls in) */
@@ -216,11 +227,15 @@
     /* rent past the chips: leaseYears is a lease length, so the empty years are what is left of it once the chips retire; leaseTailYears states them outright */
     const tail = d.leaseYears != null ? Math.max(0, d.leaseYears - life) : (d.leaseTailYears || 0), pAll = d.priceAll != null ? d.priceAll : 1, pOpen = pAll * (d.priceUnsigned != null ? d.priceUnsigned : 1);
     const fin = K.finance, costs = K.costs;
-    const rateAdd = d.rateAdd || 0, loanRate = fin.loanRate + rateAdd, advance = d.advance != null ? d.advance : fin.advance, spotAdvance = fin.spotAdvance;
+    const rateAdd = d.rateAdd || 0, loanRate = (d.loanRate != null ? d.loanRate : fin.loanRate) + rateAdd, loanTenor = d.loanTenor != null ? d.loanTenor : fin.loanTenor;
+    const advance = d.advance != null ? d.advance : fin.advance, spotAdvance = fin.spotAdvance;
     const prepayRatio = d.prepayRatio != null ? d.prepayRatio : fin.prepayRatio, drop = new Set(d.dropGroups || []);
     /* new shares follow the page's own policy: a stated share of each year's capex from a stated year, at the page's issue price */
     const onNeed = fin.newShares === 'shortfall' && !d.pagePolicy;   // the run-off's own rule; pagePolicy restores the funding section's fixed share of capex
     const eqShare = d.equityShare != null ? d.equityShare : onNeed ? 0 : (F.EQ_SHARE || 0), eqFrom = F.EQ_FROM || 2027, eqPx = d.equityPrice != null ? d.equityPrice : F.EQ_PX;
+    /* the run-off's own share sales go at the value it arrives at where the record says so (finance.issueAt 'value'). A stated price, the funding
+       section's price (the issueAt 'page' dial) and the funding section's fixed policy all keep a fixed price */
+    const issueAt = onNeed && fin.issueAt === 'value' && d.equityPrice == null && d.issueAt !== 'page' ? 'value' : 'price';
     const pageCosts = !!d.pageMargin;   // costs as the page carries them: one flat share of revenue, no fixed rent
     /* rent dials: rentRise = yearly rise on the rent part; rentRunning / rentNew = cash rent per kW-month today on running megawatts and at
        energisation on megawatts still to come (default: the booked rent); rentRiseFrom 'today' dates every cohort's rise from the valuation date */
@@ -239,14 +254,31 @@
       const retire = d.termOnly ? firstEnd : rs + Math.round(life * 4);
       return { t, g, slip, rs, en, ss, ctr, ns, term, newTerm, end, newStart, newEnd, retire, dropped: drop.has(g.id) || !!(d.dropUnsigned && !(ss > 0)) };
     });
-    const last = Math.max(...rows.map(r => r.retire + Math.round(tail * 4)), T0 + 4) - 1;
+    /* the grid also reaches the last note or convertible maturity, so every bullet falls inside it however early the chips retire */
+    const lastDue = Math.max(0, ...K.debt.notes.concat(K.debt.converts).map(x => QS(x.due) + 1));
+    const last = Math.max(...rows.map(r => r.retire + Math.round(tail * 4)), T0 + 4, lastDue) - 1;
     const grid = []; for (let s = T0; s <= last; s++) grid.push({ s: QY(s), e: QY(s + 1), label: RC.RAMP_QL(s) });
     const N = grid.length, Z = () => new Array(N).fill(0), P = s => s - T0;
     const capex = capexByTranche(c, T0, last);
-    const credit = F.prepay && F.prepay.creditTiming || { mode: 'final-quarters', quarters: 4 };
+    /* how each cohort is paid for. The calendar keeps chips and halls apart (page.capexQ = [chips, halls]) and a cohort takes its quarter's
+       split. Where the record says so, customers prepay against chip cost only (finance.prepayOn 'gpu') and lenders advance less on halls
+       (finance.advanceShell). The funding section's dated schedule (page.finance.prepay) is honoured as it stands: chip spend it marks as
+       prepaid already draws no formula prepayment (special.replaceG); money it marks as received before the model date funds its quarter's
+       cohorts and is earned back, but is not new cash (alreadyReceived); a dated receipt the opening schedule earns back arrives when
+       stated (special.upfront). */
+    const PP = F.prepay || {}, special = PP.special || {}, already = PP.alreadyReceived || {}, CAPQ = pg.capexQ || {}, onGpu = fin.prepayOn === 'gpu';
+    const paid = rows.map(r => {
+      const cx = Z(); Object.entries(capex[r.t.id] || {}).forEach(([s, v]) => { cx[P(+s)] = v; });
+      const gpu = cx.map((v, p) => { const q = CAPQ[grid[p].label] || [0, 0]; return q[1] > 0 ? v * q[0] / (q[0] + q[1]) : v; });
+      const fresh = cx.map((v, p) => { const q = CAPQ[grid[p].label] || [0, 0], sp = special[grid[p].label] || {}, base = (onGpu ? q[0] : q[0] + q[1]) / 1000; return sp.replaceG && base > 0 ? Math.max(0, 1 - sp.replaceG / base) : 1; });
+      return { cx, gpu, fresh, on: cx.map((v, p) => (onGpu ? gpu[p] : v) * fresh[p]) };
+    });
+    const weight = Z(), groupCapex = {};
+    rows.forEach((r, i) => { paid[i].on.forEach((v, p) => { weight[p] += r.ctr * v; }); groupCapex[r.g.id] = (groupCapex[r.g.id] || 0) + sum(paid[i].cx); });
+    const credit =F.prepay && F.prepay.creditTiming || { mode: 'final-quarters', quarters: 4 };
     const window = (start, end) => { const first = credit.mode === 'final-quarters' ? Math.max(start, end - credit.quarters) : credit.mode === 'after-quarters' ? Math.min(end - 1, start + credit.quarters) : start;
       return [first, credit.mode === 'first-quarters' ? Math.min(end, first + credit.quarters) : end]; };
-    const cohorts = rows.map(r => {
+    const cohorts = rows.map((r, i) => {
       const t = r.t, toMW = v => t.gpus > 0 ? v * t.gpus * 8760 / t.itMW / 1e6 : 0, n = Math.max(1, Math.ceil(t.rampQtrs)), nS = Math.max(1, Math.ceil(t.rampQtrs * cal));
       const r0 = toMW(t.rate), market0 = RC.rampMarketPrice(market, yearOf(r.newStart), r.newTerm, t.gen).rate * (1 + premium);
       const rNew = d.newRatePerMW != null ? d.newRatePerMW : market0 * (d.newRateMult != null ? d.newRateMult : 1);
@@ -279,25 +311,35 @@
         rent = [{ mw: t.itMW, kwmo: pageCosts ? 0 : allIn, from: QY(r.en), to: QY(r.retire) }];
         if (tail) rent.push({ mw: t.itMW, kwmo: costs.rentKWmo, from: QY(r.retire), to: QY(r.retire) + tail });
       }
-      const cx = Z(); Object.entries(capex[t.id] || {}).forEach(([s, v]) => { cx[P(+s)] = v; });
+      const { cx, gpu, fresh, on } = paid[i];
       const total = sum(cx), value = (r.ss * r0 * (Math.min(r.end, r.retire) - r.rs) / 4 + r.ns * rNew * (Math.min(r.newEnd, r.retire) - r.rs) / 4) * t.itMW / 1000;   // first-term contract value, $bn
-      const pre = cx.map(v => total > 0 ? (d.prepayTCV != null ? d.prepayTCV * value * v / total : r.ctr * prepayRatio * v) : 0).map((v, p) => Math.min(v, cx[p]));
+      const pre = cx.map((v, p) => total > 0 ? (d.prepayTCV != null ? d.prepayTCV * value * v / total * fresh[p] : r.ctr * prepayRatio * on[p]) : 0).map((v, p) => Math.min(v, cx[p]));
+      /* money already held for a quarter's prepayments is shared by contracted spend: it funds the cohort and is earned back, and only the rest is new cash */
+      const held = cx.map((v, p) => { const a = already[grid[p].label]; return a && weight[p] > 0 ? a * r.ctr * on[p] / weight[p] : 0; }), heldBn = sum(held);
+      const got = heldBn > 0 ? pre.map((v, p) => Math.max(0, v - held[p])) : pre, funded = heldBn > 0 ? pre.map((v, p) => Math.max(v, held[p])) : pre;
       const w = r.ss + r.ns, prepay = [];
       if (total > 0 && w > 0) {
-        if (r.ss > 0) { const [a, b] = window(r.rs, r.end); prepay.push({ received: pre.map(v => v * r.ss / w), from: QY(a), to: QY(b) }); }
-        if (r.ns > 0) { const [a, b] = window(r.newStart, r.newEnd); prepay.push({ received: pre.map(v => v * r.ns / w), from: QY(a), to: QY(b) }); }
+        const owe = heldBn > 0 ? sum(got) + heldBn : null;
+        if (r.ss > 0) { const [a, b] = window(r.rs, r.end); prepay.push(Object.assign({ received: got.map(v => v * r.ss / w), from: QY(a), to: QY(b) }, owe != null ? { credited: owe * r.ss / w } : {})); }
+        if (r.ns > 0) { const [a, b] = window(r.newStart, r.newEnd); prepay.push(Object.assign({ received: got.map(v => v * r.ns / w), from: QY(a), to: QY(b) }, owe != null ? { credited: owe * r.ns / w } : {})); }
       }
       const equityIn = cx.map((v, p) => yearOf(T0 + p) >= eqFrom ? eqShare * v : 0);
-      const draw = cx.map((v, p) => Math.max(0, Math.min(advance * v * r.ctr + spotAdvance * v * (1 - r.ctr), v - pre[p] - equityIn[p])));
-      const loan = total > 0 ? { draw, rate: loanRate, start: QY(r.rs), tenor: fin.loanTenor, balloon: fin.loanBalloon || 0 } : null;
-      const resid = d.residualPct != null ? d.residualPct : (K.residualPct || 0);
+      /* the loan fills what prepayments leave, up to the lenders' advance; a group may carry its own terms (group.loan), and where it states
+         a committed amount still to draw (drawBn) that amount is drawn with the group's spend in place of the advance */
+      const gl = r.g.loan || {}, lend = (v, p) => fin.advanceShell != null ? (advance * gpu[p] + fin.advanceShell * (v - gpu[p])) * r.ctr + spotAdvance * v * (1 - r.ctr) : advance * v * r.ctr + spotAdvance * v * (1 - r.ctr);
+      const draw = cx.map((v, p) => Math.max(0, Math.min(gl.drawBn != null ? (groupCapex[r.g.id] > 0 ? gl.drawBn * v / groupCapex[r.g.id] : 0) : lend(v, p), v - funded[p] - equityIn[p])));
+      const loan = total > 0 ? { draw, rate: gl.rate != null ? gl.rate + rateAdd : loanRate, start: QY(r.rs), tenor: gl.tenor != null ? gl.tenor : loanTenor, balloon: gl.balloon != null ? gl.balloon : (fin.loanBalloon || 0) } : null;
+      const resid = d.residualPct != null ? d.residualPct : (K.residualPct || 0), chipLeft = resid > 0 ? resid * t.itMW * (K.costPerMW[t.gen] != null ? K.costPerMW[t.gen] : K.costPerMW.default) / 1000 : 0;
+      /* halls outlast chips: hallValue is the share of a hall's remaining straight-line value, on the funding section's shell life, recovered when its chips retire */
+      const hallKeep = d.hallValue != null ? d.hallValue : (K.hallValue || 0), hallLeft = hallKeep > 0 ? hallKeep * (total - sum(gpu)) * Math.max(0, 1 - (r.retire - r.en) / 4 / (F.SHELL_LIFE || 25)) : 0;
       return { id: t.id, group: r.g.id, name: t.n, active: !r.dropped, strips, rent, capex: cx, prepay, loan, equityIn,
-        residual: resid > 0 ? { amount: resid * t.itMW * (K.costPerMW[t.gen] != null ? K.costPerMW[t.gen] : K.costPerMW.default) / 1000, at: QY(r.retire) } : null,
-        meta: { itMW: t.itMW, gen: t.gen, rs: r.rs, en: r.en, end: r.end, newEnd: r.newEnd, retire: r.retire, ss: r.ss, ns: r.ns, ctr: r.ctr, r0, rNew, market0, capexBn: total, prepayBn: sum(pre), loanBn: sum(draw), equityBn: sum(equityIn) } };
+        residual: chipLeft + hallLeft > 0 ? { amount: chipLeft + hallLeft, at: QY(r.retire) } : null,
+        meta: { itMW: t.itMW, gen: t.gen, rs: r.rs, en: r.en, end: r.end, newEnd: r.newEnd, retire: r.retire, ss: r.ss, ns: r.ns, ctr: r.ctr, r0, rNew, market0, capexBn: total, hallBn: total - sum(gpu), prepayBn: sum(funded), loanBn: sum(draw), equityBn: sum(equityIn) } };
     });
     /* opening customer prepayments, earned back on the page's fixed schedule */
     const deferred = Z();
     ((F.prepay && F.prepay.credits) || []).forEach(x => { for (let k = 0; k < x.n; k++) { const p = P(QS(x.from) + k); if (p >= 0 && p < N) deferred[p] += x.amt / x.n; } });
+    const received = Z(); Object.entries(special).forEach(([q, sp]) => { const p = P(QS(q)); if (sp.upfront && p >= 0 && p < N) received[p] += sp.upfront; });
     /* existing debt as filed: the secured schedule by calendar year spread over that year's quarters, notes and converts at maturity */
     const perQuarter = map => { const out = Z(); Object.entries(map).forEach(([y, v]) => { const ps = grid.map((g, p) => p).filter(p => yearOf(T0 + p) === +y); ps.forEach(p => { out[p] = v / ps.length; }); }); return out; };
     const bullet = (q, v) => { const out = Z(), p = P(QS(q)); if (p < 0 || p >= N) throw Error(c.tk + ': maturity ' + q + ' is outside the run-off grid'); out[p] = v; return out; };
@@ -306,10 +348,11 @@
       .concat(K.debt.converts.map((x, i) => ({ id: 'convert-' + i, rate: x.rate, opening: x.amount, principal: bullet(x.due, x.amount), strike: x.strike, cap: x.cap, due: QY(QS(x.due)) })));
     return { grid, valuationDate: decimalDate(pg.asOf), W: d.W != null ? d.W : F.W, cohorts,
       opexShare: pageCosts ? 1 - F.M : d.opexShare != null ? d.opexShare : costs.opexShare, receivables: { share: K.receivables.share, opening: K.receivables.opening },
-      deferred, scaleDeferred: false, jv: [], debt, corporate: { rate: d.corporateRate != null ? d.corporateRate : fin.corporateRate },
+      deferred, received, scaleDeferred: false, jv: [], debt, corporate: { rate: d.corporateRate != null ? d.corporateRate : fin.corporateRate },
       tax: { rate: F.TAX, nol0: K.tax.nol0, expensing: K.tax.expensing != null ? K.tax.expensing : 1 },
       cash: { opening: F.CASH0 + (F.CASH_R || 0), min: F.MINCASH, guided: [] },
-      equity: { shares: F.SH0, issuePrice: eqPx, shortfall: d.shortfall || (onNeed ? 'shares' : 'borrow'), convertRule: 'model', basis: K.basis === 'ev' ? 'ev' : 'cash', floor: false }, T0 };
+      /* shares already paid for under prepaid forwards come back and leave the count, as on the page */
+      equity: { shares: F.SH0 - (F.FWD || 0), issuePrice: eqPx, issueAt, shortfall: d.shortfall || (onNeed ? 'shares' : 'borrow'), convertRule: 'model', basis: K.basis === 'ev' ? 'ev' : 'cash', floor: false }, T0 };
   }
 
   /* ---------- report payload: base, cohort groups, calendar years, scenarios ---------- */
@@ -319,7 +362,7 @@
     const K = c.page.cohorts, ys = years(r), win = ys.filter(y => y.year >= K.dscrWindow[0] && y.year <= K.dscrWindow[1] && y.dscr != null), labels = r.grid.map(g => g.label);
     const tight = win.reduce((a, b) => b.dscr < a.dscr ? b : a, win[0]);
     return { valuePerShare: r.ps, cashPerShare: r.cashPs, evPerShare: r.evPs, evBn: r.ev, equityCashBn: r.equityCash, equityEvBn: r.equityEV, debtBn: r.debt0, cashBn: r.cash0,
-      sharesM: r.shares, convertSharesM: r.convSh, newSharesM: r.newShares, equityRaisedBn: r.equityRaised, peakCorporate: peak(r.R.corp, labels), cashLow: trough(r.R.noNew, labels), dscrMin: tight ? { x: tight.dscr, year: tight.year } : null,
+      sharesM: r.shares, convertSharesM: r.convSh, newSharesM: r.newShares, equityRaisedBn: r.equityRaised, issuePrice: r.issuePrice, unfunded: !!r.unfunded, peakCorporate: peak(r.R.corp, labels), cashLow: trough(r.R.noNew, labels), dscrMin: tight ? { x: tight.dscr, year: tight.year } : null,
       debtLeftBn: r.R.debt[r.R.debt.length - 1] };
   }
   /* the uniform fall in every price, signed contracts included, at which cash reaches zero at its low point with no new corporate borrowing */
@@ -356,15 +399,22 @@
       const bridge = K.stages.map(s => row(s.id, s.name, stage(s.id))).concat([row('tax', 'Tax', -pvTax), row('receivables', 'Customers paying in arrears', -pvAR),
         row('prepayments', 'Customer prepayments, net of what is earned back', pvPrepay), row('ev', 'Value of the business', r.ev, 'total'),
         row('debt', 'Debt today', -r.debt0), row('cash', 'Cash today', r.cash0)], pvNew ? [row('newshares', 'Money from new shares', pvNew)] : [],
-        onCash ? [row('financing', 'Loan costs against the discount rate', r.equityCash - r.equityEV)] : [], [row('equity', 'Left for shareholders', equity, 'total')]);
+        onCash ? [row('financing', 'Loan costs against the discount rate', r.equityCash - r.equityEV)] : [],
+        /* where no share price raises the money, today's holders are taken to put it up themselves: it comes off what is left for them */
+        r.unfunded ? [row('unfunded', 'Less that money, which no share price raises', -r.equityRaised)] : [], [row('equity', 'Left for shareholders', equity - (r.unfunded ? r.equityRaised : 0), 'total')]);
       const ys = years(r);
       const tie = r.grid.map((g, p) => pageRev.has(g.label) ? { quarter: g.label, pageBn: pageRev.get(g.label), runoffBn: r.T.rev[p] } : null).filter(Boolean);
       const apart = tie.filter(x => Math.abs(x.runoffBn / x.pageBn - 1) > 1e-6);
       const scenarios = (K.scenarios || []).filter(s => life == null || s.d.lifeYears == null).map(s => { const d = Object.assign({}, L, s.d), m = fromTranches(c, market, d), x = run(m), h = headline(c, x);
-        return { id: s.id, theme: s.theme || null, label: s.name, note: s.note, valuePerShare: x.ps, evPerShare: x.evPs, equityRaisedBn: x.equityRaised, newSharesM: x.newShares, shortfall: m.equity.shortfall, peakCorporateBn: h.peakCorporate.bn, peakCorporatePeriod: h.peakCorporate.period,
+        return { id: s.id, theme: s.theme || null, label: s.name, note: s.note, valuePerShare: x.ps, evPerShare: x.evPs, equityRaisedBn: x.equityRaised, newSharesM: x.newShares, issuePrice: x.issuePrice, unfunded: !!x.unfunded, shortfall: m.equity.shortfall, peakCorporateBn: h.peakCorporate.bn, peakCorporatePeriod: h.peakCorporate.period,
           dscrMin: h.dscrMin ? h.dscrMin.x : null, dscrYear: h.dscrMin ? h.dscrMin.year : null, priceFallAbsorbed: breakEven(c, market, d) }; });
+      /* the plan ladder: the build stopped at each stage and run off, with new shares sold at the run-off's own value and, beside it, at the funding section's price */
+      const ladder = (K.ladder || []).map(s => {
+        const d = Object.assign({}, L, (s.dropGroups || []).length ? { dropGroups: s.dropGroups } : {}), m = fromTranches(c, market, d), x = run(m), y = run(fromTranches(c, market, Object.assign({}, d, { issueAt: 'page' })));
+        return { id: s.id, label: s.name, itMW: sum(m.cohorts.filter(k => k.active).map(k => k.meta.itMW)), outsideBn: x.equityRaised, valuePerShare: x.ps, newSharesM: x.newShares, issuePrice: x.issuePrice, unfunded: !!x.unfunded,
+          atPagePrice: { price: c.page.finance.EQ_PX, valuePerShare: y.ps, newSharesM: y.newShares, outsideBn: y.equityRaised } }; });
       return { M, view: { lifeYears: life == null ? K.lifeYears : life, base: Object.assign(head, { priceFallAbsorbed: breakEven(c, market, L), converted: r.converted.length }),
-        bridge, groups, years: ys.map(y => ({ year: y.year, revenueBn: y.revenue, ebitdaBn: y.ebitda, capexBn: y.capex, prepayInBn: y.prepayIn, creditBn: y.credit, interestBn: y.interest, principalBn: y.principal,
+        bridge, groups, ladder, years: ys.map(y => ({ year: y.year, revenueBn: y.revenue, ebitdaBn: y.ebitda, capexBn: y.capex, prepayInBn: y.prepayIn, creditBn: y.credit, interestBn: y.interest, principalBn: y.principal,
           taxBn: y.tax, loansDrawnBn: y.draw, cashBn: y.cash, corporateBn: y.corporate, debtBn: y.debt, earningITMW: y.mw, dscr: y.dscr })),
         scenarios, tie: { quarters: tie.length, pageBn: sum(tie.map(x => x.pageBn)), runoffBn: sum(tie.map(x => x.runoffBn)), maxGap: Math.max(0, ...tie.map(x => Math.abs(x.runoffBn / x.pageBn - 1))),
           firstGap: apart.length ? apart[0].quarter : null } } };
@@ -373,9 +423,9 @@
     const own = at(null), M = own.M, V = own.view, lives = {};
     (K.lifeChoices || []).filter(n => n !== K.lifeYears).forEach(n => { lives[n] = at(n).view; });
     return Object.assign({ asOf: c.page.asOf, valuationDate: M.valuationDate, discountRate: M.W, lifeYears: K.lifeYears, pageValuePerShare: page.W.ps, pageYear: page.year,
-      base: V.base, bridge: V.bridge, groups: V.groups, years: V.years, scenarios: V.scenarios, tie: V.tie,
+      base: V.base, bridge: V.bridge, groups: V.groups, ladder: V.ladder, years: V.years, scenarios: V.scenarios, tie: V.tie,
       inputs: { costs: K.costs, finance: K.finance, tax: Object.assign({ rate: M.tax.rate }, K.tax), receivables: K.receivables, debt: K.debt, dscrWindow: K.dscrWindow, basisNote: K.basisNote,
-        newShares: { rule: M.equity.shortfall === 'shares' ? 'shortfall' : 'policy', share: c.page.finance.EQ_SHARE || 0, from: c.page.finance.EQ_FROM || 2027, price: M.equity.issuePrice }, cashFloorBn: M.cash.min, basis: M.equity.basis, sources: K.sources || [] } },
+        newShares: { rule: M.equity.shortfall === 'shares' ? 'shortfall' : 'policy', share: c.page.finance.EQ_SHARE || 0, from: c.page.finance.EQ_FROM || 2027, price: M.equity.issuePrice, at: M.equity.issueAt }, cashFloorBn: M.cash.min, basis: M.equity.basis, sources: K.sources || [] } },
       K.lifeChoices ? { lifeChoices: K.lifeChoices, lives } : {});
   }
 

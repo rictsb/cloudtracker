@@ -240,7 +240,9 @@ function assertCanonicalJSON(actual,expected,label='canonical payload',at='$'){
         assert.ok(h.includes('data-runoff-value="'+RO.base.valuePerShare.toFixed(2)+'"')&&h.includes('data-runoff-life="'+RO.lifeYears+'"')&&h.includes('$'+N(D.cohorts.pageValuePerShare,2)),tk+' cohort run-off value missing at '+query);
         assert.equal(h.includes('data-runoff-life-note'),RO!==D.cohorts,tk+' chip-life note does not match the selected life at '+query);
         for(const L of D.cohorts.lifeChoices||[]){const own=L===D.cohorts.lifeYears,V=own?D.cohorts:D.cohorts.lives[L];
-          assert.ok(h.includes('data-report-life-link="'+(own?'base':L)+'"')&&h.includes('run-off value $'+N(V.base.valuePerShare,2)),tk+' chip-life choice '+L+' missing at '+query);}
+          assert.ok(h.includes('data-report-life-link="'+(own?'base':L)+'"')&&h.includes('run-off value '+(V.base.unfunded?'below $0':'$'+N(V.base.valuePerShare,2))),tk+' chip-life choice '+L+' missing at '+query);}
+        assert.equal(h.includes('data-runoff-ladder'),!!(RO.ladder&&RO.ladder.length),tk+' plan ladder does not match the payload at '+query);
+        for(const s of RO.ladder||[])assert.ok(h.includes('<th scope="row">'+s.label+'<small>')&&h.includes(s.unfunded?'below $0':'$'+N(s.valuePerShare,2))&&h.includes('$'+N(s.atPagePrice.valuePerShare,2)),tk+' plan ladder stage '+s.id+' missing at '+query);
         assert.equal((h.match(/class="rp-life-choice selected"/g)||[]).length,D.cohorts.lifeChoices?1:0,tk+' chip-life control must mark exactly one choice at '+query);
       }
       assert.ok(/<table\b/.test(parts['report-cash-ledger']),'full cash-flow ledger missing');
