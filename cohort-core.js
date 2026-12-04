@@ -32,7 +32,7 @@
      cash: {opening, min, guided: [$bn per period]},
      equity: {shares (m), issuePrice, issueAt: 'price' | 'value', shortfall: 'borrow' | 'shares', convertRule: 'debt' | 'model', basis: 'cash' | 'ev', floor}
      shortfall says what holds the cash floor: new corporate borrowing, or new shares sold at issuePrice
-     issueAt 'value' sells new shares at the value per share the run itself arrives at, in place of issuePrice
+     issueAt 'value' sells new shares at the value per share the run itself arrives at, carried forward to the date of each sale, in place of issuePrice
      a cohort may carry equityIn: [$bn of new shares sold per period]; they are sold at equity.issuePrice
    } */
 (function (root, factory) {
@@ -129,7 +129,7 @@
     let equityCash = cash0 + other;
     for (let p = 0; p < N; p++) equityCash += (R.cash[p] - (p ? R.cash[p - 1] : cash0)) * df[p];
     equityCash -= R.debt[N - 1] * df[N - 1];
-    return { grid: G, len, mid, df, T, R, cohorts, blocks, ev, debt0, cash0, other, equityEV, equityCash, equitySold, equityRaised, newShares: equityRaised > 0 ? equityRaised * 1000 / M.equity.issuePrice : 0 };
+    return { grid: G, len, mid, df, T, R, cohorts, blocks, ev, debt0, cash0, other, equityEV, equityCash, equitySold, equityRaised, equityRaisedPV: sum(equitySold.map((x, p) => x * df[p])), newShares: equityRaised > 0 ? equityRaised * 1000 / M.equity.issuePrice : 0 };
   }
 
   /* shares a convertible series adds at price S: principal ÷ strike, with a capped call handing back the shares between strike and cap.
@@ -138,20 +138,22 @@
 
   const forward = (M, b) => b.due != null ? Math.pow(1 + M.W, Math.max(0, b.due - M.valuationDate)) : 1;
   /* settle(model, sim, conv): the value per share. New shares are counted at the price they are sold at: equity.issuePrice, or, where
-     equity.issueAt is 'value', the value per share the run itself arrives at. That price p solves p = equity ÷ (shares + raised ÷ p), which is
-     (equity − money raised) ÷ the shares before the sale: buyers pay what a share is worth and existing holders give nothing away. One price
-     serves every sale, whatever its date. Where no positive price solves it the plan needs more outside money than the business is worth:
+     equity.issueAt is 'value', the value per share the run itself arrives at, carried forward at the discount rate to the date of each sale (the
+     way a convertible's maturity price is). A dollar raised on a later date buys 1 ÷ (p × the carry to that date) shares, so the shares sold are
+     the money raised, discounted to today, ÷ p, and p solves p = equity ÷ (shares + discounted money ÷ p): (equity − money raised, discounted
+     to today) ÷ the shares before the sale. Buyers pay what a share is worth on the day they buy it and existing holders give nothing away,
+     whenever the sale falls. Where no positive price solves it the plan needs more outside money than the business is worth:
      no new shares are counted, and the figure is what today's holders are left with after putting the money up themselves (unfunded). */
   function settle(M, sim, conv) {
     const E = M.equity, series = (M.debt || []).filter(b => conv.has(b.id)), at = (b, S) => Math.max(S, 1e-9) * forward(M, b);
     const price = (eq, base) => { let S = eq * 1000 / base; for (let i = 0; i < 60; i++) S = eq * 1000 / (base + sum(series.map(b => convShares(b, at(b, S))))); return S; };
-    const raised = sim.equityRaised, atValue = E.issueAt === 'value' && raised > 0, fl = v => E.floor ? Math.max(0, v) : v;
+    const atValue = E.issueAt === 'value' && sim.equityRaised > 0, raised = atValue ? sim.equityRaisedPV : sim.equityRaised, fl = v => E.floor ? Math.max(0, v) : v;
     const own = atValue ? price((E.basis === 'ev' ? sim.equityEV : sim.equityCash) - raised, E.shares) : null, unfunded = atValue && !(own > 0);
     const newShares = atValue ? (unfunded ? 0 : raised * 1000 / own) : sim.newShares, base = E.shares + newShares, less = unfunded ? raised : 0;
     const cashPs = price(sim.equityCash - less, base), evPs = price(sim.equityEV - less, base);
     const head = E.basis === 'ev' ? evPs : cashPs;
     return { cashPs: fl(cashPs), evPs: fl(evPs), head, convSh: sum(series.map(b => convShares(b, at(b, head)))), newShares, unfunded,
-      issuePrice: raised > 0 ? (atValue ? (unfunded ? null : own) : E.issuePrice) : null };
+      issuePrice: sim.equityRaised > 0 ? (atValue ? (unfunded ? null : own) : E.issuePrice) : null };
   }
 
   /* run(model): the engine plus the convert decision. A series converts only when the model's own price, carried to its maturity, clears its strike;
@@ -239,7 +241,7 @@
     /* new shares follow the page's own policy: a stated share of each year's capex from a stated year, at the page's issue price */
     const onNeed = fin.newShares === 'shortfall' && !d.pagePolicy;   // the run-off's own rule; pagePolicy restores the funding section's fixed share of capex
     const eqShare = d.equityShare != null ? d.equityShare : onNeed ? 0 : (F.EQ_SHARE || 0), eqFrom = F.EQ_FROM || 2027, eqPx = d.equityPrice != null ? d.equityPrice : F.EQ_PX;
-    /* the run-off's own share sales go at the value it arrives at where the record says so (finance.issueAt 'value'). A stated price, the funding
+    /* the run-off's own share sales go at the value it arrives at, carried to the date of each sale, where the record says so (finance.issueAt 'value'). A stated price, the funding
        section's price (the issueAt 'page' dial) and the funding section's fixed policy all keep a fixed price */
     const issueAt = onNeed && fin.issueAt === 'value' && d.equityPrice == null && d.issueAt !== 'page' ? 'value' : 'price';
     const pageCosts = !!d.pageMargin;   // costs as the page carries them: one flat share of revenue, no fixed rent
@@ -286,15 +288,16 @@
       return [first, credit.mode === 'first-quarters' ? Math.min(end, first + credit.quarters) : end]; };
     const cohorts = rows.map((r, i) => {
       const t = r.t, toMW = v => t.gpus > 0 ? v * t.gpus * 8760 / t.itMW / 1e6 : 0, n = Math.max(1, Math.ceil(t.rampQtrs)), nS = Math.max(1, Math.ceil(t.rampQtrs * cal));
-      const r0 = toMW(t.rate), market0 = RC.rampMarketPrice(market, yearOf(r.newStart), r.newTerm, t.gen).rate * (1 + premium);
+      /* a scenario may restate one signed tranche's price (rateById, $ per GPU-hour, the ramp's own dial); overhead stays fixed at the base price */
+      const rBase = toMW(t.rate), r0 = d.rateById && d.rateById[t.id] != null ? toMW(d.rateById[t.id]) : rBase, market0 = RC.rampMarketPrice(market, yearOf(r.newStart), r.newTerm, t.gen).rate * (1 + premium);
       const rNew = d.newRatePerMW != null ? d.newRatePerMW : market0 * (d.newRateMult != null ? d.newRateMult : 1);
       const strips = [], add = (kind, mw, rate, baseRate, a, b, index) => { if (mw > 0 && b > a) strips.push({ kind, mw, rate, baseRate, from: QY(a), to: QY(b), index }); };
       /* spot capacity reprices each year on the shared curve; consecutive quarters at one rate collapse into one strip */
       const spot = (kind, mw, a, b) => { if (d.spotAtContract != null) { add(kind, mw, market0 * d.spotAtContract, market0, a, b, pOpen); return; } let s0 = a; while (s0 < b) { const g = spotGPU(s0, t.gen); let s1 = s0 + 1; while (s1 < b && spotGPU(s1, t.gen) === g) s1++; add(kind, mw, toMW(g) * (d.spotMult != null ? d.spotMult : 1), toMW(g), s0, s1, pOpen); s0 = s1; } };
       for (let k = 0; k < n; k++) {           // contracted megawatts come on in n equal steps from first revenue
         const a = r.rs + k;
-        add('existing', t.itMW * r.ss / n, r0, r0, a, Math.min(r.end, r.retire), pAll);
-        add('relet', t.itMW * r.ss * keep / n, r0 * relet, r0, Math.max(a, r.end), r.retire, pOpen);
+        add('existing', t.itMW * r.ss / n, r0, rBase, a, Math.min(r.end, r.retire), pAll);
+        add('relet', t.itMW * r.ss * keep / n, r0 * relet, rBase, Math.max(a, r.end), r.retire, pOpen);
         spot('released', t.itMW * r.ss * (1 - keep) / n, Math.max(a, r.end), r.retire);
         add('new', t.itMW * r.ns / n, rNew, market0, a, Math.min(r.newEnd, r.retire), pOpen);
         add('relet', t.itMW * r.ns * keep / n, rNew * relet, market0, Math.max(a, r.newEnd), r.retire, pOpen);
@@ -337,7 +340,7 @@
          a committed amount still to draw (drawBn) that amount is drawn with the group's spend in place of the advance */
       const gl = r.g.loan || {}, lend = (v, p) => fin.advanceShell != null ? (advance * gpu[p] + fin.advanceShell * (v - gpu[p])) * r.ctr + spotAdvance * v * (1 - r.ctr) : advance * v * r.ctr + spotAdvance * v * (1 - r.ctr);
       const draw = cx.map((v, p) => Math.max(0, Math.min(gl.drawBn != null ? (groupCapex[r.g.id] > 0 ? gl.drawBn * v / groupCapex[r.g.id] : 0) : lend(v, p), v - funded[p] - equityIn[p])));
-      const loan = total > 0 ? { draw, rate: gl.rate != null ? gl.rate + rateAdd : loanRate, start: QY(r.rs), tenor: gl.tenor != null ? gl.tenor : loanTenor, balloon: gl.balloon != null ? gl.balloon : (fin.loanBalloon || 0) } : null;
+      const loan = total > 0 ? { draw, rate: gl.rate != null ? gl.rate + rateAdd : loanRate, start: QY(r.rs), tenor: gl.tenor != null ? gl.tenor : loanTenor, balloon: gl.balloon != null ? gl.balloon : d.loanBalloon != null ? d.loanBalloon : (fin.loanBalloon || 0) } : null;
       const resid = d.residualPct != null ? d.residualPct : (K.residualPct || 0), chipLeft = resid > 0 ? resid * t.itMW * (K.costPerMW[t.gen] != null ? K.costPerMW[t.gen] : K.costPerMW.default) / 1000 : 0;
       /* halls outlast chips: hallValue is the share of a hall's remaining straight-line value, on the funding section's shell life, recovered when its chips retire */
       const hallKeep = d.hallValue != null ? d.hallValue : (K.hallValue || 0), hallLeft = hallKeep > 0 ? hallKeep * (total - sum(gpu)) * Math.max(0, 1 - (r.retire - r.en) / 4 / (F.SHELL_LIFE || 25)) : 0;
@@ -415,7 +418,7 @@
         row('debt', 'Debt today', -r.debt0), row('cash', 'Cash today', r.cash0)], M.other ? [row('stakes', M.other.name, r.other)] : [], pvNew ? [row('newshares', 'Money from new shares', pvNew)] : [],
         onCash ? [row('financing', 'Loan costs against the discount rate', r.equityCash - r.equityEV)] : [],
         /* where no share price raises the money, today's holders are taken to put it up themselves: it comes off what is left for them */
-        r.unfunded ? [row('unfunded', 'Less that money, which no share price raises', -r.equityRaised)] : [], [row('equity', 'Left for shareholders', equity - (r.unfunded ? r.equityRaised : 0), 'total')]);
+        r.unfunded ? [row('unfunded', 'Less that money, which no share price raises', -pvNew)] : [], [row('equity', 'Left for shareholders', equity - (r.unfunded ? pvNew : 0), 'total')]);
       const ys = years(r);
       const tie = r.grid.map((g, p) => pageRev.has(g.label) ? { quarter: g.label, pageBn: pageRev.get(g.label), runoffBn: r.T.rev[p] } : null).filter(Boolean);
       const apart = tie.filter(x => Math.abs(x.runoffBn / x.pageBn - 1) > 1e-6);

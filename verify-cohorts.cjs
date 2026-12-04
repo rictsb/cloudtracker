@@ -105,15 +105,18 @@ for(const c of names){
   if(K.finance.newShares==='shortfall'){near(sum(r.T.equityIn),0,1e-12,tk+' shares sold without a shortfall');near(sum(r.R.corpDraw),0,1e-12,tk+' shortfall borrowed as well as sold');
     assert.ok(r.R.cash.every(v=>v>=F.MINCASH-1e-9),tk+' cash falls below the floor');assert.ok(r.R.issue.every((v,p)=>v<1e-12||Math.abs(r.R.cash[p]-F.MINCASH)<1e-9),tk+' shares sold beyond the floor');}
   near(r.equityRaised,sum(r.T.equityIn)+sum(r.R.issue),1e-12,tk+' equity raised');checks+=3;
-  // new shares are counted at the price they are sold at. Sold at the run-off's own value, that price is the value per share itself:
-  // (shareholder cash − money raised) ÷ the shares before the sale. The funding section's price stays a named case, and its policy keeps that price.
+  // new shares are counted at the price they are sold at. Sold at the run-off's own value, each sale goes at that value carried forward at the
+  // discount rate to its own date, so the shares sold are the money raised, discounted to today, ÷ the value, and the value is (shareholder cash −
+  // discounted money) ÷ the shares before the sale. The funding section's price stays a named case, and its policy keeps that price.
   {const pg=C.run(C.fromTranches(c,data.researchPricing,{issueAt:'page'})),equity=M.equity.basis==='ev'?r.equityEV:r.equityCash;
    near(pg.newShares,pg.equityRaised*1000/F.EQ_PX,1e-6,tk+' new share count at the funding section’s price');near(pol.newShares,pol.equityRaised*1000/F.EQ_PX,1e-6,tk+' policy share count');checks+=2;
    if(K.finance.issueAt==='value'){
      assert.equal(M.equity.issueAt,'value',tk+' the run-off does not sell new shares at its own value');
      if(r.equityRaised>0){assert.ok(!r.unfunded&&r.issuePrice>0,tk+' no share price funds the base run-off');near(r.issuePrice,r.ps,1e-6,tk+' new shares are not sold at the run-off value');
-       near(r.newShares*r.issuePrice/1000,r.equityRaised,1e-9,tk+' new share count at the run-off value');
-       near(r.ps*(r.shares-r.newShares)/1000,equity-r.equityRaised,1e-6,tk+' a sale at the run-off value moved what existing holders keep');
+       const sold=r.equitySold.map((x,p)=>x/(r.ps*Math.pow(1+M.W,r.mid[p]-M.valuationDate))*1000);   // each sale at the value carried to its own date
+       near(r.equityRaisedPV,sum(r.equitySold.map((x,p)=>x*r.df[p])),1e-12,tk+' money raised, discounted to today');assert.ok(r.equityRaisedPV<=r.equityRaised+1e-12,tk+' money raised later is worth more than its face today');
+       near(r.newShares,sum(sold),1e-6,tk+' new share count at the run-off value carried to each sale');near(r.newShares*r.issuePrice/1000,r.equityRaisedPV,1e-9,tk+' new share count against discounted money');
+       near(r.ps*(r.shares-r.newShares)/1000,equity-r.equityRaisedPV,1e-6,tk+' a sale at the run-off value moved what existing holders keep');checks+=3;
        assert.equal(pg.ps<r.ps,F.EQ_PX<r.ps,tk+' selling below what a share is worth does not lower the value');}
      assert.equal(C.fromTranches(c,data.researchPricing,{pagePolicy:true}).equity.issueAt,'price',tk+' the policy scenario does not keep the funding section’s price');
      assert.equal(C.fromTranches(c,data.researchPricing,{equityPrice:30}).equity.issueAt,'price',tk+' a stated share price is overridden');
@@ -121,7 +124,7 @@ for(const c of names){
      // a case that needs more outside money than the business is worth has no share price: no new shares are counted and the money comes off the value
      const bad=C.run(C.fromTranches(c,data.researchPricing,{priceAll:.1}));
      assert.ok(bad.unfunded&&bad.newShares===0&&bad.issuePrice==null&&bad.ps<0,tk+' a plan worth less than the money it needs is not marked unfunded');
-     near(bad.ps*bad.shares/1000,(M.equity.basis==='ev'?bad.equityEV:bad.equityCash)-bad.equityRaised,1e-6,tk+' an unfunded case does not take the money off the value');checks+=10;
+     near(bad.ps*bad.shares/1000,(M.equity.basis==='ev'?bad.equityEV:bad.equityCash)-bad.equityRaisedPV,1e-6,tk+' an unfunded case does not take the money off the value');checks+=10;
    }else{near(r.newShares,r.equityRaised*1000/F.EQ_PX,1e-6,tk+' new share count');checks++;}}
   // plan ladder: nested stages of the build, the signed book first and the whole plan last
   if(K.ladder){const LD=K.ladder,beyond=K.groups.filter(g=>g.stage==='pipeline').map(g=>g.id).sort();
@@ -139,6 +142,17 @@ for(const c of names){
   const ps=d=>C.run(C.fromTranches(c,data.researchPricing,d)).ps;
   assert.ok(ps({priceAll:.9})<r.ps&&ps({W:M.W+.02})<r.ps&&ps({rateAdd:.02})<r.ps&&ps({reletIndex:.75})<r.ps&&ps({lifeYears:K.lifeYears-2})<r.ps&&ps({prepayRatio:0})<r.ps&&ps({slipQtrs:2})<r.ps,tk+' a downside dial does not lower the value');
   assert.ok(ps({priceAll:1.1})>r.ps,tk+' higher prices do not raise the value');checks+=2;
+  // one signed tranche's price restated by its id (rateById, $ per GPU-hour): that cohort alone earns at the new price, and overhead stays at the base price
+  {const t=c.ramp.tranches.find(x=>x.signed>0&&x.rate>0&&x.gpus>0&&M.cohorts.some(k=>k.id===x.id&&k.active)),half=C.fromTranches(c,data.researchPricing,{rateById:{[t.id]:t.rate/2}}),h=C.run(half);
+   const was=M.cohorts.find(k=>k.id===t.id),now=half.cohorts.find(k=>k.id===t.id);
+   near(now.meta.r0,was.meta.r0/2,1e-9,tk+' a restated tranche price is not the price used');
+   assert.ok(half.cohorts.every(k=>k.id===t.id||k.meta.r0===M.cohorts.find(x=>x.id===k.id).meta.r0),tk+' a restated tranche price moved another cohort');
+   near(sum(h.T.opex),sum(r.T.opex),1e-9,tk+' overhead moved with a restated tranche price');assert.ok(h.ps<r.ps&&sum(h.T.rev)<sum(r.T.rev),tk+' a lower tranche price does not lower revenue and value');checks+=4;}
+  // the share of a new cohort loan repaid at maturity may be dialled (loanBalloon): a group's own filed balloon keeps its terms, the same money is repaid, and repaying later costs more interest
+  {const bal=K.finance.loanBalloon||0,alt=bal>=.5?0:1,m2=C.fromTranches(c,data.researchPricing,{loanBalloon:alt}),r2=C.run(m2),own=new Set(K.groups.filter(g=>g.loan&&g.loan.balloon!=null).map(g=>g.id));
+   assert.ok(m2.cohorts.filter(x=>x.loan).every(x=>x.loan.balloon===(own.has(x.group)?M.cohorts.find(y=>y.id===x.id).loan.balloon:alt)),tk+' the loan balloon dial is not the balloon used');
+   near(sum(r2.T.projPrin),sum(r.T.projPrin),1e-9,tk+' a different balloon repays a different amount');
+   assert.equal(sum(r2.T.projInt)>sum(r.T.projInt),alt>bal,tk+' repaying a loan later does not cost more interest');checks+=3;}
   // rent dials: stepped rent at the booked rate with no rise is the flat base; a rise or rent past the chips only costs; the rise touches rent, never power
   const R0=K.costs.rentKWmo,power=K.costs.rentPowerKWmo-R0;
   near(ps({rentRunning:R0,rentNew:R0}),r.ps,1e-9,tk+' stepped rent at the booked rate does not reproduce the flat base');
