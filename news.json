@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-04",
+ "asOf": "2026-12-05",
  "windowDays": 120,
  "sources": [
   {
@@ -9,6 +9,94 @@
   }
  ],
  "items": [
+  {
+   "id": "gAUIPStHbpM",
+   "src": "mcnallie-money",
+   "d": "2026-12-05",
+   "title": "Bitcoin Selling Off | Top OPENAI, CRWV, IREN, WULF, ABTC & DMG News Today | AI Stocks to Watch",
+   "headline": "Bitcoin Selling Off — Top OPENAI, CRWV, IREN, WULF, ABTC & DMG News Today",
+   "url": "https://www.youtube.com/watch?v=gAUIPStHbpM",
+   "kind": "news",
+   "minutes": 34,
+   "tickers": [
+    "CORZ",
+    "WULF",
+    "ABTC",
+    "IREN",
+    "CRWV",
+    "BTDR",
+    "GLXY",
+    "HUT"
+   ],
+   "main": [
+    "CORZ",
+    "WULF",
+    "ABTC",
+    "IREN"
+   ],
+   "summary": null,
+   "brief": null,
+   "facts": [],
+   "view": null,
+   "verify": [],
+   "signal": [],
+   "sponsored": []
+  },
+  {
+   "id": "j9P16Sd_h9M",
+   "src": "mcnallie-money",
+   "d": "2026-12-04",
+   "title": "Core Scientific CEO Q&A | Executing At Scale | CoreWeave & AMD Updates | Adam Sullivan | CORZ",
+   "headline": "Core Scientific CEO Q&A — Executing At Scale",
+   "url": "https://www.youtube.com/watch?v=j9P16Sd_h9M",
+   "kind": "interview",
+   "minutes": 47,
+   "tickers": [
+    "CORZ",
+    "CRWV",
+    "NBIS",
+    "RIOT"
+   ],
+   "main": [
+    "CORZ"
+   ],
+   "summary": null,
+   "brief": null,
+   "facts": [],
+   "view": null,
+   "verify": [],
+   "signal": [
+    {
+     "tk": "CORZ",
+     "claim": "Core Scientific is designing infrastructure for the next generation of GPUs including GB 200 and GB 300 clusters.",
+     "by": "executive",
+     "tag": "notable",
+     "t": null
+    },
+    {
+     "tk": "CORZ",
+     "claim": "Core Scientific expects to reach 1 GW of capacity in 2027.",
+     "by": "executive",
+     "tag": "call",
+     "t": null
+    },
+    {
+     "tk": "CORZ",
+     "claim": "Core Scientific expects to enter the project bond market in early 2027.",
+     "by": "executive",
+     "tag": "call",
+     "t": null
+    },
+    {
+     "tk": "CORZ",
+     "claim": "Core Scientific expects to receive two remaining air permits in Texas in the coming weeks.",
+     "by": "executive",
+     "tag": "scoop",
+     "t": null
+    }
+   ],
+   "sponsored": []
+  },
   {
    "id": "PZB4SHhThnk",
    "src": "mcnallie-money",
@@ -6458,81 +6546,6 @@
      "by": "host",
      "tag": "notable",
      "t": 1082
-    }
-   ],
-   "sponsored": []
-  },
-  {
-   "id": "tq5OWoJzX7U",
-   "src": "mcnallie-money",
-   "d": "2026-08-06",
-   "title": "TeraWulf CFO Q&A | Q2 Earnings & Anthropic Deal | Top AI Stocks to Watch in 2026 | WULF Stock News",
-   "headline": "TeraWulf CFO Q&A — Q2 Earnings & Anthropic Deal",
-   "url": "https://www.youtube.com/watch?v=tq5OWoJzX7U",
-   "kind": "interview",
-   "minutes": 41,
-   "tickers": [
-    "WULF",
-    "CORZ",
-    "CRWV",
-    "NBIS",
-    "BTDR",
-    "GLXY",
-    "HUT",
-    "IREN"
-   ],
-   "main": [
-    "WULF"
-   ],
-   "summary": "1. The video is an interview with TeraWulf CFO Patrick Fleury discussing Q2 2026 earnings, operational updates including the Anthropic lease and CB3 coming online, liquidity position ($1.5 billion cash), capital allocation plans for Hawesville equity contribution ($250-500 million) and growth projects like Muskie (expandable to 2000 MW), and his personal stock purchase via RSU grants.\n\n2. WULF:\n   - Anthropic Lease: Direct lease at Hawesville\n   - CB3 Online: Earning rent revenue, Google backstop of $600 million\n   - Lake Mariner Amendments: FluidStack amendments totalled over $150 million; TerraWolf will make payments to Wolf Compute and starting rent is much higher (realizing ~$320 million over lease term)\n   - Incremental Revenue: Total >$500 million incremental revenue from all amendments at CB4/CB5\n   - Muskie Project: Partnering with AEP ($80 billion public utility), site can scale up to 1000 MW (expandable to 2000 MW); triples size of TerraWolf in one fell swoop\n   - Liquidity: $1.5 billion cash on balance sheet, hundreds of millions while doing projects\n   - Hawesville Equity Contribution: Put in ~$350 million equity ($200 million site purchase + $150 million additional), likely another $250-500 million equity needed; total 80-85% debt/15-20% equity contribution\n   - Growth Capital Allocation: Enough cash on balance sheet to meet first phase of Muskie; Morgantown project immaterial from SEC disclosure perspective\n   - Annual Growth Rate: 250-500 MW/year (2.5-5 billion capital/year)\n   - Labor/Electricians: ~2200 people on site, ~1200 electricians\n   - RSU Grants: Patrick Fleury purchased stock via RSUs; values WULF at $20-$30/share based on 15x-20x NOI multiple for signed contracts\n\n3. Host's view:\n   - Stance: Supportive of TerraWulf, highlights the company's transparency and execution\n   - Price Targets/Valuations: Notes Patrick Fleury's personal valuation range of $20-$30/share; compares to AMD's net income ($2.2 billion) as a future benchmark for AI infrastructure companies\n   - Confidence: Confident in TerraWulf's ability to execute and capitalize on industry tailwinds\n\n4. Worth checking:\n   - Verify the exact terms and financial impact of the FluidStack amendments totalling >$150 million\n   - Confirm the specific details of Patrick Fleury's RSU grant transaction as disclosed in SEC filings\n   - Validate the expansion potential of Muskie to 2000 MW and any associated regulatory/permitting requirements",
-   "brief": "The video is an interview with TeraWulf CFO Patrick Fleury discussing Q2 2026 earnings, operational updates including the Anthropic lease and CB3 coming online, liquidity position ($1.5 billion cash), capital allocation plans for Hawesville equity contribution ($250-500 million) and growth projects like Muskie (expandable to 2000 MW), and his personal stock purchase via RSU grants.",
-   "facts": [
-    "Anthropic Lease: Direct lease at Hawesville",
-    "CB3 Online: Earning rent revenue, Google backstop of $600 million",
-    "Lake Mariner Amendments: FluidStack amendments totalled over $150 million; TerraWolf will make payments to Wolf Compute and starting rent is much higher (realizing ~$320 million over lease term)",
-    "Incremental Revenue: Total >$500 million incremental revenue from all amendments at CB4/CB5",
-    "Muskie Project: Partnering with AEP ($80 billion public utility), site can scale up to 1000 MW (expandable to 2000 MW); triples size of TerraWolf in one fell swoop",
-    "Liquidity: $1.5 billion cash on balance sheet, hundreds of millions while doing projects",
-    "Hawesville Equity Contribution: Put in ~$350 million equity ($200 million site purchase + $150 million additional), likely another $250-500 million equity needed; total 80-85% debt/15-20% equity contribution",
-    "Growth Capital Allocation: Enough cash on balance sheet to meet first phase of Muskie; Morgantown project immaterial from SEC disclosure perspective",
-    "Annual Growth Rate: 250-500 MW/year (2.5-5 billion capital/year)",
-    "Labor/Electricians: ~2200 people on site, ~1200 electricians",
-    "RSU Grants: Patrick Fleury purchased stock via RSUs; values WULF at $20-$30/share based on 15x-20x NOI multiple for signed contracts"
-   ],
-   "view": "Stance: Supportive of TerraWulf, highlights the company's transparency and execution Price Targets/Valuations: Notes Patrick Fleury's personal valuation range of $20-$30/share; compares to AMD's net income ($2.2 billion) as a future benchmark for AI infrastructure companies Confidence: Confident in TerraWulf's ability to execute and capitalize on industry tailwinds",
-   "verify": [
-    "Verify the exact terms and financial impact of the FluidStack amendments totalling >$150 million",
-    "Confirm the specific details of Patrick Fleury's RSU grant transaction as disclosed in SEC filings",
-    "Validate the expansion potential of Muskie to 2000 MW and any associated regulatory/permitting requirements"
-   ],
-   "signal": [
-    {
-     "tk": "WULF",
-     "claim": "TeraWulf's Muskie site has a potential capacity of 1,000 MW that could be expandable to 2,000 MW.",
-     "by": "executive",
-     "tag": "big",
-     "t": null
-    },
-    {
-     "tk": "WULF",
-     "claim": "TeraWulf expects its share price to reach a range of 20 to 30 USD per share based on a 15-20x NOI multiple.",
-     "by": "executive",
-     "tag": "big",
-     "t": 2020
-    },
-    {
-     "tk": "WULF",
-     "claim": "TeraWulf's amendments to FluidStack projects involve over 500 million USD in incremental revenue over the lease term.",
-     "by": "executive",
-     "tag": "notable",
-     "t": 278
-    },
-    {
-     "tk": "WULF",
-     "claim": "TeraWulf expects all capacity at Lake Mariner to be online by Q2 2027.",
-     "by": "executive",
-     "tag": "call",
-     "t": 810
     }
    ],
    "sponsored": []

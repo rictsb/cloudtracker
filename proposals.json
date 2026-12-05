@@ -1634,6 +1634,68 @@
    "applied": null,
    "sourceId": "mcnallie-money",
    "sourceName": "McNallie Money (YouTube)"
+  },
+  {
+   "fp": "12056d41aa0e982c",
+   "tk": "CORZ",
+   "kind": "log",
+   "site": null,
+   "title": "log: Core Scientific expects to receive two remaining air permits in Texas in the coming weeks.",
+   "current": null,
+   "proposed": {
+    "d": "2026-12-04",
+    "t": "note",
+    "s": "[secondary] McNallie Money (YouTube) — Core Scientific CEO Q&A | Executing At Scale | CoreWeave & AMD Updates | Adam Su, 2026-12-04",
+    "x": "Core Scientific expects to receive two remaining air permits in Texas in the coming weeks. (executive: Adam Sullivan)"
+   },
+   "evidence": [
+    {
+     "d": "2026-12-04",
+     "quote": null,
+     "claim": "Core Scientific expects to receive two remaining air permits in Texas in the coming weeks.",
+     "by": "executive",
+     "url": "https://www.youtube.com/watch?v=j9P16Sd_h9M",
+     "title": "Core Scientific CEO Q&A | Executing At Scale | CoreWeave & AMD Updates | Adam Sullivan | CORZ"
+    }
+   ],
+   "id": "p-2026-12-05-CORZ-001",
+   "created": "2026-12-05",
+   "status": "pending",
+   "decided": null,
+   "applied": null,
+   "sourceId": "mcnallie-money",
+   "sourceName": "McNallie Money (YouTube)"
+  },
+  {
+   "fp": "f4b1d3adf8b09fa5",
+   "tk": "CORZ",
+   "kind": "log",
+   "site": null,
+   "title": "log: Core Scientific expects to enter the project bond market in early 2027.",
+   "current": null,
+   "proposed": {
+    "d": "2026-12-04",
+    "t": "note",
+    "s": "[secondary] McNallie Money (YouTube) — Core Scientific CEO Q&A | Executing At Scale | CoreWeave & AMD Updates | Adam Su, 2026-12-04",
+    "x": "Core Scientific expects to enter the project bond market in early 2027. (executive: Adam Sullivan)"
+   },
+   "evidence": [
+    {
+     "d": "2026-12-04",
+     "quote": null,
+     "claim": "Core Scientific expects to enter the project bond market in early 2027.",
+     "by": "executive",
+     "url": "https://www.youtube.com/watch?v=j9P16Sd_h9M",
+     "title": "Core Scientific CEO Q&A | Executing At Scale | CoreWeave & AMD Updates | Adam Sullivan | CORZ"
+    }
+   ],
+   "id": "p-2026-12-05-CORZ-002",
+   "created": "2026-12-05",
+   "status": "pending",
+   "decided": null,
+   "applied": null,
+   "sourceId": "mcnallie-money",
+   "sourceName": "McNallie Money (YouTube)"
   }
  ],
  "seen": [
@@ -1641,7 +1703,7 @@
   "b63cb9eceac96641",
   "ca72db58e18ba29b"
  ],
- "asOf": "2026-12-04",
+ "asOf": "2026-12-05",
  "assumptionReviews": {
   "SHAZ:economics:signed-rate-region": {
    "fingerprint": "f5291f2cb83f3cb9a0bbfe462d4b8075d6f22572b4004b5ae160019314261fab",
