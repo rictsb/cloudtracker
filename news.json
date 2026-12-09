@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-08",
+ "asOf": "2026-12-09",
  "windowDays": 120,
  "sources": [
   {
@@ -9,6 +9,81 @@
   }
  ],
  "items": [
+  {
+   "id": "2GEWh7x85lY",
+   "src": "mcnallie-money",
+   "d": "2026-12-08",
+   "title": "Latest AI Ventures Stock To Watch 2026| Alset AI Ventures | Top AI Stock News | GPUS.V",
+   "headline": "Latest AI Ventures Stock To Watch 2026",
+   "url": "https://www.youtube.com/watch?v=2GEWh7x85lY",
+   "kind": "news",
+   "minutes": 10,
+   "tickers": [
+    "NBIS"
+   ],
+   "main": [],
+   "summary": null,
+   "brief": null,
+   "facts": [],
+   "view": null,
+   "verify": [],
+   "signal": [],
+   "sponsored": []
+  },
+  {
+   "id": "49pg-6v-ITE",
+   "src": "mcnallie-money",
+   "d": "2026-12-08",
+   "title": "AI Demand & Delivery | Latest IREN, MOVE, ABTC, DRK, GLXY, CORZ & HIVE News | AI Stock News Now",
+   "headline": "AI Demand & Delivery — Latest IREN, MOVE, ABTC, DRK, GLXY, CORZ & HIVE News",
+   "url": "https://www.youtube.com/watch?v=49pg-6v-ITE",
+   "kind": "news",
+   "minutes": 44,
+   "tickers": [
+    "IREN",
+    "CORZ",
+    "GLXY",
+    "ABTC",
+    "WULF",
+    "HIVE",
+    "BTDR"
+   ],
+   "main": [
+    "IREN",
+    "CORZ",
+    "GLXY",
+    "ABTC"
+   ],
+   "summary": null,
+   "brief": null,
+   "facts": [],
+   "view": null,
+   "verify": [],
+   "signal": [
+    {
+     "tk": "ABTC",
+     "claim": "Director Justin Mateen purchased approximately 1,095,000 shares of ABTC over three days.",
+     "by": "host",
+     "tag": "big",
+     "t": 762
+    },
+    {
+     "tk": "IREN",
+     "claim": "IREN owns $6 billion in data center assets with no debt against them.",
+     "by": "executive",
+     "tag": "notable",
+     "t": null
+    },
+    {
+     "tk": "IREN",
+     "claim": "IREN is projected to reach a $4 billion annual revenue run rate by the end of the year or early January.",
+     "by": "host",
+     "tag": "call",
+     "t": 166
+    }
+   ],
+   "sponsored": []
+  },
   {
    "id": "gfJ1qFlahZw",
    "src": "mcnallie-money",
@@ -6373,119 +6448,6 @@
      "tk": "KEEL",
      "claim": "The host believes 2 million USD per megawatt is the new benchmark for power deals.",
      "by": "host",
-     "tag": "notable",
-     "t": null
-    }
-   ],
-   "sponsored": []
-  },
-  {
-   "id": "6Kda4_Hg9xs",
-   "src": "mcnallie-money",
-   "d": "2026-08-10",
-   "title": "KEEL & BTDR Earnings Analysis | RIOT Reschedules Earnings | Latest AI Stocks to Watch | CORZ News",
-   "headline": "KEEL & BTDR Earnings Analysis",
-   "url": "https://www.youtube.com/watch?v=6Kda4_Hg9xs",
-   "kind": "news",
-   "minutes": 53,
-   "tickers": [
-    "BTDR",
-    "KEEL",
-    "RIOT",
-    "MARA",
-    "CORZ",
-    "WULF",
-    "HUT",
-    "ABTC",
-    "CLSK",
-    "IREN",
-    "GLXY",
-    "CRWV"
-   ],
-   "main": [
-    "BTDR",
-    "KEEL"
-   ],
-   "summary": "1. The video analyzes Q2 earnings from KEEL and BTDR, discusses RIOT's rescheduled earnings, and covers AI infrastructure updates.\n\n2. Key facts by company:\n   - **BTDR**: \n     - Total revenues: $228.8M; cost of revenues: $237.3M (gross loss: ~$8.5M)\n     - Net loss: $92.3M\n     - Adjusted EBITDA: +$31.1M\n     - Cash, cash equivalents and restricted cash: nearly $500M; digital assets & receivables: ~$196.9M\n     - Hash rate growth: 16.5 EH to 73 EH (56.5 EH increase in 12 months)\n     - Total mining rigs: 243K (+113%)\n     - Electrical capacity: 3 GW (operating at 1.75 GW, pipeline of 1.22 GW coming online)\n     - Cloud ARR: $76M (annualized based on highest daily rate; +77% sequentially from Q1's $43M)\n     - GPU utilization: 95% across 4,248 deployed GPUs (3,517 under active subscription)\n     - Bitcoin mined in Q2: 2694 BTC (+377% YoY from 565 BTC)\n     - Cost to mine Bitcoin: $38K/BTC (-35.6% YoY from $59K)\n     - Fleet efficiency: 15.8 J/T (-38.7% YoY from 25.7 J/T)\n     - Co-location deal with Volta in Norway (16-year contract; $4.7B contracted revenue, extension to ~$8B)\n       - CapEx: $8-12M/MW\n       - PUE: ~1.1\n       - Revenue per MW: $2.42M; 90% expected net operating income\n     - CSP capex (including GPUs & data center): $29-33M/MW\n     - ATM program reestablished at $1B using Jan 3, 2025 sales agreement\n   - **KEEL**:\n     - Mining revenue: $30M\n     - Operating loss: $141M; loss from continuing operations: $64M; adjusted EBITDA loss: $24M (-$17M QoQ)\n     - Cash costs: $24M (+$10.5M QoQ)\n     - Total power capacity: 2.2 GW\n     - Pipeline growth discussions for 2028+ (updates expected Dec/Jan)\n     - Moses Lake site:\n       - Gross power: 18 MW; zoning & land development approved; environmental permits in progress\n       - Mining decommissioned; previous building demolished; development with Vertiv in progress\n     - Sharon site:\n       - Gross power: 110 MW; zoning, land development & environmental permits approved\n       - Mining decommissioned; transformers delivered on-site\n     - Panther Creek site:\n       - Gross power: 350 MW; zoning/conditional land development approved; environmental permits in progress\n       - Mining decommissioned\n     - Estimated PUE across sites: 1.15-1.35\n     - Liquidity position: $819M (raised via convertible note)\n   - **RIOT**: Rescheduled Q2 earnings to Aug 10 after market close\n\n3. Host's view:\n   - BTDR: Surprised by ~19% share price drop given strong results; highlights positives like record revenues, AI cloud growth (+77%), and first co-location deal\n   - KEEL: Expects deals soon (possibly multiple from same customer); notes Cantor's $5 PT reflects potential ($9/share from 3 signed deals alone)\n   - RIOT: Speculates delay may indicate positive news; will monitor earnings closely\n\n4. Worth checking:\n   - BTDR's fleet efficiency vs IREN's\n   - KEEL's pipeline growth discussions for 2028+\n   - Cantor's $5 PT assumptions for KEEL",
-   "brief": "The video analyzes Q2 earnings from KEEL and BTDR, discusses RIOT's rescheduled earnings, and covers AI infrastructure updates.",
-   "facts": [
-    "**BTDR**:",
-    "Total revenues: $228.8M; cost of revenues: $237.3M (gross loss: ~$8.5M)",
-    "Net loss: $92.3M",
-    "Adjusted EBITDA: +$31.1M",
-    "Cash, cash equivalents and restricted cash: nearly $500M; digital assets & receivables: ~$196.9M",
-    "Hash rate growth: 16.5 EH to 73 EH (56.5 EH increase in 12 months)",
-    "Total mining rigs: 243K (+113%)",
-    "Electrical capacity: 3 GW (operating at 1.75 GW, pipeline of 1.22 GW coming online)",
-    "Cloud ARR: $76M (annualized based on highest daily rate; +77% sequentially from Q1's $43M)",
-    "GPU utilization: 95% across 4,248 deployed GPUs (3,517 under active subscription)",
-    "Bitcoin mined in Q2: 2694 BTC (+377% YoY from 565 BTC)",
-    "Cost to mine Bitcoin: $38K/BTC (-35.6% YoY from $59K)",
-    "Fleet efficiency: 15.8 J/T (-38.7% YoY from 25.7 J/T)",
-    "Co-location deal with Volta in Norway (16-year contract; $4.7B contracted revenue, extension to ~$8B)",
-    "CapEx: $8-12M/MW",
-    "PUE: ~1.1",
-    "Revenue per MW: $2.42M; 90% expected net operating income",
-    "CSP capex (including GPUs & data center): $29-33M/MW",
-    "ATM program reestablished at $1B using Jan 3, 2025 sales agreement",
-    "**KEEL**:",
-    "Mining revenue: $30M",
-    "Operating loss: $141M; loss from continuing operations: $64M; adjusted EBITDA loss: $24M (-$17M QoQ)",
-    "Cash costs: $24M (+$10.5M QoQ)",
-    "Total power capacity: 2.2 GW",
-    "Pipeline growth discussions for 2028+ (updates expected Dec/Jan)",
-    "Moses Lake site:",
-    "Gross power: 18 MW; zoning & land development approved; environmental permits in progress",
-    "Mining decommissioned; previous building demolished; development with Vertiv in progress",
-    "Sharon site:",
-    "Gross power: 110 MW; zoning, land development & environmental permits approved",
-    "Mining decommissioned; transformers delivered on-site",
-    "Panther Creek site:",
-    "Gross power: 350 MW; zoning/conditional land development approved; environmental permits in progress",
-    "Mining decommissioned",
-    "Estimated PUE across sites: 1.15-1.35",
-    "Liquidity position: $819M (raised via convertible note)",
-    "**RIOT**: Rescheduled Q2 earnings to Aug 10 after market close"
-   ],
-   "view": "BTDR: Surprised by ~19% share price drop given strong results; highlights positives like record revenues, AI cloud growth (+77%), and first co-location deal KEEL: Expects deals soon (possibly multiple from same customer); notes Cantor's $5 PT reflects potential ($9/share from 3 signed deals alone) RIOT: Speculates delay may indicate positive news; will monitor earnings closely",
-   "verify": [
-    "BTDR's fleet efficiency vs IREN's",
-    "KEEL's pipeline growth discussions for 2028+",
-    "Cantor's $5 PT assumptions for KEEL"
-   ],
-   "signal": [],
-   "sponsored": []
-  },
-  {
-   "id": "U-iUiyulUl0",
-   "src": "mcnallie-money",
-   "d": "2026-08-10",
-   "title": "American Bitcoin Q2 Earnings | Bitcoin Mining Stocks to Watch | ABTC Stock News | Bitcoin Stocks",
-   "headline": "American Bitcoin Q2 Earnings",
-   "url": "https://www.youtube.com/watch?v=U-iUiyulUl0",
-   "kind": "interview",
-   "minutes": 14,
-   "tickers": [
-    "ABTC"
-   ],
-   "main": [
-    "ABTC"
-   ],
-   "summary": "1. The video is an interview with Michelle Tachimovic (head of IR at ABTC) discussing Q2 earnings results and company strategy.\n\n2. Key facts by company:\n   - ABTC: Mined over 930 Bitcoin in Q2, a 14% increase from the prior quarter; reserve grew 14% to end at 8,002 Bitcoin (now over 8,300); Satoshis per share increased approximately 11%; revenue grew 8% to ~$69 million; gross margin stayed roughly flat at 49-50%; mined Bitcoin at ~$36,500 per coin; SG&A as a percent of revenue maintained at 11%.\n   - ABTC: Paul stepping into interim CFO role after Matt Prusak's departure; completed a 1-for-15 reverse split to regain NASDAQ compliance and attract institutional investors.\n\n3. Host's view: The host is positive on ABTC, highlighting the company's strong Q2 performance despite Bitcoin price declines. They emphasize ABTC's low cost structure, organic growth of its Bitcoin reserve, and consistent gross margins as key strengths. The host sounds confident in ABTC's strategy and future prospects.\n\n4. Worth checking: Verify ABTC's Q2 revenue (~$69 million), gross margin (49-50%), SG&A as a percent of revenue (11%), and cost per Bitcoin mined ($36,500) against the company's official filings or earnings release.",
-   "brief": "The video is an interview with Michelle Tachimovic (head of IR at ABTC) discussing Q2 earnings results and company strategy.",
-   "facts": [
-    "ABTC: Mined over 930 Bitcoin in Q2, a 14% increase from the prior quarter; reserve grew 14% to end at 8,002 Bitcoin (now over 8,300); Satoshis per share increased approximately 11%; revenue grew 8% to ~$69 million; gross margin stayed roughly flat at 49-50%; mined Bitcoin at ~$36,500 per coin; SG&A as a percent of revenue maintained at 11%.",
-    "ABTC: Paul stepping into interim CFO role after Matt Prusak's departure; completed a 1-for-15 reverse split to regain NASDAQ compliance and attract institutional investors."
-   ],
-   "view": "The host is positive on ABTC, highlighting the company's strong Q2 performance despite Bitcoin price declines. They emphasize ABTC's low cost structure, organic growth of its Bitcoin reserve, and consistent gross margins as key strengths. The host sounds confident in ABTC's strategy and future prospects.",
-   "verify": [
-    "Verify ABTC's Q2 revenue (~$69 million), gross margin (49-50%), SG&A as a percent of revenue (11%), and cost per Bitcoin mined ($36,500) against the company's official filings or earnings release."
-   ],
-   "signal": [
-    {
-     "tk": "ABTC",
-     "claim": "ABTC has not sold any Bitcoin from its balance sheet since inception.",
-     "by": "executive",
      "tag": "notable",
      "t": null
     }
