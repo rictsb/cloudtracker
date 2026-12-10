@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-09",
+ "asOf": "2026-12-10",
  "windowDays": 120,
  "sources": [
   {
@@ -9,6 +9,56 @@
   }
  ],
  "items": [
+  {
+   "id": "QHXV8b_FB5o",
+   "src": "mcnallie-money",
+   "d": "2026-12-09",
+   "title": "AI Valuation Disconnect | AI Share Prices vs Fundamentals | Top AI Stocks to Watch Right Now",
+   "headline": "AI Valuation Disconnect — AI Share Prices vs Fundamentals",
+   "url": "https://www.youtube.com/watch?v=QHXV8b_FB5o",
+   "kind": "news",
+   "minutes": 54,
+   "tickers": [
+    "IREN",
+    "CORZ",
+    "APLD",
+    "BTDR",
+    "WULF",
+    "HUT",
+    "CRWV",
+    "NBIS",
+    "RIOT",
+    "CLSK",
+    "GLXY",
+    "SLNH",
+    "BTBT",
+    "HIVE",
+    "MARA"
+   ],
+   "main": [
+    "IREN",
+    "CORZ",
+    "APLD",
+    "BTDR",
+    "WULF",
+    "HUT"
+   ],
+   "summary": null,
+   "brief": null,
+   "facts": [],
+   "view": null,
+   "verify": [],
+   "signal": [
+    {
+     "tk": "HUT",
+     "claim": "H.C. Wainwright initiated coverage on Hut 8 with a buy rating and a $120 price target.",
+     "by": "thirdparty",
+     "tag": "notable",
+     "t": 2765
+    }
+   ],
+   "sponsored": []
+  },
   {
    "id": "2GEWh7x85lY",
    "src": "mcnallie-money",
@@ -6391,87 +6441,6 @@
      "by": "executive",
      "tag": "notable",
      "t": 1220
-    }
-   ],
-   "sponsored": []
-  },
-  {
-   "id": "bgEMjRX63eQ",
-   "src": "mcnallie-money",
-   "d": "2026-08-11",
-   "title": "Huge RIOT Deal & Earnings Analysis | IREN Sweetwater 2 Update | Latest WYFI News | KEEL Target",
-   "headline": "Huge RIOT Deal & Earnings Analysis",
-   "url": "https://www.youtube.com/watch?v=bgEMjRX63eQ",
-   "kind": "news",
-   "minutes": 68,
-   "tickers": [
-    "RIOT",
-    "IREN",
-    "CORZ",
-    "WULF",
-    "HUT",
-    "KEEL",
-    "BTDR",
-    "CIFR",
-    "ABTC",
-    "GLXY",
-    "CRWV",
-    "NBIS",
-    "CLSK",
-    "BTBT",
-    "HIVE",
-    "SLNH",
-    "WYFI"
-   ],
-   "main": [
-    "RIOT",
-    "IREN",
-    "CORZ",
-    "WULF",
-    "HUT",
-    "KEEL",
-    "BTDR",
-    "CIFR"
-   ],
-   "summary": "1. The video is a comprehensive earnings and deal update for AI infrastructure companies, focusing on Riot Platforms' Q2 results and major lease agreement with Anthropic, alongside news from IREN (Iron Energy), KEEL, WYFI (White Fiber) and peers.\n\n2. Key facts by company:\n- RIOT: Signed 20-year lease with Anthropic at Rockdale for 191MW; total contracted revenue $9.1B; Q2 revenues $174.2M (+14% YoY); produced 1,587 Bitcoin (-11% YoY); ended quarter with $1.2B liquid assets (including 11,380 BTC and $548.9M cash); net loss $237M ($0.68/share); adjusted EBITDA -$70M; AMD contract on schedule for May 2027 completion.\n- IREN: Received NVIDIA exemplar cloud status for GB300; starting groundwork at Sweetwater 2 (600MW expansion, late 2027/2028 completion).\n- KEEL: No deal announced yet but in commercial discussions; Wall Street price targets range $4.50-$10 (Citizens $5, Northland Securities $6, Cantor Fitzgerald $14 if deals signed).\n\n3. Host's view: The hosts are bullish on RIOT and the sector overall, noting Riot's strong financial position ($1.2B liquidity) and strategic advantages like in-house engineering division ESS Metron. They highlight that Wall Street price targets for RIOT range $25-$40 (Cantor Fitzgerald $30, HC Wainwright/BTIG $40), with potential upside to ~$42/share if Corsicana deal signs at similar terms to Anthropic.\n\n4. Worth checking: Verify Riot's cost to mine Bitcoin ($49,912/coin) breakdown vs peers; confirm IREN's energization timeline for Sweetwater 2 and Horizon 1 handover to Microsoft; check KEEL's actual share count (hosts use 375M shares for RIOT valuation).",
-   "brief": "The video is a comprehensive earnings and deal update for AI infrastructure companies, focusing on Riot Platforms' Q2 results and major lease agreement with Anthropic, alongside news from IREN (Iron Energy), KEEL, WYFI (White Fiber) and peers.",
-   "facts": [
-    "RIOT: Signed 20-year lease with Anthropic at Rockdale for 191MW; total contracted revenue $9.1B; Q2 revenues $174.2M (+14% YoY); produced 1,587 Bitcoin (-11% YoY); ended quarter with $1.2B liquid assets (including 11,380 BTC and $548.9M cash); net loss $237M ($0.68/share); adjusted EBITDA -$70M; AMD contract on schedule for May 2027 completion.",
-    "IREN: Received NVIDIA exemplar cloud status for GB300; starting groundwork at Sweetwater 2 (600MW expansion, late 2027/2028 completion).",
-    "KEEL: No deal announced yet but in commercial discussions; Wall Street price targets range $4.50-$10 (Citizens $5, Northland Securities $6, Cantor Fitzgerald $14 if deals signed)."
-   ],
-   "view": "The hosts are bullish on RIOT and the sector overall, noting Riot's strong financial position ($1.2B liquidity) and strategic advantages like in-house engineering division ESS Metron. They highlight that Wall Street price targets for RIOT range $25-$40 (Cantor Fitzgerald $30, HC Wainwright/BTIG $40), with potential upside to ~$42/share if Corsicana deal signs at similar terms to Anthropic.",
-   "verify": [
-    "Verify Riot's cost to mine Bitcoin ($49,912/coin) breakdown vs peers; confirm IREN's energization timeline for Sweetwater 2 and Horizon 1 handover to Microsoft; check KEEL's actual share count (hosts use 375M shares for RIOT valuation)."
-   ],
-   "signal": [
-    {
-     "tk": "RIOT",
-     "claim": "Riot Platforms has signed a 20-year lease with Anthropic for 191 megawatts of capacity at the Rockdale facility.",
-     "by": "executive",
-     "tag": "big",
-     "t": 1722
-    },
-    {
-     "tk": "KEEL",
-     "claim": "Analysts suggest KEEL's price target could reach $14 if three site deals are signed.",
-     "by": "host",
-     "tag": "big",
-     "t": 3855
-    },
-    {
-     "tk": "IREN",
-     "claim": "IREN has received NVIDIA exemplar cloud status for the GB300.",
-     "by": "host",
-     "tag": "notable",
-     "t": 3444
-    },
-    {
-     "tk": "KEEL",
-     "claim": "The host believes 2 million USD per megawatt is the new benchmark for power deals.",
-     "by": "host",
-     "tag": "notable",
-     "t": null
     }
    ],
    "sponsored": []
