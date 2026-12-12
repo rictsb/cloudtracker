@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-11",
+ "asOf": "2026-12-12",
  "windowDays": 120,
  "sources": [
   {
@@ -9,6 +9,113 @@
   }
  ],
  "items": [
+  {
+   "id": "V4U6wnHRpAI",
+   "src": "mcnallie-money",
+   "d": "2026-12-11",
+   "title": "AI Valuation Analysis | Latest BTDR, DMG, CORZ, KEEL, SLNH & WULF Stock News | ERCOT Ruling",
+   "headline": "AI Valuation Analysis — Latest BTDR, DMG, CORZ, KEEL, SLNH & WULF Stock News",
+   "url": "https://www.youtube.com/watch?v=V4U6wnHRpAI",
+   "kind": "news",
+   "minutes": 55,
+   "tickers": [
+    "SLNH",
+    "CORZ",
+    "BTDR",
+    "WULF",
+    "APLD",
+    "IREN",
+    "HUT",
+    "BTBT",
+    "CLSK",
+    "NBIS",
+    "RIOT",
+    "MARA",
+    "KEEL"
+   ],
+   "main": [
+    "SLNH",
+    "CORZ",
+    "BTDR",
+    "WULF",
+    "APLD"
+   ],
+   "summary": null,
+   "brief": null,
+   "facts": [],
+   "view": null,
+   "verify": [],
+   "signal": [
+    {
+     "tk": "CORZ",
+     "claim": "Core Scientific has a contracted capacity exceeding 1.1 GW across its AI infrastructure portfolio.",
+     "by": "executive",
+     "tag": "big",
+     "t": 1926
+    },
+    {
+     "tk": "SLNH",
+     "claim": "Soluna Holdings and Applied Digital entered a joint venture for the Dorothy 3 site involving 52.8 MW of capacity.",
+     "by": "host",
+     "tag": "notable",
+     "t": 2550
+    }
+   ],
+   "sponsored": []
+  },
+  {
+   "id": "ZnSyRAIuKTE",
+   "src": "mcnallie-money",
+   "d": "2026-12-11",
+   "title": "Soluna Holdings CEO Q&A | ChronoScale Signs Dorothy 3 | Huge $1B Deal | SLNH",
+   "headline": "Soluna Holdings CEO Q&A — ChronoScale Signs Dorothy 3",
+   "url": "https://www.youtube.com/watch?v=ZnSyRAIuKTE",
+   "kind": "interview",
+   "minutes": 39,
+   "tickers": [
+    "SLNH",
+    "APLD",
+    "CORZ",
+    "WULF",
+    "BTDR",
+    "GLXY",
+    "HUT",
+    "IREN",
+    "BTBT",
+    "HIVE",
+    "CRWV",
+    "NBIS",
+    "RIOT",
+    "MARA",
+    "CLSK"
+   ],
+   "main": [
+    "SLNH",
+    "APLD"
+   ],
+   "summary": null,
+   "brief": null,
+   "facts": [],
+   "view": null,
+   "verify": [],
+   "signal": [
+    {
+     "tk": "SLNH",
+     "claim": "Soluna Holdings closed a joint venture with Applied Digital to build the first building on its Dorothy 3 campus.",
+     "by": "executive",
+     "tag": "notable",
+     "t": null
+    },
+    {
+     "tk": "SLNH",
+     "claim": "The Dorothy 3 building is expected to be energized in 2027.",
+     "by": "executive",
+     "tag": "call",
+     "t": null
+    }
+   ],
+   "sponsored": []
+  },
   {
    "id": "Ahg4uVy0ssA",
    "src": "mcnallie-money",
@@ -6302,169 +6409,6 @@
      "t": 166
     }
    ],
-   "sponsored": []
-  },
-  {
-   "id": "u4GFCTkxbGM",
-   "src": "mcnallie-money",
-   "d": "2026-08-13",
-   "title": "Keel Infrastructure Q2 Earnings Q&A | Ben Gagnon CEO Interview | Top AI Stocks to Watch | KEEL",
-   "headline": "Keel Infrastructure Q2 Earnings Q&A",
-   "url": "https://www.youtube.com/watch?v=u4GFCTkxbGM",
-   "kind": "interview",
-   "minutes": 56,
-   "tickers": [
-    "KEEL",
-    "BTDR",
-    "RIOT",
-    "CLSK",
-    "CORZ",
-    "WULF",
-    "HIVE"
-   ],
-   "main": [
-    "KEEL"
-   ],
-   "summary": "1. The video is an interview with Ben Gagnon (CEO of Keel Infrastructure) discussing Q2 earnings, the company's transition from Bitcoin mining to AI infrastructure, and progress on its three initial sites.\n\n2. Key facts by company:\n   - KEEL: \n     - Has 3 sites under development for AI/HPC hosting in Pennsylvania.\n     - Moses Lake site is likely first to be permitted, fully constructed and online; construction underway with Vertiv partnership.\n     - Sharon site has a few environmental permits remaining (stormwater runoff/sewage access); non-controversial and expected soon.\n     - Panther Creek site also needs similar permits plus one additional permit; delayed due to backlogged DEP office on eastern side of PA.\n     - Commercial process involves extensive construction/engineering diligence with tenants before negotiating economic terms.\n     - LOIs are common but not publicly disclosed until contracts signed.\n     - Tenants want 2027 power delivery and are time-sensitive; Keel has late-mover advantage for uncontracted 2027 capacity.\n     - Financing strategy focuses on holistic metrics like levered yield, return on equity rather than single numbers.\n     - Future expansion includes Scrubgrass site (potential >1GW) with load studies underway; confident due to PPL-Blackstone JV and natural gas pipeline.\n     - Plans multi-gigawatt portfolio in East Coast/Northeast/Midwest for inference loads.\n\n3. Host's view:\n   - The host is bullish on Keel, calling it \"right place at the right time\" with a strong portfolio.\n   - They highlight rising contract rates (2.35-2.4M $/MW) as validation of Keel's strategy to wait for better terms.\n   - Confident in Keel's ability to deliver once contracts are signed, given the team and capital.\n\n4. Worth checking:\n   - Verify permitting status at Sharon/Panther Creek sites via PA DEP filings.\n   - Confirm details of Vertiv partnership scope (Moses Lake only).\n   - Check progress on load studies for Scrubgrass expansion capacity.\n   - Validate commercial process claims about tenant time sensitivity and parallel negotiations.",
-   "brief": "The video is an interview with Ben Gagnon (CEO of Keel Infrastructure) discussing Q2 earnings, the company's transition from Bitcoin mining to AI infrastructure, and progress on its three initial sites.",
-   "facts": [
-    "KEEL:",
-    "Has 3 sites under development for AI/HPC hosting in Pennsylvania.",
-    "Moses Lake site is likely first to be permitted, fully constructed and online; construction underway with Vertiv partnership.",
-    "Sharon site has a few environmental permits remaining (stormwater runoff/sewage access); non-controversial and expected soon.",
-    "Panther Creek site also needs similar permits plus one additional permit; delayed due to backlogged DEP office on eastern side of PA.",
-    "Commercial process involves extensive construction/engineering diligence with tenants before negotiating economic terms.",
-    "LOIs are common but not publicly disclosed until contracts signed.",
-    "Tenants want 2027 power delivery and are time-sensitive; Keel has late-mover advantage for uncontracted 2027 capacity.",
-    "Financing strategy focuses on holistic metrics like levered yield, return on equity rather than single numbers.",
-    "Future expansion includes Scrubgrass site (potential >1GW) with load studies underway; confident due to PPL-Blackstone JV and natural gas pipeline.",
-    "Plans multi-gigawatt portfolio in East Coast/Northeast/Midwest for inference loads."
-   ],
-   "view": "The host is bullish on Keel, calling it \"right place at the right time\" with a strong portfolio. They highlight rising contract rates (2.35-2.4M $/MW) as validation of Keel's strategy to wait for better terms. Confident in Keel's ability to deliver once contracts are signed, given the team and capital.",
-   "verify": [
-    "Verify permitting status at Sharon/Panther Creek sites via PA DEP filings.",
-    "Confirm details of Vertiv partnership scope (Moses Lake only).",
-    "Check progress on load studies for Scrubgrass expansion capacity.",
-    "Validate commercial process claims about tenant time sensitivity and parallel negotiations."
-   ],
-   "signal": [
-    {
-     "tk": "CORZ",
-     "claim": "Core Scientific demonstrated that A100 GPUs can have a commercial useful lifespan of nine years.",
-     "by": "executive",
-     "tag": "big",
-     "t": null
-    },
-    {
-     "tk": "KEEL",
-     "claim": "KEEL Infrastructure is targeting power delivery timelines for the year 2027.",
-     "by": "executive",
-     "tag": "notable",
-     "t": null
-    }
-   ],
-   "sponsored": []
-  },
-  {
-   "id": "nPq5CB54CU8",
-   "src": "mcnallie-money",
-   "d": "2026-08-13",
-   "title": "Bit Digital & WhiteFiber Q2 Earnings Q&A | Sam Tabar CEO Interview | Top ETH Stocks | BTBT & WYFI",
-   "headline": "Bit Digital & WhiteFiber Q2 Earnings Q&A",
-   "url": "https://www.youtube.com/watch?v=nPq5CB54CU8",
-   "kind": "interview",
-   "minutes": 32,
-   "tickers": [
-    "BTBT",
-    "WYFI",
-    "CORZ",
-    "WULF",
-    "IREN",
-    "HUT",
-    "BTDR",
-    "GLXY",
-    "CLSK",
-    "RIOT",
-    "MARA",
-    "CRWV",
-    "NBIS"
-   ],
-   "main": [
-    "BTBT",
-    "WYFI"
-   ],
-   "summary": "1. The video features an interview with Sam Tabar (CEO of White Fiber and Bit Digital) discussing Q2 2026 earnings results and growth strategies for both companies.\n\n2. Key facts:\n   - WYFI: Revenue increased 54% YoY to $28.8M; adjusted EBITDA up 69% to $5.5M. NC1 facility (40MW) commenced initial billing, expected full run-rate later in Q3. Secured exclusivity for ~$540M aggregate contract value cloud services agreements. Proposed secured financing at NC1 could return hundreds of millions to balance sheet.\n   - BTBT: Holds 70% stake in WYFI; shares trade at ~43% discount to NAV. Board evaluating buyback program and writing covered calls on WYFI position. Committed not to sell WYFI shares in 2026 but may consider it in 2027.\n\n3. Host's view:\n   - The host is very bullish, calling the companies' progress \"music to our ears\" and highlighting White Fiber as a top ETH stock. They express confidence that White Fiber will convert its pipeline into revenue and Bit Digital will close its NAV gap, predicting a \"violent re-rate\" when it happens.\n\n4. Worth checking:\n   - Verify WYFI's proposed secured financing for NC1 and the $540M aggregate contract value cloud services agreements in SEC filings.\n   - Confirm BTBT's 70% ownership of WYFI and any board discussions around buybacks or selling WYFI shares.\n   - Check if White Fiber's Montreal facilities (Montreal 3 with Cerebris, Montreal 2 being developed) are accurately described.",
-   "brief": "The video features an interview with Sam Tabar (CEO of White Fiber and Bit Digital) discussing Q2 2026 earnings results and growth strategies for both companies.",
-   "facts": [
-    "WYFI: Revenue increased 54% YoY to $28.8M; adjusted EBITDA up 69% to $5.5M. NC1 facility (40MW) commenced initial billing, expected full run-rate later in Q3. Secured exclusivity for ~$540M aggregate contract value cloud services agreements. Proposed secured financing at NC1 could return hundreds of millions to balance sheet.",
-    "BTBT: Holds 70% stake in WYFI; shares trade at ~43% discount to NAV. Board evaluating buyback program and writing covered calls on WYFI position. Committed not to sell WYFI shares in 2026 but may consider it in 2027."
-   ],
-   "view": "The host is very bullish, calling the companies' progress \"music to our ears\" and highlighting White Fiber as a top ETH stock. They express confidence that White Fiber will convert its pipeline into revenue and Bit Digital will close its NAV gap, predicting a \"violent re-rate\" when it happens.",
-   "verify": [
-    "Verify WYFI's proposed secured financing for NC1 and the $540M aggregate contract value cloud services agreements in SEC filings.",
-    "Confirm BTBT's 70% ownership of WYFI and any board discussions around buybacks or selling WYFI shares.",
-    "Check if White Fiber's Montreal facilities (Montreal 3 with Cerebris, Montreal 2 being developed) are accurately described."
-   ],
-   "signal": [
-    {
-     "tk": "WYFI",
-     "claim": "White Fiber entered into exclusivity with a consortium of lenders for proposed secured financing for NC1.",
-     "by": "executive",
-     "tag": "notable",
-     "t": null
-    },
-    {
-     "tk": "WYFI",
-     "claim": "White Fiber has identified as the exclusive GPU operating partner for 100 MW of co-location space in 2027 through a partnership with Cranbu.",
-     "by": "executive",
-     "tag": "notable",
-     "t": null
-    },
-    {
-     "tk": "BTBT",
-     "claim": "Bit Digital trades at a significant discount to its intrinsic value, sometimes exceeding 40%.",
-     "by": "executive",
-     "tag": "notable",
-     "t": null
-    },
-    {
-     "tk": "BTBT",
-     "claim": "The Bit Digital board is currently evaluating a buyback program.",
-     "by": "executive",
-     "tag": "notable",
-     "t": null
-    }
-   ],
-   "sponsored": []
-  },
-  {
-   "id": "hvfaaeElgfM",
-   "src": "mcnallie-money",
-   "d": "2026-08-13",
-   "title": "Latest AI Stock To Watch 2026 | MBody AI | Check Cap | Top Robotics Stock News Now | MBAI Stock",
-   "headline": "Latest AI Stock To Watch 2026",
-   "url": "https://www.youtube.com/watch?v=hvfaaeElgfM",
-   "kind": "news",
-   "minutes": 10,
-   "tickers": [],
-   "main": [],
-   "summary": "1. The video discusses Embody AI's merger with CheckCap Limited (MBAI), its hardware-agnostic robotic fleet orchestration platform for industries like hospitality and healthcare, recent partnerships expanding its reach to 286k locations, and upcoming catalysts including the merger closing in Q3 2026.\n\n2. MBAI:\n   - Merging with CheckCap Limited; existing CheckCap shareholders will own ~10% of combined entity\n   - Merger approved by shareholders in Nov 2025; expected to close within eight weeks (as of Aug 2026)\n   - Trading on NASDAQ under ticker MBAI after merger\n   - Hardware-agnostic software platform manages robotic fleets across hospitality, food service, healthcare, commercial real estate\n   - Partnership with Buyer's Edge gives access to ~286k operator/manufacturer/distributor locations starting July 2026\n   - Secured exclusive U.S. distribution rights for outdoor cleaning robots in gaming/hospitality across six states\n\n3. Host's view:\n   - Highlights the \"massive potential\" of the embodied AI market, noting it could be worth $40 trillion by 2050\n   - Points out MBAI is up over 95% in the past year, reflecting excitement in the AI sector\n   - Sounds optimistic about the company's progress and recent press releases\n\n4. Worth checking:\n   - Verify merger closing timeline (Q3 2026) and shareholder approval details against SEC filings\n   - Confirm specifics of Buyer's Edge partnership (286k locations, July 2026 start date)\n   - Check if outdoor cleaning robot distribution rights are exclusive as stated",
-   "brief": "Embody AI's merger with CheckCap Limited (MBAI), its hardware-agnostic robotic fleet orchestration platform for industries like hospitality and healthcare, recent partnerships expanding its reach to 286k locations, and upcoming catalysts including the merger closing in Q3 2026.",
-   "facts": [
-    "Merging with CheckCap Limited; existing CheckCap shareholders will own ~10% of combined entity",
-    "Merger approved by shareholders in Nov 2025; expected to close within eight weeks (as of Aug 2026)",
-    "Trading on NASDAQ under ticker MBAI after merger",
-    "Hardware-agnostic software platform manages robotic fleets across hospitality, food service, healthcare, commercial real estate",
-    "Partnership with Buyer's Edge gives access to ~286k operator/manufacturer/distributor locations starting July 2026",
-    "Secured exclusive U.S. distribution rights for outdoor cleaning robots in gaming/hospitality across six states"
-   ],
-   "view": "Highlights the \"massive potential\" of the embodied AI market, noting it could be worth $40 trillion by 2050 Points out MBAI is up over 95% in the past year, reflecting excitement in the AI sector Sounds optimistic about the company's progress and recent press releases",
-   "verify": [
-    "Verify merger closing timeline (Q3 2026) and shareholder approval details against SEC filings",
-    "Confirm specifics of Buyer's Edge partnership (286k locations, July 2026 start date)",
-    "Check if outdoor cleaning robot distribution rights are exclusive as stated"
-   ],
-   "signal": [],
    "sponsored": []
   }
  ]

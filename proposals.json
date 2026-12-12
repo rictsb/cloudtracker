@@ -1727,6 +1727,37 @@
    "applied": null,
    "sourceId": "mcnallie-money",
    "sourceName": "McNallie Money (YouTube)"
+  },
+  {
+   "fp": "8517444c969041d3",
+   "tk": "SLNH",
+   "kind": "log",
+   "site": null,
+   "title": "log: The Dorothy 3 building is expected to be energized in 2027.",
+   "current": null,
+   "proposed": {
+    "d": "2026-12-11",
+    "t": "note",
+    "s": "[secondary] McNallie Money (YouTube) — Soluna Holdings CEO Q&A | ChronoScale Signs Dorothy 3 | Huge $1B Deal | SLNH, 2026-12-11",
+    "x": "The Dorothy 3 building is expected to be energized in 2027. (executive)"
+   },
+   "evidence": [
+    {
+     "d": "2026-12-11",
+     "quote": null,
+     "claim": "The Dorothy 3 building is expected to be energized in 2027.",
+     "by": "executive",
+     "url": "https://www.youtube.com/watch?v=ZnSyRAIuKTE",
+     "title": "Soluna Holdings CEO Q&A | ChronoScale Signs Dorothy 3 | Huge $1B Deal | SLNH"
+    }
+   ],
+   "id": "p-2026-12-12-SLNH-001",
+   "created": "2026-12-12",
+   "status": "pending",
+   "decided": null,
+   "applied": null,
+   "sourceId": "mcnallie-money",
+   "sourceName": "McNallie Money (YouTube)"
   }
  ],
  "seen": [
@@ -1734,7 +1765,7 @@
   "b63cb9eceac96641",
   "ca72db58e18ba29b"
  ],
- "asOf": "2026-12-11",
+ "asOf": "2026-12-12",
  "assumptionReviews": {
   "SHAZ:economics:signed-rate-region": {
    "fingerprint": "f5291f2cb83f3cb9a0bbfe462d4b8075d6f22572b4004b5ae160019314261fab",
