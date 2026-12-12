@@ -40,11 +40,22 @@
     "WULF",
     "APLD"
    ],
-   "summary": null,
-   "brief": null,
-   "facts": [],
-   "view": null,
-   "verify": [],
+   "summary": "1. The video provides an AI valuation analysis covering recent stock news, deals, capacity updates, financing challenges, and price targets for companies in the AI infrastructure and Bitcoin mining sectors.\n\n2. Key facts by company:\n- **BTDR (Bitdeer)**: Producing Seal Miner A4 ASICs with efficiency below 10 joules per tera hash; offering co-mining agreements where Bitdeer provides hardware and splits profits.\n- **CORZ (Core Scientific)**: Contracted capacity of 1.1 GW across two customers, expected to generate $1.8 billion in annual revenue and $1.6 billion in NOI; 530 MW with first customer billing now, remaining 60 MW online by early 2027; second customer's 530 MW under construction for delivery by end-2028.\n- **KEEL (Keele)**: Developing Moses Lake site (18 MW total power) ahead of deal signing; expects this to be the first of three deals signed.\n- **SLNH (Soluna Holdings)**: Signed a 10-year, $1.053 billion joint venture with Applied Digital for 52.8 MW at Dorothy 3 site in Texas; Saluna owns 49%, Applied Digital 51%; expected online by end-2027.\n- **WULF (TeraWulf)**: Kentucky regulators paused approval of Muskie campus expansion from 500 MW to 1 GW; hearing set for April 27, 2026; current 500 MW agreement remains, targeting first phase power delivery in second half of 2028.\n\n3. Host's view:\n- The host is optimistic about the long-term potential of these companies despite recent share price declines, noting that tangible assets often exceed market caps.\n- They highlight Wall Street price targets (e.g., HUT at $165) as evidence of a disconnect between current valuations and future potential.\n- The host expresses confidence in companies like Core Scientific executing on contracts but acknowledges the challenging capital-raising environment.\n\n4. Worth checking:\n- Verify ERCOT batch zero preliminary data: 344 sites qualified, 18 disqualified (12 advancing bucket, 6 study load).\n- Confirm Bitdeer's ASIC production and efficiency claims.\n- Check Core Scientific's contract details with AMD for potential additional 1.9 GW expansion.\n- Validate TeraWulf's regulatory process in Kentucky and timeline adjustments.",
+   "brief": "The video provides an AI valuation analysis covering recent stock news, deals, capacity updates, financing challenges, and price targets for companies in the AI infrastructure and Bitcoin mining sectors.",
+   "facts": [
+    "**BTDR (Bitdeer)**: Producing Seal Miner A4 ASICs with efficiency below 10 joules per tera hash; offering co-mining agreements where Bitdeer provides hardware and splits profits.",
+    "**CORZ (Core Scientific)**: Contracted capacity of 1.1 GW across two customers, expected to generate $1.8 billion in annual revenue and $1.6 billion in NOI; 530 MW with first customer billing now, remaining 60 MW online by early 2027; second customer's 530 MW under construction for delivery by end-2028.",
+    "**KEEL (Keele)**: Developing Moses Lake site (18 MW total power) ahead of deal signing; expects this to be the first of three deals signed.",
+    "**SLNH (Soluna Holdings)**: Signed a 10-year, $1.053 billion joint venture with Applied Digital for 52.8 MW at Dorothy 3 site in Texas; Saluna owns 49%, Applied Digital 51%; expected online by end-2027.",
+    "**WULF (TeraWulf)**: Kentucky regulators paused approval of Muskie campus expansion from 500 MW to 1 GW; hearing set for April 27, 2026; current 500 MW agreement remains, targeting first phase power delivery in second half of 2028."
+   ],
+   "view": "The host is optimistic about the long-term potential of these companies despite recent share price declines, noting that tangible assets often exceed market caps. They highlight Wall Street price targets (e.g., HUT at $165) as evidence of a disconnect between current valuations and future potential. The host expresses confidence in companies like Core Scientific executing on contracts but acknowledges the challenging capital-raising environment.",
+   "verify": [
+    "Verify ERCOT batch zero preliminary data: 344 sites qualified, 18 disqualified (12 advancing bucket, 6 study load).",
+    "Confirm Bitdeer's ASIC production and efficiency claims.",
+    "Check Core Scientific's contract details with AMD for potential additional 1.9 GW expansion.",
+    "Validate TeraWulf's regulatory process in Kentucky and timeline adjustments."
+   ],
    "signal": [
     {
      "tk": "CORZ",
@@ -93,11 +104,18 @@
     "SLNH",
     "APLD"
    ],
-   "summary": null,
-   "brief": null,
-   "facts": [],
-   "view": null,
-   "verify": [],
+   "summary": "1. The video is an interview with Soluna Holdings CEO John Belazare discussing their joint venture deal with Applied Digital and ChronoScale to build a 75 MW data center at the Dorothy 3 campus.\n\n2. Key facts by company:\n   - SLNH: Announced a JV with Applied Digital to build a 75 MW gross power (52 MW critical IT) data center at Dorothy 3; the building will be leased by Chronoscale for ~$1B over 10 years; Soluna owns 49% of the JV, Applied Digital owns 51%; Soluna contributed $18M equity credit for land and will contribute cash pro rata; power from Briscoe Wind Farm will service the data center.\n   - APLD: Partnered with SLNH on the Dorothy 3 data center project.\n\n3. Host's view:\n   - The host (Anthony) is very positive about the deal, calling it a \"watershed moment\" for Soluna and noting that at ~$51.5M/year for 50 MW, the economics look good; he expects more deals to follow given the remaining capacity at Dorothy 3.\n\n4. Worth checking:\n   - Verify the $1B total contract value over 10 years (implying ~$100M/year) against filings.\n   - Confirm that Soluna's 49% equity interest is a straight split with no preferential terms.\n   - Check if there are any expansion options or rights of first offer for Applied Digital at Dorothy 3.",
+   "brief": "The video is an interview with Soluna Holdings CEO John Belazare discussing their joint venture deal with Applied Digital and ChronoScale to build a 75 MW data center at the Dorothy 3 campus.",
+   "facts": [
+    "SLNH: Announced a JV with Applied Digital to build a 75 MW gross power (52 MW critical IT) data center at Dorothy 3; the building will be leased by Chronoscale for ~$1B over 10 years; Soluna owns 49% of the JV, Applied Digital owns 51%; Soluna contributed $18M equity credit for land and will contribute cash pro rata; power from Briscoe Wind Farm will service the data center.",
+    "APLD: Partnered with SLNH on the Dorothy 3 data center project."
+   ],
+   "view": "The host (Anthony) is very positive about the deal, calling it a \"watershed moment\" for Soluna and noting that at ~$51.5M/year for 50 MW, the economics look good; he expects more deals to follow given the remaining capacity at Dorothy 3.",
+   "verify": [
+    "Verify the $1B total contract value over 10 years (implying ~$100M/year) against filings.",
+    "Confirm that Soluna's 49% equity interest is a straight split with no preferential terms.",
+    "Check if there are any expansion options or rights of first offer for Applied Digital at Dorothy 3."
+   ],
    "signal": [
     {
      "tk": "SLNH",
