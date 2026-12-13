@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-12",
+ "asOf": "2026-12-13",
  "windowDays": 120,
  "sources": [
   {
@@ -9,6 +9,43 @@
   }
  ],
  "items": [
+  {
+   "id": "t63J4ER6wi4",
+   "src": "mcnallie-money",
+   "d": "2026-12-12",
+   "title": "DarkHorse Technologies CTO Intro | Company Updates | Top AI Stocks to Watch in 2026 | DRK",
+   "headline": "DarkHorse Technologies CTO Intro",
+   "url": "https://www.youtube.com/watch?v=t63J4ER6wi4",
+   "kind": "interview",
+   "minutes": 45,
+   "tickers": [
+    "CORZ",
+    "CRWV",
+    "RIOT",
+    "BTDR",
+    "CLSK",
+    "WULF",
+    "SLNH",
+    "HIVE",
+    "MARA"
+   ],
+   "main": [],
+   "summary": null,
+   "brief": null,
+   "facts": [],
+   "view": null,
+   "verify": [],
+   "signal": [
+    {
+     "tk": "RIOT",
+     "claim": "Riot Platforms announced a significant deal with Anthropic involving modular design usage.",
+     "by": "host",
+     "tag": "notable",
+     "t": null
+    }
+   ],
+   "sponsored": []
+  },
   {
    "id": "V4U6wnHRpAI",
    "src": "mcnallie-money",
@@ -6313,118 +6350,6 @@
      "by": "thirdparty",
      "tag": "notable",
      "t": null
-    }
-   ],
-   "sponsored": []
-  },
-  {
-   "id": "wPCiAVPeT4Q",
-   "src": "mcnallie-money",
-   "d": "2026-08-14",
-   "title": "Top IREN Stock News | Latest Price Targets | CORZ Site Update | AI Stocks to Watch | WULF & SLNH",
-   "headline": "Top IREN Stock News — Latest Price Targets",
-   "url": "https://www.youtube.com/watch?v=wPCiAVPeT4Q",
-   "kind": "news",
-   "minutes": 44,
-   "tickers": [
-    "IREN",
-    "SLNH",
-    "CORZ",
-    "WULF",
-    "BTBT",
-    "HUT",
-    "APLD",
-    "MARA",
-    "RIOT",
-    "CLSK"
-   ],
-   "main": [
-    "IREN",
-    "SLNH",
-    "CORZ",
-    "WULF",
-    "BTBT"
-   ],
-   "summary": "1. The video discusses recent developments in AI infrastructure stocks, including earnings updates, deal signings, price target revisions from Wall Street analysts, and interviews with company executives.\n\n2. Key facts by company:\n   - IREN: Announced delivery of Horizon 1 to Microsoft (50 MW) on August 13; targeting 480 MW AI cloud capacity in 2026 and 1.2 GW in 2027.\n   - CORZ: Completed Polaris DS acquisition for $444 million, adding 440 MW current grid-connected power at ~$1M/MW; now has 10 facilities across seven states.\n   - WULF: Morgan Stanley price target of $62.50 (current share price < $18); CFO Patrick Fleury paid cash for RSUs instead of selling shares.\n   - RIOT: Morgan Stanley price target of $43 based on current deals, including Corsicana site; 191 MW deal with Anthropic at Rockdale.\n\n3. Host's view:\n   The host is bullish on the AI infrastructure sector overall, noting that most companies have signed significant contracts and are poised for revenue growth. They highlight specific catalysts like IREN's Microsoft delivery, CORZ's acquisition spree, and Wall Street price targets implying substantial upside (e.g., HUT at $273 from Morgan Stanley). The host sounds confident in the long-term value of these stocks despite short-term volatility.\n\n4. Worth checking:\n   - Verify IREN's claim that Horizon 1 is the first of four deployments under a five-year, $9.7B Microsoft contract.\n   - Confirm CORZ's purchase price of $444M for Polaris DS and whether it includes all 440 MW mentioned.\n   - Check if Morgan Stanley's price targets ($273 for HUT, $62.50 for WULF, $43 for RIOT) are based on published research reports or informal commentary.",
-   "brief": "Recent developments in AI infrastructure stocks, including earnings updates, deal signings, price target revisions from Wall Street analysts, and interviews with company executives.",
-   "facts": [
-    "IREN: Announced delivery of Horizon 1 to Microsoft (50 MW) on August 13; targeting 480 MW AI cloud capacity in 2026 and 1.2 GW in 2027.",
-    "CORZ: Completed Polaris DS acquisition for $444 million, adding 440 MW current grid-connected power at ~$1M/MW; now has 10 facilities across seven states.",
-    "WULF: Morgan Stanley price target of $62.50 (current share price < $18); CFO Patrick Fleury paid cash for RSUs instead of selling shares.",
-    "RIOT: Morgan Stanley price target of $43 based on current deals, including Corsicana site; 191 MW deal with Anthropic at Rockdale."
-   ],
-   "view": "The host is bullish on the AI infrastructure sector overall, noting that most companies have signed significant contracts and are poised for revenue growth. They highlight specific catalysts like IREN's Microsoft delivery, CORZ's acquisition spree, and Wall Street price targets implying substantial upside (e.g., HUT at $273 from Morgan Stanley). The host sounds confident in the long-term value of these stocks despite short-term volatility.",
-   "verify": [
-    "Verify IREN's claim that Horizon 1 is the first of four deployments under a five-year, $9.7B Microsoft contract.",
-    "Confirm CORZ's purchase price of $444M for Polaris DS and whether it includes all 440 MW mentioned.",
-    "Check if Morgan Stanley's price targets ($273 for HUT, $62.50 for WULF, $43 for RIOT) are based on published research reports or informal commentary."
-   ],
-   "signal": [
-    {
-     "tk": "HUT",
-     "claim": "Morgan Stanley has a price target of 273 USD for HUT.",
-     "by": "thirdparty",
-     "tag": "big",
-     "t": null
-    },
-    {
-     "tk": "IREN",
-     "claim": "IREN delivered the Horizon 1 site to Microsoft on August 13, achieving NVIDIA exemplar cloud status for GB300 NVL 72 deployment.",
-     "by": "executive",
-     "tag": "notable",
-     "t": null
-    }
-   ],
-   "sponsored": []
-  },
-  {
-   "id": "GIoRPpKrbHk",
-   "src": "mcnallie-money",
-   "d": "2026-08-14",
-   "title": "Soluna Q2 Earnings Q&A | John Belizaire CEO Interview | Pipeline & LOI Updates | SLNH Stock",
-   "headline": "Soluna Q2 Earnings Q&A — John Belizaire CEO Interview",
-   "url": "https://www.youtube.com/watch?v=GIoRPpKrbHk",
-   "kind": "interview",
-   "minutes": 34,
-   "tickers": [
-    "SLNH",
-    "CORZ",
-    "WULF",
-    "BTDR",
-    "IREN",
-    "HUT",
-    "CLSK",
-    "RIOT",
-    "MARA"
-   ],
-   "main": [
-    "SLNH"
-   ],
-   "summary": "1. The video is an interview with Soluna Holdings CEO John Belizaire discussing Q2 2026 earnings results and operational updates.\n\n2. Key facts by company:\n   - SLNH: Revenue grew 145% year-over-year in Q2; approaching over 200 MW of capacity this coming summer\n   - SLNH: Acquired BRISCO wind farm in Q2, completed maintenance on the asset\n   - SLNH: Completed almost all of CAUTI 1 (14 MW left to complete)\n   - SLNH: Pipeline expanded from 4.3 GW to 6.3 GW\n   - SLNH: Signed LOI with tenant for CAUTI 2 project, negotiating commercially and starting long lead/scheduling\n   - SLNH: Started master planning, design, land acquisition activities, environmental studies for D3 project\n   - SLNH: Hired Ryan Carver to head construction/operations for AI projects\n\n3. Host's view:\n   - The host (Anthony Power) seems positive on Soluna's progress and pipeline growth but concerned about capital needs to deliver projects.\n   - He questions if selling power assets could help raise capital faster than going to banks/investors, given the large numbers involved.\n   - Sounds confident that once initial AI projects are leased up, they will start paying for themselves over time.\n\n4. Worth checking:\n   - Verify Soluna's actual Q2 revenue growth and MW capacity figures against SEC filings\n   - Confirm details of BRISCO wind farm acquisition and CAUTI 1 completion status\n   - Check if the pipeline expansion from 4.3 GW to 6.3 GW is accurately reported\n   - Look into specifics of the LOI for CAUTI 2 project and hiring of Ryan Carver",
-   "brief": "The video is an interview with Soluna Holdings CEO John Belizaire discussing Q2 2026 earnings results and operational updates.",
-   "facts": [
-    "SLNH: Revenue grew 145% year-over-year in Q2; approaching over 200 MW of capacity this coming summer",
-    "SLNH: Acquired BRISCO wind farm in Q2, completed maintenance on the asset",
-    "SLNH: Completed almost all of CAUTI 1 (14 MW left to complete)",
-    "SLNH: Pipeline expanded from 4.3 GW to 6.3 GW",
-    "SLNH: Signed LOI with tenant for CAUTI 2 project, negotiating commercially and starting long lead/scheduling",
-    "SLNH: Started master planning, design, land acquisition activities, environmental studies for D3 project",
-    "SLNH: Hired Ryan Carver to head construction/operations for AI projects"
-   ],
-   "view": "The host (Anthony Power) seems positive on Soluna's progress and pipeline growth but concerned about capital needs to deliver projects. He questions if selling power assets could help raise capital faster than going to banks/investors, given the large numbers involved. Sounds confident that once initial AI projects are leased up, they will start paying for themselves over time.",
-   "verify": [
-    "Verify Soluna's actual Q2 revenue growth and MW capacity figures against SEC filings",
-    "Confirm details of BRISCO wind farm acquisition and CAUTI 1 completion status",
-    "Check if the pipeline expansion from 4.3 GW to 6.3 GW is accurately reported",
-    "Look into specifics of the LOI for CAUTI 2 project and hiring of Ryan Carver"
-   ],
-   "signal": [
-    {
-     "tk": "SLNH",
-     "claim": "Soluna Holdings is transitioning its pipeline from Bitcoin mining to AI/HPC projects.",
-     "by": "executive",
-     "tag": "notable",
-     "t": 166
     }
    ],
    "sponsored": []
