@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-17",
+ "asOf": "2026-12-18",
  "windowDays": 120,
  "sources": [
   {
@@ -9,6 +9,50 @@
   }
  ],
  "items": [
+  {
+   "id": "7zaUjgpspCk",
+   "src": "mcnallie-money",
+   "d": "2026-12-17",
+   "title": "ERCOT Results | TeraWulf Financing Secured | Latest WULF, GLXY, DRK, HUT, IREN & APLD Stock News",
+   "headline": "ERCOT Results — TeraWulf Financing Secured",
+   "url": "https://www.youtube.com/watch?v=7zaUjgpspCk",
+   "kind": "news",
+   "minutes": 34,
+   "tickers": [
+    "WULF",
+    "GLXY",
+    "IREN",
+    "APLD",
+    "CORZ",
+    "HUT",
+    "BTDR",
+    "RIOT",
+    "CLSK"
+   ],
+   "main": [
+    "WULF",
+    "GLXY",
+    "IREN",
+    "APLD",
+    "CORZ",
+    "HUT"
+   ],
+   "summary": null,
+   "brief": null,
+   "facts": [],
+   "view": null,
+   "verify": [],
+   "signal": [
+    {
+     "tk": "IREN",
+     "claim": "IREN brought its first managed services capacity online at the McKenzie site.",
+     "by": "executive",
+     "tag": "notable",
+     "t": null
+    }
+   ],
+   "sponsored": []
+  },
   {
    "id": "QNrpJ3JVhfA",
    "src": "mcnallie-money",
@@ -6265,149 +6309,6 @@
      "by": "executive",
      "tag": "big",
      "t": 2620
-    }
-   ],
-   "sponsored": []
-  },
-  {
-   "id": "XugfNynKtrk",
-   "src": "mcnallie-money",
-   "d": "2026-08-19",
-   "title": "Latest Pennsylvania Data Center News | Top KEEL, BTDR & WYFI Stock News | Best AI Stocks to Buy Now",
-   "headline": "Latest Pennsylvania Data Center News",
-   "url": "https://www.youtube.com/watch?v=XugfNynKtrk",
-   "kind": "news",
-   "minutes": 37,
-   "tickers": [
-    "BTDR",
-    "KEEL",
-    "NBIS",
-    "IREN",
-    "HUT",
-    "WULF",
-    "CIFR",
-    "APLD",
-    "SLNH",
-    "BTBT",
-    "HIVE",
-    "CRWV",
-    "MARA",
-    "CLSK",
-    "CORZ"
-   ],
-   "main": [
-    "BTDR",
-    "KEEL",
-    "NBIS"
-   ],
-   "summary": "1. The video discusses recent developments in AI infrastructure stocks: Bitdeer's expansion into Malaysia, Nebius' convertible note offering, White Fiber's convertible note and contract wins, Governor Shapiro's executive order impacting data centers in Pennsylvania (affecting Kiel and Nebius), and Hive's revenue comparisons with peers.\n\n2. Key facts by company:\n- BTDR: Targeting 350 MW of AI cloud data center capacity in Malaysia by Q1 2028; first site is the 9.5 MW A102 facility under a five-year contract with expected revenue of $400 million (customer prepayments to cover >50% of expenditure); total active pipeline of signed contracts worth $2 billion.\n- NBIS: Announced £4.5 billion convertible note offering (£2.75B due 2030, £1.75B due 2034), proceeds for data centre construction, AI cloud development, footprint expansion and GPU procurement; concurrently negotiating exchange of existing 2029/2031 convertible notes for Class A shares.\n- WYFI: Announced $270M convertible note (5% coupon, due 2032) upsized from $250M with $40M green shoe option; conversion price $33.84 based on 18-Aug closing share price; proceeds earmarked for data center expansion including new site acquisitions/construction and GPU server purchases.\n- KEEL: Operating Panther Creek facility (350 MW, targeting 510 MW) not impacted by PA executive order but future expansions require COA gate; Sharon substation construction (110 MW total capacity) cleared local zoning in April 2026 with self-imposed conditions (noise <70 decibels, no water draw from adjacent river).\n- HIVE: Comparing last four quarters revenue ($331M) to peers (WULF, CIFR, HUT, KEEL); current market cap ~$800M vs. WULF $9B, CIFR $7.8B, HUT $11.4B, KEEL $2.4B; targeting $700M forward annualized HPC revenue.\n\n3. Host's view: The host is bullish on the AI infrastructure sector long-term (\"This isn't going away... This is the next biggest technology advancement since the internet\"). They highlight Bitdeer's international diversification as an advantage amid US permitting challenges, and see value in stocks despite recent pullbacks (25-30% from 22-Jun highs). The host sounds confident about Kiel navigating Pennsylvania regulations based on CEO Ben's podcast comments.\n\n4. Worth checking: Verify Nebius' £4.5B convertible note details against filings; confirm Bitdeer's $400M contract specifics and pipeline numbers; check White Fiber's customer count (stated as 24-25); verify Hive's GPU capacity/revenue projections ($4B ARR from 120k GPUs).",
-   "brief": "Recent developments in AI infrastructure stocks: Bitdeer's expansion into Malaysia, Nebius' convertible note offering, White Fiber's convertible note and contract wins, Governor Shapiro's executive order impacting data centers in Pennsylvania (affecting Kiel and Nebius), and Hive's revenue comparisons with peers.",
-   "facts": [
-    "BTDR: Targeting 350 MW of AI cloud data center capacity in Malaysia by Q1 2028; first site is the 9.5 MW A102 facility under a five-year contract with expected revenue of $400 million (customer prepayments to cover >50% of expenditure); total active pipeline of signed contracts worth $2 billion.",
-    "NBIS: Announced £4.5 billion convertible note offering (£2.75B due 2030, £1.75B due 2034), proceeds for data centre construction, AI cloud development, footprint expansion and GPU procurement; concurrently negotiating exchange of existing 2029/2031 convertible notes for Class A shares.",
-    "WYFI: Announced $270M convertible note (5% coupon, due 2032) upsized from $250M with $40M green shoe option; conversion price $33.84 based on 18-Aug closing share price; proceeds earmarked for data center expansion including new site acquisitions/construction and GPU server purchases.",
-    "KEEL: Operating Panther Creek facility (350 MW, targeting 510 MW) not impacted by PA executive order but future expansions require COA gate; Sharon substation construction (110 MW total capacity) cleared local zoning in April 2026 with self-imposed conditions (noise <70 decibels, no water draw from adjacent river).",
-    "HIVE: Comparing last four quarters revenue ($331M) to peers (WULF, CIFR, HUT, KEEL); current market cap ~$800M vs. WULF $9B, CIFR $7.8B, HUT $11.4B, KEEL $2.4B; targeting $700M forward annualized HPC revenue."
-   ],
-   "view": "The host is bullish on the AI infrastructure sector long-term (\"This isn't going away... This is the next biggest technology advancement since the internet\"). They highlight Bitdeer's international diversification as an advantage amid US permitting challenges, and see value in stocks despite recent pullbacks (25-30% from 22-Jun highs). The host sounds confident about Kiel navigating Pennsylvania regulations based on CEO Ben's podcast comments.",
-   "verify": [
-    "Verify Nebius' £4.5B convertible note details against filings; confirm Bitdeer's $400M contract specifics and pipeline numbers; check White Fiber's customer count (stated as 24-25); verify Hive's GPU capacity/revenue projections ($4B ARR from 120k GPUs)."
-   ],
-   "signal": [
-    {
-     "tk": "HIVE",
-     "claim": "Hive claims that 120,000 GPUs in their New Brunswick Gigafactory could generate over 4 USDbn annual recurring revenue.",
-     "by": "guest",
-     "tag": "scoop",
-     "t": 2193
-    },
-    {
-     "tk": "NBIS",
-     "claim": "Nebius announced a 4.5 GBP billion convertible note offering split into two notes due in 2030 and 2034.",
-     "by": "executive",
-     "tag": "notable",
-     "t": 828
-    }
-   ],
-   "sponsored": []
-  },
-  {
-   "id": "XhM9v-DmrKY",
-   "src": "mcnallie-money",
-   "d": "2026-08-19",
-   "title": "Hive Digital Technologies CEO & Chairman Q&A | Q1 Earnings & Huge Deal | Top AI Stock News | HIVE",
-   "headline": "Hive Digital Technologies CEO & Chairman Q&A",
-   "url": "https://www.youtube.com/watch?v=XhM9v-DmrKY",
-   "kind": "interview",
-   "minutes": 24,
-   "tickers": [
-    "HIVE",
-    "CIFR",
-    "WULF",
-    "HUT",
-    "BTDR",
-    "GLXY",
-    "CORZ",
-    "CRWV",
-    "NBIS",
-    "RIOT",
-    "CLSK"
-   ],
-   "main": [
-    "HIVE"
-   ],
-   "summary": "1. The video is an interview with Hive Digital Technologies' CEO Aiden Killick and Executive Chairman Frank Holmes discussing Q1 2027 earnings, a $350 million AI deal, and growth strategy.\n\n2. Key facts by company:\n- HIVE: \n  - Achieved ~$80M revenue in Q1 2027\n  - LTM revenue of $330M, highest among peers (CIFR, WULF, HUT, KEEL)\n  - Deployed 300MW capacity in Paraguay over six months\n  - Has ~6,000 active GPUs and ~10,000 contracted GPUs for cloud services\n  - Major shareholders include Citadel and Millennium\n  - Signed $350M deal with investment-grade enterprise customer\n  - Targeting $200M ARR by year-end 2027; currently at $180M\n  - Additional $500M ARR potential from HPC colo pipeline\n  - Potential for >$4B annual revenue if 120,000 GPUs deployed in Canada\n  - Positive operating cash flow in Q1 despite Bitcoin price drop and difficulty increase\n  - Paraguay operations have 100MW substation (160 MVA) under construction\n  - Base case valuation of $5B based on Sweden/Canada pipeline; near-term target $2B market cap\n\n3. Host's view: \n- The host is very bullish on HIVE, calling it a \"top AI stock\" and highlighting the massive growth potential from the recent deals.\n- He emphasizes the company's ability to monetize GPU capacity at much higher rates than Bitcoin mining ($14M/MW for GPUs vs ~$0.10/TH for BTC).\n- The host sounds highly confident in HIVE's prospects, especially given the progress on AI contracts and data center buildouts.\n\n4. Worth checking:\n- Verify the $350M deal terms and customer details in SEC filings\n- Confirm the 120,000 GPU capacity potential and associated revenue projections\n- Check status of Bowdoin lease signing for HPC colocation\n- Validate the Paraguay substation construction timeline and capacity metrics",
-   "brief": "The video is an interview with Hive Digital Technologies' CEO Aiden Killick and Executive Chairman Frank Holmes discussing Q1 2027 earnings, a $350 million AI deal, and growth strategy.",
-   "facts": [
-    "HIVE:",
-    "Achieved ~$80M revenue in Q1 2027",
-    "LTM revenue of $330M, highest among peers (CIFR, WULF, HUT, KEEL)",
-    "Deployed 300MW capacity in Paraguay over six months",
-    "Has ~6,000 active GPUs and ~10,000 contracted GPUs for cloud services",
-    "Major shareholders include Citadel and Millennium",
-    "Signed $350M deal with investment-grade enterprise customer",
-    "Targeting $200M ARR by year-end 2027; currently at $180M",
-    "Additional $500M ARR potential from HPC colo pipeline",
-    "Potential for >$4B annual revenue if 120,000 GPUs deployed in Canada",
-    "Positive operating cash flow in Q1 despite Bitcoin price drop and difficulty increase",
-    "Paraguay operations have 100MW substation (160 MVA) under construction",
-    "Base case valuation of $5B based on Sweden/Canada pipeline; near-term target $2B market cap"
-   ],
-   "view": "The host is very bullish on HIVE, calling it a \"top AI stock\" and highlighting the massive growth potential from the recent deals. He emphasizes the company's ability to monetize GPU capacity at much higher rates than Bitcoin mining ($14M/MW for GPUs vs ~$0.10/TH for BTC). The host sounds highly confident in HIVE's prospects, especially given the progress on AI contracts and data center buildouts.",
-   "verify": [
-    "Verify the $350M deal terms and customer details in SEC filings",
-    "Confirm the 120,000 GPU capacity potential and associated revenue projections",
-    "Check status of Bowdoin lease signing for HPC colocation",
-    "Validate the Paraguay substation construction timeline and capacity metrics"
-   ],
-   "signal": [
-    {
-     "tk": "HIVE",
-     "claim": "Hive Digital Technologies has a potential capacity for 120,000 GPUs in their New Brunswick Gigafactory which could generate over 4 billion USD in annual recurring revenue.",
-     "by": "executive",
-     "tag": "big",
-     "t": null
-    },
-    {
-     "tk": "HIVE",
-     "claim": "Hive Digital Technologies has a target of 200 million USD in annual recurring revenue (ARR) by the end of this year.",
-     "by": "executive",
-     "tag": "notable",
-     "t": null
-    },
-    {
-     "tk": "HIVE",
-     "claim": "Hive Digital Technologies signed a 350 million USD deal with an investment-grade enterprise customer.",
-     "by": "executive",
-     "tag": "notable",
-     "t": null
-    },
-    {
-     "tk": "HIVE",
-     "claim": "Hive Digital Technologies expects a near-term market cap of 2 billion USD once the Bowdoin definitive off-take lease is signed.",
-     "by": "executive",
-     "tag": "call",
-     "t": null
     }
    ],
    "sponsored": []
