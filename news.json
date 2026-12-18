@@ -37,11 +37,21 @@
     "CORZ",
     "HUT"
    ],
-   "summary": null,
-   "brief": null,
-   "facts": [],
-   "view": null,
-   "verify": [],
+   "summary": "1. The video discusses recent developments in AI infrastructure stocks, including ERCOT batch zero results for Galaxy (GLXY) and Hut 8 (HUT), financing secured by TeraWulf (WULF), and cooling costs impacting GPU efficiency.\n\n2. Key facts:\n   - GLXY: Urquhart confirmed 1.63 GW of base load power at Helios campus; expects Helios one phase two to begin energizing in 2027, followed by phases three and Helios two in 2028.\n   - HUT: ERCOT confirmed Beacon Point as base low with 1 GW utility capacity; signed two 15-year leases for 704 MW of compute power worth nearly $10 billion each; fully commercializing the entire 1 GW site.\n   - WULF: Subsidiary Rayland Finance priced $5.25 billion senior secured notes at 97.5% face value, 10.25% due in 2031 to fund Hawesville campus; TerraWulf's share is 8.5625%, Anthropik covers remaining 1.6875%.\n   - IREN: Brought first managed services capacity online at McKenzie site via Mirantis platform.\n   - APLD: Achieved ready for service at second 25 MW delivery at Polaris Force 2 campus in North Dakota; total 50 MW ready for service.\n\n3. Host's view:\n   - The host is optimistic about the sector, noting \"green shoots\" and a better-looking day with stocks like GLXY (+14%), HUT (+10%) and IREN (+10%). They highlight that TeraWulf's financing deal sets a precedent for others facing challenging market conditions.\n\n4. Worth checking: \n   - Verify Urquhart's confirmed power allocations for GLXY (1.63 GW base load at Helios).\n   - Confirm HUT's ERCOT confirmation of Beacon Point as 1 GW base low and the $10 billion lease values.\n   - Check details of WULF's senior secured notes pricing ($5.25B at 97.5% face value, 10.25% due 2031) and interest cost sharing with Anthropik (8.5625% vs 1.6875%).",
+   "brief": "Recent developments in AI infrastructure stocks, including ERCOT batch zero results for Galaxy (GLXY) and Hut 8 (HUT), financing secured by TeraWulf (WULF), and cooling costs impacting GPU efficiency.",
+   "facts": [
+    "GLXY: Urquhart confirmed 1.63 GW of base load power at Helios campus; expects Helios one phase two to begin energizing in 2027, followed by phases three and Helios two in 2028.",
+    "HUT: ERCOT confirmed Beacon Point as base low with 1 GW utility capacity; signed two 15-year leases for 704 MW of compute power worth nearly $10 billion each; fully commercializing the entire 1 GW site.",
+    "WULF: Subsidiary Rayland Finance priced $5.25 billion senior secured notes at 97.5% face value, 10.25% due in 2031 to fund Hawesville campus; TerraWulf's share is 8.5625%, Anthropik covers remaining 1.6875%.",
+    "IREN: Brought first managed services capacity online at McKenzie site via Mirantis platform.",
+    "APLD: Achieved ready for service at second 25 MW delivery at Polaris Force 2 campus in North Dakota; total 50 MW ready for service."
+   ],
+   "view": "The host is optimistic about the sector, noting \"green shoots\" and a better-looking day with stocks like GLXY (+14%), HUT (+10%) and IREN (+10%). They highlight that TeraWulf's financing deal sets a precedent for others facing challenging market conditions.",
+   "verify": [
+    "Verify Urquhart's confirmed power allocations for GLXY (1.63 GW base load at Helios).",
+    "Confirm HUT's ERCOT confirmation of Beacon Point as 1 GW base low and the $10 billion lease values.",
+    "Check details of WULF's senior secured notes pricing ($5.25B at 97.5% face value, 10.25% due 2031) and interest cost sharing with Anthropik (8.5625% vs 1.6875%)."
+   ],
    "signal": [
     {
      "tk": "IREN",
