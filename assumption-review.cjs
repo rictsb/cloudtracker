@@ -97,8 +97,14 @@ function runReview(options={}){
 
 async function fetchJSON(url,options={}){
   const controller=new AbortController();let timer;
-  const timeout=options.timeoutMs??15000;
-  const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(new Error('Publication request timed out'));},timeout);});
+  // Include body transfer in the timeout. Several large reports share the connection.
+  const timeout=Math.min(options.timeoutMs??60000,(options.endAt??Infinity)-Date.now());
+  const file=new URL(url).pathname;
+  if(timeout<=0)throw new Error('Publication verification budget exhausted before '+file);
+  const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{
+    reject(new Error('Publication request timed out after '+timeout+' ms for '+file));
+    controller.abort();
+  },timeout);});
   try{
     return await Promise.race([deadline,Promise.resolve().then(async()=>{
       const response=await (options.fetch||fetch)(url,{cache:'no-store',signal:controller.signal,headers:{Accept:'application/json'}});
@@ -127,11 +133,13 @@ async function verifyLive(url,options={}){
   if(hashJSON(servedQuotes)!==live.quoteHash)throw new Error('Published market-prices.json does not match the reviewed quotes');
   const generator=options.generator||require(path.join(modelRoot,'export-research.js'));
   const tickers=servedData.companies.filter(c=>c.page&&c.ramp).map(c=>c.tk);
-  await Promise.all(tickers.map(async tk=>{
-    const served=await get(tk.toLowerCase()+'-data.json');
+  // Finish all downloads before synchronous model builds can block pending reads.
+  const reports=await Promise.all(tickers.map(tk=>get(tk.toLowerCase()+'-data.json')));
+  tickers.forEach((tk,index)=>{
+    const served=reports[index];
     const expectedPayload=JSON.parse(JSON.stringify(generator.buildPayload(tk,servedData)));
     if(!canonicalJSONEqual(served,expectedPayload))throw new Error('Published '+tk+' research payload disagrees with the reviewed model');
-  }));
+  });
   if(servedData.compare){
     const expectedCompare=JSON.parse(JSON.stringify(generator.buildCompare(servedData)));
     if(!canonicalJSONEqual(await get('compare-data.json'),expectedCompare))throw new Error('Published comparison payload disagrees with the reviewed model');
@@ -149,9 +157,15 @@ async function main(args){
   if(options['verify-live']){
     const attempts=Number(options.attempts||1),intervalMs=Number(options['interval-ms']||20000);
     if(!Number.isInteger(attempts)||attempts<1||attempts>15||!Number.isFinite(intervalMs)||intervalMs<0||intervalMs>60000)throw new Error('Invalid publication retry bounds');
+    // Leave room in the 15-minute Actions job for setup, publication and reporting.
+    const endAt=Date.now()+12*60*1000;
     for(let attempt=1;attempt<=attempts;attempt++){
-      try{console.log(JSON.stringify(await verifyLive(options['verify-live'],{root:options.root})));return 0;}
-      catch(error){if(attempt===attempts)throw error;console.log('Waiting for publication ('+attempt+'/'+attempts+'): '+error.message);await new Promise(resolve=>setTimeout(resolve,intervalMs));}
+      try{console.log(JSON.stringify(await verifyLive(options['verify-live'],{root:options.root,endAt})));return 0;}
+      catch(error){
+        if(attempt===attempts||Date.now()+intervalMs>=endAt)throw error;
+        console.log('Waiting for publication ('+attempt+'/'+attempts+'): '+error.message);
+        await new Promise(resolve=>setTimeout(resolve,intervalMs));
+      }
     }
   }
   const result=runReview({root:options.root,output:options.output,asOf:options['as-of']});

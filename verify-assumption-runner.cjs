@@ -59,6 +59,21 @@ async function main(){
   const verified=await verifyLive('https://example.invalid/research/assumptions',{root:ROOT,fetch:fetchFixture,generator});
   assert.equal(verified.status,'verified');assert.deepEqual(verified.researchTickers,['TEST']);groups++;
 
+  // A quick response must not start blocking model work while another body is pending.
+  const pair={companies:[...data.companies,{tk:'NEXT',page:{},ramp:{}}]};
+  const pairReview={...good.snapshot,sourceHash:hashJSON(pair)};
+  const pairFiles={...fixtures,'data.json':pair,'assumption-review.json':pairReview,
+    'test-data.json':generator.buildPayload('TEST',pair),'next-data.json':generator.buildPayload('NEXT',pair)};
+  let secondReady=false;
+  const pairFetch=async url=>({ok:true,json:async()=>{
+    const key=new URL(url).pathname.slice(1);
+    if(key==='next-data.json'){await new Promise(resolve=>setImmediate(resolve));secondReady=true;}
+    return copy(pairFiles[key]);
+  }});
+  const guarded={buildPayload:(tk,d)=>{assert.ok(secondReady,'model started during download');return generator.buildPayload(tk,d);}};
+  const pairResult=await verifyLive('https://example.invalid',{snapshot:pairReview,fetch:pairFetch,generator:guarded});
+  assert.deepEqual(pairResult.researchTickers,['TEST','NEXT']);groups++;
+
   fixtures['test-data.json'].finance.diluted=42+4.2e-13;
   assert.equal((await verifyLive('https://example.invalid',{root:ROOT,fetch:fetchFixture,generator})).status,'verified');
   fixtures['test-data.json'].evidence.title='Different evidence';
@@ -91,6 +106,12 @@ async function main(){
   fixtures['assumption-review.json'].checkedAt='2026-09-16T13:59:00Z';
   await assert.rejects(verifyLive('https://example.invalid',{root:ROOT,fetch:fetchFixture,generator}),/expected data, quote and model version/);groups++;
 
+  let requestSignal;
+  await assert.rejects(fetchJSON('https://example.invalid/data.json?review=abc',{timeoutMs:5,
+    fetch:async(url,{signal})=>{requestSignal=signal;return {ok:true,json:()=>new Promise(()=>{})};}
+  }),/timed out after 5 ms for \/data\.json$/);
+  assert.equal(requestSignal.aborted,true);
+  await assert.rejects(fetchJSON('https://example.invalid/data.json',{endAt:Date.now()-1,fetch:fetchFixture}),/budget exhausted/);groups++;
   await assert.rejects(fetchJSON('https://example.invalid/data.json',{fetch:()=>new Promise(()=>{}),timeoutMs:5}),/timed out/);
   await assert.rejects(fetchJSON('https://example.invalid/data.json',{fetch:async()=>({ok:false,status:503})}),/HTTP 503/);
   await assert.rejects(verifyLive('https://example.invalid',{root:ROOT,snapshot:failed.snapshot,fetch:fetchFixture,generator}),/failed numerical review/);groups++;
