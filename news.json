@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-24",
+ "asOf": "2026-12-25",
  "windowDays": 120,
  "sources": [
   {
@@ -9,6 +9,60 @@
   }
  ],
  "items": [
+  {
+   "id": "Z9CXjexD2Kk",
+   "src": "mcnallie-money",
+   "d": "2026-12-24",
+   "title": "2026 Year in Review Part 1 | Top ABTC, BTDR, BTBT, CORZ, MOVE, DRK, DMGI & GLXY News",
+   "headline": "2026 Year in Review Part 1",
+   "url": "https://www.youtube.com/watch?v=Z9CXjexD2Kk",
+   "kind": "news",
+   "minutes": 57,
+   "tickers": [
+    "ABTC",
+    "BTDR",
+    "BTBT",
+    "CORZ",
+    "GLXY",
+    "IREN",
+    "HUT",
+    "CRWV",
+    "NBIS",
+    "WULF",
+    "CLSK",
+    "MARA",
+    "RIOT"
+   ],
+   "main": [
+    "ABTC",
+    "BTDR",
+    "BTBT",
+    "CORZ",
+    "GLXY"
+   ],
+   "summary": null,
+   "brief": null,
+   "facts": [],
+   "view": null,
+   "verify": [],
+   "signal": [
+    {
+     "tk": "CORZ",
+     "claim": "Core Scientific increased its online capacity from less than 200 megawatts to over 500 megawatts during 2026.",
+     "by": "executive",
+     "tag": "notable",
+     "t": null
+    },
+    {
+     "tk": "CORZ",
+     "claim": "Core Scientific's CoreWeave deal has an estimated net operating income margin of 85%.",
+     "by": "guest",
+     "tag": "notable",
+     "t": null
+    }
+   ],
+   "sponsored": []
+  },
   {
    "id": "nOH6d7ejqlY",
    "src": "mcnallie-money",
